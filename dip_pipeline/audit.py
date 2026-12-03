@@ -61,6 +61,7 @@ def audit_project():
             "claim_status": "unverified_legacy_not_field_accuracy"}
     report["research_blockers"] = ["Review independent reference-label quality and spatial coverage at each site.",
         "Boardman candidate chronology relies on a county zoning approval and a secondary 2024 build-year listing; the digitized footprint and exact construction dates remain unverified.",
+        "Boardman comparison-point land use and regional-reference stability are not independently verified; paired DiD is disabled.",
         "Quincy footprint identity and construction chronology remain unverified.",
         "The old 100% accuracy result uses a random split and unknown data provenance.",
         "Image counts, control suitability, and historical construction dates are not established by local CSVs."]

@@ -648,12 +648,12 @@ class GEEDataFetcher:
                 tooltip="Buffer Zona 3: 1.0 km - 2.0 km"
             ).add_to(fmap)
 
-            # Titik kontrol pembanding (dilewati bila belum ada kontrol terverifikasi)
+            # Kandidat titik perbandingan; keberadaan titik bukan bukti kontrol valid.
             if self.control_pair_centroid:
                 folium.Marker(
                     location=[self.control_pair_centroid[1], self.control_pair_centroid[0]],
                     icon=folium.Icon(color="purple", icon="industry", prefix="fa"),
-                    tooltip=f"Kontrol Berpasangan Non-Pusat Data ({self.site_name})"
+                    tooltip=f"Kandidat pembanding belum terverifikasi ({self.site_name})"
                 ).add_to(fmap)
 
             return fmap

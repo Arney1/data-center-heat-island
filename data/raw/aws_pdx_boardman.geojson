@@ -107,10 +107,10 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "control_pair_boardman",
-        "name": "Paired Industrial Control Site (DiD Benchmark)",
-        "facility_type": "Logistics & Manufacturing Industrial Park (Non-Data Center)",
-        "location": "Boardman Industrial Corridor, Boardman, OR",
+        "id": "comparison_candidate_boardman",
+        "name": "Unverified Comparison Candidate",
+        "facility_type": "Land use and non-data-center status not independently verified",
+        "location": "Boardman, Morrow County, OR",
         "buffer_radius_m": 400
       },
       "geometry": {
