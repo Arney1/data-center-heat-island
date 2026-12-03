@@ -1,7 +1,8 @@
 # Data Center LST and Land-Cover Analysis
 
-An observational remote-sensing project for **AWS PDX Boardman** (`aws_pdx`) and
-**H5 Quincy II** (`h5_quincy2`), using Landsat 8/9 Collection 2 Level-2.
+An observational remote-sensing project for **AWS PDX Boardman** (`aws_pdx`),
+**H5 Quincy II** (`h5_quincy2`), and **Meta Prineville** (`meta_prineville`),
+using Landsat 8/9 Collection 2 Level-2.
 The configured observation window is June–September, 2013–2026.
 
 The project explores surface temperature and land-cover patterns. It does not
@@ -11,19 +12,17 @@ directly measure server waste heat, AI workload, or a causal effect of operation
 
 | Component | Implemented / available | Remaining research requirement |
 |---|---|---|
-| LST dashboard | Same English navigation for both sites; validated per-site CSV loading | Quincy CSV must be uploaded or saved locally |
+| LST dashboard | Saved time-series CSVs load automatically for all three sites | Check source imagery and reference areas before comparing sites |
 | Geometry audit | Geodesic area, union of overlapping roofs, chronology flags | Verify digitized footprints against dated imagery and facility records |
 | Supervised classification | RF, scaled RBF-SVM, fixed spectral baseline, spatial grouped validation, pooled and leave-site-out modes | Independent, dated reference samples from both sites |
 | Inference | Saved Python models; pixel CSV and full feature-GeoTIFF classification | Export real AOI feature stacks from GEE |
 | GEE workflow | Labeled-pixel export, full-AOI RF preview, class raster and zone-area export | Supply reference polygons and run in your authenticated GEE account |
-| Available run | 1,200 legacy Boardman pixels evaluated with five spatial folds | **Development only**: source and reference-label metadata are missing |
-| Historical DIP artifacts | Kept for traceability in the dashboard | Their image provenance, chronology, and controls remain unverified |
+| Available runs | Five spatial folds on 1,200 legacy Boardman pixels and 480 Quincy pixels labeled from Dynamic World | Both runs are development only. Independent reference labels are needed for accuracy validation |
+| Saved DIP artifacts | Boardman legacy results and Quincy annual built-up estimates | Quincy gradient, DiD, and IKTL results are pending |
 
-The software workflow is implemented and tested. **Validated supervised
-classification of both real sites is not complete**: the repository does not
-contain independent reference labels or a Quincy pixel dataset. No such data
-are fabricated. The old 100% random-split accuracy JSON is retained but excluded
-from the current classification dashboard.
+The Quincy run measures agreement with Dynamic World labels. Overall accuracy
+against those labels is 74.4% for RF and 77.9% for SVM. Independent land-cover
+validation is pending. The dashboard shows the spatial runs and their provenance.
 
 Read the [audit report](docs/CLASSIFICATION_AUDIT.md) and
 [step-by-step GEE/classification guide](docs/SUPERVISED_CLASSIFICATION.md).
@@ -93,14 +92,23 @@ replace it with `.\.venv\Scripts\python.exe`.
 
 Open the local URL printed by Streamlit, normally `http://localhost:8501`.
 
-Both sites have the same pages: Overview, Study area, LST & spectral time series,
-Supervised classification, and Saved DIP artifacts. Missing Quincy data never
-falls back to Boardman results. No GEE credentials are needed to browse saved data.
+All three sites share the same dashboard navigation. The time-series page loads
+the selected site's saved CSV automatically. Use **Use a different time-series
+CSV** in the sidebar to review another export. Saved data can be browsed without
+Earth Engine credentials.
 
 Time-series files:
 
 - Boardman: `data/processed/zonal_lst_timeseries_2013_2026.csv`
-- Quincy: `data/processed/h5_quincy2_timeseries.csv`, or upload it in the sidebar.
+- Quincy: `data/processed/h5_quincy2_timeseries.csv`
+- Prineville: `data/processed/meta_prineville_timeseries.csv`
+
+On Quincy’s **Saved DIP artifacts** page, the built-up chart uses
+`data/processed/h5_quincy2_builtup_expansion_trajectory.csv`. The Landsat series
+begins in 2013. The estimated built-up area within the digitized roof zone rose
+from 0 ha in 2013–2015 to 1.39 ha in 2016, suggesting a physical transition around
+2016. The footprint match to Project Genesis and the opening date still need
+verification. [Project Genesis permit application](https://ecology.wa.gov/getattachment/68ce68d0-598a-4504-b900-edb7d2022517/20151223YahooNoticeofConstructionApp.pdf#page=9)
 
 Required columns: `tahun,zona,LST,LSTanom,NDVI,NDBI,EMIS`.
 An optional `site_id` must match the selected site. If omitted, the dashboard
@@ -186,16 +194,17 @@ dataset fingerprint, fold membership, OA, macro-F1, Kappa, per-class metrics,
 per-site scores, and descriptive RF feature importance. Existing nonempty output
 directories are protected; use a fresh `--output` directory for a rerun.
 
-### Reproduce the available development run
+### Reproduce the available development runs
 
 ```bash
 python -m dip_pipeline.ml.runner_ml train --csv data/processed/ml_feature_dataset.csv --site aws_pdx --allow-unverified --output data/processed/classification/boardman_development_rerun
+python -m dip_pipeline.ml.runner_ml train --csv data/processed/h5_quincy2_dynamic_world_pixels_2025.csv --site h5_quincy2 --allow-unverified --output data/processed/classification/quincy_development_rerun
 ```
 
-This explicitly assigns the legacy dataset to Boardman and marks all results
-**development_only**. Synthetic data require `--allow-synthetic` separately.
-These overrides do not establish real classification accuracy and are not needed
-for proper reference datasets.
+These commands mark both runs as `development_only`. The Boardman CSV uses
+legacy labels with incomplete provenance. The Quincy CSV uses 2025 Landsat
+features with seasonal Dynamic World labels. Use independently labeled samples
+for research validation.
 
 ## Classify a full feature GeoTIFF using the saved Python model
 
