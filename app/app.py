@@ -60,6 +60,13 @@ SITE_NOTES = {
     ],
 }
 
+QUINCY_TRANSITION_NOTE = (
+    "The Landsat series begins in 2013. The built-up estimate within the digitized roof zone "
+    "rose from 0 ha in 2013–2015 to 1.39 ha in 2016, suggesting a physical transition around "
+    "2016. The footprint match to Project Genesis and the opening date still need verification. "
+    "[Project Genesis permit application](https://ecology.wa.gov/getattachment/68ce68d0-598a-4504-b900-edb7d2022517/20151223YahooNoticeofConstructionApp.pdf#page=9)"
+)
+
 def read_availability():
     path = DATA_DIR / f"{site_id}_availability.csv"
     if not path.exists():
@@ -114,7 +121,10 @@ if page == "Overview":
     st.info("Classification assigns vegetation, built-up land, bare soil, or water to pixels throughout each campus and its 2.5 km surroundings. It does not identify whether a building is a data center.")
     st.write("A pooled model can learn from both sites. Each site's map and evaluation remain identifiable, and leave-site-out tests measure transfer to the other site.")
     st.info("Research accuracy requires independent, dated reference labels. Development-only runs and legacy scores are not verified field accuracy.")
-    st.write(f"**Construction chronology:** {site['chronology_status'].replace('_', ' ')}.")
+    if site_id == "h5_quincy2":
+        st.info(QUINCY_TRANSITION_NOTE)
+    else:
+        st.write(f"**Construction chronology:** {site['chronology_status'].replace('_', ' ')}.")
     st.caption("LST is surface temperature. Observed differences do not directly measure server heat or establish a causal effect of operations.")
 
 elif page == "Study area":
@@ -124,6 +134,8 @@ elif page == "Study area":
     st.caption("The regional reference and industrial control require separate suitability checks. No construction-period comparison is inferred from this map.")
 
 elif page == "LST & spectral time series":
+    if site_id == "h5_quincy2":
+        st.info(QUINCY_TRANSITION_NOTE)
     frame = read_timeseries()
     if frame is None:
         st.info("No usable time series is available for this site. Upload its GEE CSV in the sidebar.")
@@ -235,6 +247,7 @@ elif page == "Supervised classification":
 
 elif page == "Saved DIP artifacts":
     if site_id == "h5_quincy2":
+        st.info(QUINCY_TRANSITION_NOTE)
         path = DATA_DIR / "h5_quincy2_builtup_expansion_trajectory.csv"
         upload = st.file_uploader("Upload the Quincy built-up area CSV", type="csv")
         if upload is not None or path.exists():
