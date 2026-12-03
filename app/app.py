@@ -34,16 +34,21 @@ def read_json(path):
 
 
 def read_timeseries():
-    uploaded = st.sidebar.file_uploader("Upload this site's GEE time-series CSV", type="csv", key=f"ts_{site_id}")
-    #filename = ("zonal_lst_timeseries_2013_2026.csv" if site_id == "aws_pdx"
-    #            else "h5_quincy2_timeseries.csv")
     filename = ("zonal_lst_timeseries_2013_2026.csv" if site_id == "aws_pdx"
                 else f"{site_id}_timeseries.csv")
-    source = uploaded if uploaded is not None else DATA_DIR / filename
-    if uploaded is None and not source.exists():
+    saved = DATA_DIR / filename
+    if saved.is_file():
+        with st.sidebar.expander("Use a different time-series CSV"):
+            uploaded = st.file_uploader("Upload a GEE time-series CSV", type="csv", key=f"ts_{site_id}")
+    else:
+        uploaded = st.sidebar.file_uploader("Upload a GEE time-series CSV", type="csv", key=f"ts_{site_id}")
+    source = uploaded if uploaded is not None else saved
+    if uploaded is None and not saved.is_file():
         return None
     try:
-        return load_zonal_timeseries(source, site_id)
+        frame = load_zonal_timeseries(source, site_id)
+        st.sidebar.caption(f"Loaded {'uploaded' if uploaded is not None else 'saved'} CSV: {source.name}")
+        return frame
     except (ValueError, OSError, UnicodeError) as error:
         st.error(f"The time-series CSV could not be loaded: {error}")
         return None
@@ -165,7 +170,8 @@ elif page == "Supervised classification":
         selected_run = st.selectbox("Saved run", range(len(runs)), format_func=lambda i: runs[i][0].parent.name)
         path, report = runs[selected_run]
         if report["claim_status"] == "development_only":
-            st.warning("DEVELOPMENT ONLY — source metadata or independent labels are missing. Scores below are software-check results, not verified land-cover accuracy.")
+            st.warning("Development only. Scores measure agreement with the supplied labels. Independent accuracy validation is pending.")
+            st.caption("Label sources: " + ", ".join(report.get("label_sources", [])))
         else:
             st.info("Scores use spatially held-out reference labels. Label interpretation and sampling representativeness still require review.")
         st.write(f"**Validation:** {report['validation']} · **Evaluated samples:** {report['n_evaluated_samples']} · **Folds:** {report['n_folds']}")
@@ -228,11 +234,33 @@ elif page == "Supervised classification":
             st.caption(limitation)
 
 elif page == "Saved DIP artifacts":
-    st.warning("Saved DIP artifacts are legacy outputs, not a fresh image audit. Chronology, control suitability, and image counts are not verified by loading these files.")
-    if site_id != "aws_pdx":
-        #st.info("No Quincy built-area, DiD, gradient, or IKTL artifacts are available. Boardman artifacts are never substituted.")
+    if site_id == "h5_quincy2":
+        path = DATA_DIR / "h5_quincy2_builtup_expansion_trajectory.csv"
+        upload = st.file_uploader("Upload the Quincy built-up area CSV", type="csv")
+        if upload is not None or path.exists():
+            try:
+                built = pd.read_csv(upload if upload is not None else path)
+                required = {"site_id", "tahun", "zona", "ha"}
+                if not required.issubset(built) or built.empty or not built.site_id.eq(site_id).all():
+                    raise ValueError("Expected Quincy rows with site_id, tahun, zona, and ha.")
+                built["tahun"] = pd.to_numeric(built["tahun"], errors="raise")
+                built["ha"] = pd.to_numeric(built["ha"], errors="raise")
+                if (not built.tahun.between(2013, 2026).all() or not built.tahun.mod(1).eq(0).all()
+                        or not built.zona.isin(["bangunan", "sisa_tapak"]).all()
+                        or not (np.isfinite(built.ha.dropna()) & built.ha.dropna().ge(0)).all()):
+                    raise ValueError("Check the years, zone names and area values.")
+                st.subheader("Quincy built-up area by year")
+                st.bar_chart(built.pivot(index="tahun", columns="zona", values="ha").sort_index())
+                st.caption("Landsat spectral estimate in hectares. Blank values indicate missing observations.")
+            except (ValueError, OSError) as error:
+                st.error(f"Could not load the built-up CSV: {error}")
+        else:
+            st.info("Upload the Earth Engine built-up area export to display the graph.")
+        st.caption("Quincy gradient, DiD and IKTL results are pending.")
+    elif site_id != "aws_pdx":
         st.info(f"No {SITE_LABELS[site_id]} built-area, DiD, gradient, or IKTL artifacts are available. Boardman artifacts are never substituted.")
     else:
+        st.warning("Boardman artifacts are legacy outputs. Review chronology, control suitability and image counts before interpreting them.")
         metrics_path = DATA_DIR / "spatial_metrics_summary.json"
         built_path = DATA_DIR / "builtup_expansion_trajectory.csv"
         if built_path.exists():

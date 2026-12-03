@@ -1,0 +1,1716 @@
+{
+  "schema_version": 2,
+  "status": "completed",
+  "created_at": "2026-12-03T13:25:10.710368+00:00",
+  "claim_status": "development_only",
+  "data_sources": [
+    "gee_landsat"
+  ],
+  "label_sources": [
+    "dynamic_world_2025_seasonal_mode"
+  ],
+  "site_ids": [
+    "h5_quincy2"
+  ],
+  "n_samples": 480,
+  "features_used": [
+    "SR_B2",
+    "SR_B3",
+    "SR_B4",
+    "SR_B5",
+    "SR_B6",
+    "SR_B7",
+    "NDVI",
+    "NDBI",
+    "MNDWI",
+    "Albedo"
+  ],
+  "validation": "spatial",
+  "test_site": null,
+  "n_folds": 5,
+  "block_size_m": 500,
+  "random_state": 42,
+  "n_evaluated_samples": 480,
+  "dataset_sha256": "858f70f4dcf73aaabd16352536bcc601209c4d8b95aa3b4a676163c9dcab1f69",
+  "sklearn_version": "1.9.1",
+  "classification_scope": "land cover across each site's full AOI, not data-center identity",
+  "models_comparison": {
+    "Random Forest": {
+      "overall_accuracy": 0.74375,
+      "macro_f1": 0.7463094204456577,
+      "cohen_kappa": 0.6583333333333333,
+      "confusion_matrix": [
+        [
+          100,
+          13,
+          6,
+          1
+        ],
+        [
+          20,
+          76,
+          11,
+          13
+        ],
+        [
+          4,
+          24,
+          89,
+          3
+        ],
+        [
+          7,
+          20,
+          1,
+          92
+        ]
+      ],
+      "labels": [
+        "Vegetation / Agriculture",
+        "Built-up",
+        "Bare Soil / Fallow",
+        "Water"
+      ],
+      "per_class": [
+        {
+          "class_id": 1,
+          "class_name": "Vegetation / Agriculture",
+          "precision": 0.7633587786259542,
+          "recall": 0.8333333333333334,
+          "f1": 0.796812749003984,
+          "support": 120
+        },
+        {
+          "class_id": 2,
+          "class_name": "Built-up",
+          "precision": 0.5714285714285714,
+          "recall": 0.6333333333333333,
+          "f1": 0.6007905138339921,
+          "support": 120
+        },
+        {
+          "class_id": 3,
+          "class_name": "Bare Soil / Fallow",
+          "precision": 0.8317757009345794,
+          "recall": 0.7416666666666667,
+          "f1": 0.7841409691629956,
+          "support": 120
+        },
+        {
+          "class_id": 4,
+          "class_name": "Water",
+          "precision": 0.8440366972477065,
+          "recall": 0.7666666666666667,
+          "f1": 0.8034934497816594,
+          "support": 120
+        }
+      ],
+      "fold_macro_f1_std": 0.0338483336679579
+    },
+    "Support Vector Machine": {
+      "overall_accuracy": 0.7791666666666667,
+      "macro_f1": 0.7826656973978403,
+      "cohen_kappa": 0.7055555555555555,
+      "confusion_matrix": [
+        [
+          101,
+          14,
+          4,
+          1
+        ],
+        [
+          16,
+          85,
+          8,
+          11
+        ],
+        [
+          2,
+          20,
+          97,
+          1
+        ],
+        [
+          6,
+          21,
+          2,
+          91
+        ]
+      ],
+      "labels": [
+        "Vegetation / Agriculture",
+        "Built-up",
+        "Bare Soil / Fallow",
+        "Water"
+      ],
+      "per_class": [
+        {
+          "class_id": 1,
+          "class_name": "Vegetation / Agriculture",
+          "precision": 0.808,
+          "recall": 0.8416666666666667,
+          "f1": 0.8244897959183674,
+          "support": 120
+        },
+        {
+          "class_id": 2,
+          "class_name": "Built-up",
+          "precision": 0.6071428571428571,
+          "recall": 0.7083333333333334,
+          "f1": 0.6538461538461539,
+          "support": 120
+        },
+        {
+          "class_id": 3,
+          "class_name": "Bare Soil / Fallow",
+          "precision": 0.8738738738738738,
+          "recall": 0.8083333333333333,
+          "f1": 0.8398268398268398,
+          "support": 120
+        },
+        {
+          "class_id": 4,
+          "class_name": "Water",
+          "precision": 0.875,
+          "recall": 0.7583333333333333,
+          "f1": 0.8125,
+          "support": 120
+        }
+      ],
+      "fold_macro_f1_std": 0.02948026702096358
+    },
+    "Spectral threshold baseline": {
+      "overall_accuracy": 0.44166666666666665,
+      "macro_f1": 0.38241681808688643,
+      "cohen_kappa": 0.25555555555555554,
+      "confusion_matrix": [
+        [
+          102,
+          2,
+          16,
+          0
+        ],
+        [
+          46,
+          43,
+          31,
+          0
+        ],
+        [
+          5,
+          49,
+          63,
+          3
+        ],
+        [
+          30,
+          33,
+          53,
+          4
+        ]
+      ],
+      "labels": [
+        "Vegetation / Agriculture",
+        "Built-up",
+        "Bare Soil / Fallow",
+        "Water"
+      ],
+      "per_class": [
+        {
+          "class_id": 1,
+          "class_name": "Vegetation / Agriculture",
+          "precision": 0.5573770491803278,
+          "recall": 0.85,
+          "f1": 0.6732673267326733,
+          "support": 120
+        },
+        {
+          "class_id": 2,
+          "class_name": "Built-up",
+          "precision": 0.33858267716535434,
+          "recall": 0.35833333333333334,
+          "f1": 0.3481781376518219,
+          "support": 120
+        },
+        {
+          "class_id": 3,
+          "class_name": "Bare Soil / Fallow",
+          "precision": 0.38650306748466257,
+          "recall": 0.525,
+          "f1": 0.4452296819787986,
+          "support": 120
+        },
+        {
+          "class_id": 4,
+          "class_name": "Water",
+          "precision": 0.5714285714285714,
+          "recall": 0.03333333333333333,
+          "f1": 0.06299212598425197,
+          "support": 120
+        }
+      ]
+    }
+  },
+  "per_site_performance": {
+    "h5_quincy2": {
+      "Random Forest": {
+        "overall_accuracy": 0.74375,
+        "macro_f1": 0.7463094204456577,
+        "cohen_kappa": 0.6583333333333333,
+        "confusion_matrix": [
+          [
+            100,
+            13,
+            6,
+            1
+          ],
+          [
+            20,
+            76,
+            11,
+            13
+          ],
+          [
+            4,
+            24,
+            89,
+            3
+          ],
+          [
+            7,
+            20,
+            1,
+            92
+          ]
+        ],
+        "labels": [
+          "Vegetation / Agriculture",
+          "Built-up",
+          "Bare Soil / Fallow",
+          "Water"
+        ],
+        "per_class": [
+          {
+            "class_id": 1,
+            "class_name": "Vegetation / Agriculture",
+            "precision": 0.7633587786259542,
+            "recall": 0.8333333333333334,
+            "f1": 0.796812749003984,
+            "support": 120
+          },
+          {
+            "class_id": 2,
+            "class_name": "Built-up",
+            "precision": 0.5714285714285714,
+            "recall": 0.6333333333333333,
+            "f1": 0.6007905138339921,
+            "support": 120
+          },
+          {
+            "class_id": 3,
+            "class_name": "Bare Soil / Fallow",
+            "precision": 0.8317757009345794,
+            "recall": 0.7416666666666667,
+            "f1": 0.7841409691629956,
+            "support": 120
+          },
+          {
+            "class_id": 4,
+            "class_name": "Water",
+            "precision": 0.8440366972477065,
+            "recall": 0.7666666666666667,
+            "f1": 0.8034934497816594,
+            "support": 120
+          }
+        ]
+      },
+      "Support Vector Machine": {
+        "overall_accuracy": 0.7791666666666667,
+        "macro_f1": 0.7826656973978403,
+        "cohen_kappa": 0.7055555555555555,
+        "confusion_matrix": [
+          [
+            101,
+            14,
+            4,
+            1
+          ],
+          [
+            16,
+            85,
+            8,
+            11
+          ],
+          [
+            2,
+            20,
+            97,
+            1
+          ],
+          [
+            6,
+            21,
+            2,
+            91
+          ]
+        ],
+        "labels": [
+          "Vegetation / Agriculture",
+          "Built-up",
+          "Bare Soil / Fallow",
+          "Water"
+        ],
+        "per_class": [
+          {
+            "class_id": 1,
+            "class_name": "Vegetation / Agriculture",
+            "precision": 0.808,
+            "recall": 0.8416666666666667,
+            "f1": 0.8244897959183674,
+            "support": 120
+          },
+          {
+            "class_id": 2,
+            "class_name": "Built-up",
+            "precision": 0.6071428571428571,
+            "recall": 0.7083333333333334,
+            "f1": 0.6538461538461539,
+            "support": 120
+          },
+          {
+            "class_id": 3,
+            "class_name": "Bare Soil / Fallow",
+            "precision": 0.8738738738738738,
+            "recall": 0.8083333333333333,
+            "f1": 0.8398268398268398,
+            "support": 120
+          },
+          {
+            "class_id": 4,
+            "class_name": "Water",
+            "precision": 0.875,
+            "recall": 0.7583333333333333,
+            "f1": 0.8125,
+            "support": 120
+          }
+        ]
+      },
+      "Spectral threshold baseline": {
+        "overall_accuracy": 0.44166666666666665,
+        "macro_f1": 0.38241681808688643,
+        "cohen_kappa": 0.25555555555555554,
+        "confusion_matrix": [
+          [
+            102,
+            2,
+            16,
+            0
+          ],
+          [
+            46,
+            43,
+            31,
+            0
+          ],
+          [
+            5,
+            49,
+            63,
+            3
+          ],
+          [
+            30,
+            33,
+            53,
+            4
+          ]
+        ],
+        "labels": [
+          "Vegetation / Agriculture",
+          "Built-up",
+          "Bare Soil / Fallow",
+          "Water"
+        ],
+        "per_class": [
+          {
+            "class_id": 1,
+            "class_name": "Vegetation / Agriculture",
+            "precision": 0.5573770491803278,
+            "recall": 0.85,
+            "f1": 0.6732673267326733,
+            "support": 120
+          },
+          {
+            "class_id": 2,
+            "class_name": "Built-up",
+            "precision": 0.33858267716535434,
+            "recall": 0.35833333333333334,
+            "f1": 0.3481781376518219,
+            "support": 120
+          },
+          {
+            "class_id": 3,
+            "class_name": "Bare Soil / Fallow",
+            "precision": 0.38650306748466257,
+            "recall": 0.525,
+            "f1": 0.4452296819787986,
+            "support": 120
+          },
+          {
+            "class_id": 4,
+            "class_name": "Water",
+            "precision": 0.5714285714285714,
+            "recall": 0.03333333333333333,
+            "f1": 0.06299212598425197,
+            "support": 120
+          }
+        ]
+      }
+    }
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "n_train": 378,
+      "n_test": 102,
+      "train_groups": [
+        "h5_quincy2:-18359:10518",
+        "h5_quincy2:-18360:10517",
+        "h5_quincy2:-18360:10520",
+        "h5_quincy2:-18360:10522",
+        "h5_quincy2:-18361:10515",
+        "h5_quincy2:-18361:10516",
+        "h5_quincy2:-18361:10518",
+        "h5_quincy2:-18361:10520",
+        "h5_quincy2:-18361:10521",
+        "h5_quincy2:-18362:10514",
+        "h5_quincy2:-18362:10515",
+        "h5_quincy2:-18362:10517",
+        "h5_quincy2:-18362:10518",
+        "h5_quincy2:-18362:10519",
+        "h5_quincy2:-18362:10520",
+        "h5_quincy2:-18362:10521",
+        "h5_quincy2:-18362:10523",
+        "h5_quincy2:-18363:10514",
+        "h5_quincy2:-18363:10515",
+        "h5_quincy2:-18363:10516",
+        "h5_quincy2:-18363:10517",
+        "h5_quincy2:-18363:10519",
+        "h5_quincy2:-18363:10520",
+        "h5_quincy2:-18363:10521",
+        "h5_quincy2:-18363:10522",
+        "h5_quincy2:-18363:10523",
+        "h5_quincy2:-18364:10514",
+        "h5_quincy2:-18364:10517",
+        "h5_quincy2:-18364:10518",
+        "h5_quincy2:-18364:10519",
+        "h5_quincy2:-18364:10520",
+        "h5_quincy2:-18364:10522",
+        "h5_quincy2:-18365:10514",
+        "h5_quincy2:-18365:10515",
+        "h5_quincy2:-18365:10516",
+        "h5_quincy2:-18365:10517",
+        "h5_quincy2:-18365:10518",
+        "h5_quincy2:-18365:10519",
+        "h5_quincy2:-18365:10520",
+        "h5_quincy2:-18365:10521",
+        "h5_quincy2:-18365:10522",
+        "h5_quincy2:-18365:10523",
+        "h5_quincy2:-18366:10516",
+        "h5_quincy2:-18366:10517",
+        "h5_quincy2:-18366:10518",
+        "h5_quincy2:-18366:10522",
+        "h5_quincy2:-18366:10523",
+        "h5_quincy2:-18366:10524",
+        "h5_quincy2:-18367:10514",
+        "h5_quincy2:-18367:10515",
+        "h5_quincy2:-18367:10516",
+        "h5_quincy2:-18367:10517",
+        "h5_quincy2:-18367:10518",
+        "h5_quincy2:-18367:10521",
+        "h5_quincy2:-18367:10522",
+        "h5_quincy2:-18367:10523",
+        "h5_quincy2:-18368:10515",
+        "h5_quincy2:-18368:10517",
+        "h5_quincy2:-18368:10518",
+        "h5_quincy2:-18368:10519",
+        "h5_quincy2:-18368:10522",
+        "h5_quincy2:-18369:10516",
+        "h5_quincy2:-18369:10518",
+        "h5_quincy2:-18369:10519",
+        "h5_quincy2:-18369:10520",
+        "h5_quincy2:-18369:10521",
+        "h5_quincy2:-18370:10519"
+      ],
+      "test_groups": [
+        "h5_quincy2:-18360:10518",
+        "h5_quincy2:-18360:10519",
+        "h5_quincy2:-18361:10522",
+        "h5_quincy2:-18362:10516",
+        "h5_quincy2:-18362:10522",
+        "h5_quincy2:-18363:10518",
+        "h5_quincy2:-18364:10516",
+        "h5_quincy2:-18364:10523",
+        "h5_quincy2:-18366:10515",
+        "h5_quincy2:-18366:10519",
+        "h5_quincy2:-18366:10520",
+        "h5_quincy2:-18366:10521",
+        "h5_quincy2:-18367:10519",
+        "h5_quincy2:-18367:10520",
+        "h5_quincy2:-18368:10516",
+        "h5_quincy2:-18368:10520",
+        "h5_quincy2:-18368:10521",
+        "h5_quincy2:-18369:10517",
+        "h5_quincy2:-18369:10522"
+      ],
+      "models": {
+        "Random Forest": {
+          "overall_accuracy": 0.7549019607843137,
+          "macro_f1": 0.7499968591555615,
+          "cohen_kappa": 0.672867222578576,
+          "confusion_matrix": [
+            [
+              19,
+              5,
+              0,
+              0
+            ],
+            [
+              6,
+              14,
+              2,
+              2
+            ],
+            [
+              2,
+              0,
+              26,
+              1
+            ],
+            [
+              0,
+              7,
+              0,
+              18
+            ]
+          ],
+          "labels": [
+            "Vegetation / Agriculture",
+            "Built-up",
+            "Bare Soil / Fallow",
+            "Water"
+          ],
+          "per_class": [
+            {
+              "class_id": 1,
+              "class_name": "Vegetation / Agriculture",
+              "precision": 0.7037037037037037,
+              "recall": 0.7916666666666666,
+              "f1": 0.7450980392156863,
+              "support": 24
+            },
+            {
+              "class_id": 2,
+              "class_name": "Built-up",
+              "precision": 0.5384615384615384,
+              "recall": 0.5833333333333334,
+              "f1": 0.56,
+              "support": 24
+            },
+            {
+              "class_id": 3,
+              "class_name": "Bare Soil / Fallow",
+              "precision": 0.9285714285714286,
+              "recall": 0.896551724137931,
+              "f1": 0.9122807017543859,
+              "support": 29
+            },
+            {
+              "class_id": 4,
+              "class_name": "Water",
+              "precision": 0.8571428571428571,
+              "recall": 0.72,
+              "f1": 0.782608695652174,
+              "support": 25
+            }
+          ]
+        },
+        "Support Vector Machine": {
+          "overall_accuracy": 0.7843137254901961,
+          "macro_f1": 0.783338891482692,
+          "cohen_kappa": 0.7120123203285421,
+          "confusion_matrix": [
+            [
+              18,
+              6,
+              0,
+              0
+            ],
+            [
+              4,
+              17,
+              2,
+              1
+            ],
+            [
+              1,
+              1,
+              27,
+              0
+            ],
+            [
+              0,
+              7,
+              0,
+              18
+            ]
+          ],
+          "labels": [
+            "Vegetation / Agriculture",
+            "Built-up",
+            "Bare Soil / Fallow",
+            "Water"
+          ],
+          "per_class": [
+            {
+              "class_id": 1,
+              "class_name": "Vegetation / Agriculture",
+              "precision": 0.782608695652174,
+              "recall": 0.75,
+              "f1": 0.7659574468085106,
+              "support": 24
+            },
+            {
+              "class_id": 2,
+              "class_name": "Built-up",
+              "precision": 0.5483870967741935,
+              "recall": 0.7083333333333334,
+              "f1": 0.6181818181818182,
+              "support": 24
+            },
+            {
+              "class_id": 3,
+              "class_name": "Bare Soil / Fallow",
+              "precision": 0.9310344827586207,
+              "recall": 0.9310344827586207,
+              "f1": 0.9310344827586207,
+              "support": 29
+            },
+            {
+              "class_id": 4,
+              "class_name": "Water",
+              "precision": 0.9473684210526315,
+              "recall": 0.72,
+              "f1": 0.8181818181818182,
+              "support": 25
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "n_train": 382,
+      "n_test": 98,
+      "train_groups": [
+        "h5_quincy2:-18359:10518",
+        "h5_quincy2:-18360:10517",
+        "h5_quincy2:-18360:10518",
+        "h5_quincy2:-18360:10519",
+        "h5_quincy2:-18360:10522",
+        "h5_quincy2:-18361:10515",
+        "h5_quincy2:-18361:10516",
+        "h5_quincy2:-18361:10518",
+        "h5_quincy2:-18361:10520",
+        "h5_quincy2:-18361:10521",
+        "h5_quincy2:-18361:10522",
+        "h5_quincy2:-18362:10515",
+        "h5_quincy2:-18362:10516",
+        "h5_quincy2:-18362:10517",
+        "h5_quincy2:-18362:10518",
+        "h5_quincy2:-18362:10521",
+        "h5_quincy2:-18362:10522",
+        "h5_quincy2:-18363:10515",
+        "h5_quincy2:-18363:10516",
+        "h5_quincy2:-18363:10517",
+        "h5_quincy2:-18363:10518",
+        "h5_quincy2:-18363:10519",
+        "h5_quincy2:-18363:10520",
+        "h5_quincy2:-18363:10522",
+        "h5_quincy2:-18363:10523",
+        "h5_quincy2:-18364:10514",
+        "h5_quincy2:-18364:10516",
+        "h5_quincy2:-18364:10517",
+        "h5_quincy2:-18364:10518",
+        "h5_quincy2:-18364:10519",
+        "h5_quincy2:-18364:10520",
+        "h5_quincy2:-18364:10522",
+        "h5_quincy2:-18364:10523",
+        "h5_quincy2:-18365:10514",
+        "h5_quincy2:-18365:10515",
+        "h5_quincy2:-18365:10516",
+        "h5_quincy2:-18365:10517",
+        "h5_quincy2:-18365:10518",
+        "h5_quincy2:-18365:10519",
+        "h5_quincy2:-18365:10520",
+        "h5_quincy2:-18365:10521",
+        "h5_quincy2:-18365:10522",
+        "h5_quincy2:-18366:10515",
+        "h5_quincy2:-18366:10517",
+        "h5_quincy2:-18366:10518",
+        "h5_quincy2:-18366:10519",
+        "h5_quincy2:-18366:10520",
+        "h5_quincy2:-18366:10521",
+        "h5_quincy2:-18366:10522",
+        "h5_quincy2:-18366:10524",
+        "h5_quincy2:-18367:10514",
+        "h5_quincy2:-18367:10516",
+        "h5_quincy2:-18367:10517",
+        "h5_quincy2:-18367:10519",
+        "h5_quincy2:-18367:10520",
+        "h5_quincy2:-18367:10521",
+        "h5_quincy2:-18367:10522",
+        "h5_quincy2:-18368:10515",
+        "h5_quincy2:-18368:10516",
+        "h5_quincy2:-18368:10517",
+        "h5_quincy2:-18368:10518",
+        "h5_quincy2:-18368:10519",
+        "h5_quincy2:-18368:10520",
+        "h5_quincy2:-18368:10521",
+        "h5_quincy2:-18369:10517",
+        "h5_quincy2:-18369:10518",
+        "h5_quincy2:-18369:10519",
+        "h5_quincy2:-18369:10520",
+        "h5_quincy2:-18369:10522",
+        "h5_quincy2:-18370:10519"
+      ],
+      "test_groups": [
+        "h5_quincy2:-18360:10520",
+        "h5_quincy2:-18362:10514",
+        "h5_quincy2:-18362:10519",
+        "h5_quincy2:-18362:10520",
+        "h5_quincy2:-18362:10523",
+        "h5_quincy2:-18363:10514",
+        "h5_quincy2:-18363:10521",
+        "h5_quincy2:-18365:10523",
+        "h5_quincy2:-18366:10516",
+        "h5_quincy2:-18366:10523",
+        "h5_quincy2:-18367:10515",
+        "h5_quincy2:-18367:10518",
+        "h5_quincy2:-18367:10523",
+        "h5_quincy2:-18368:10522",
+        "h5_quincy2:-18369:10516",
+        "h5_quincy2:-18369:10521"
+      ],
+      "models": {
+        "Random Forest": {
+          "overall_accuracy": 0.7959183673469388,
+          "macro_f1": 0.7964416367699676,
+          "cohen_kappa": 0.7270194986072424,
+          "confusion_matrix": [
+            [
+              19,
+              1,
+              4,
+              0
+            ],
+            [
+              4,
+              18,
+              1,
+              1
+            ],
+            [
+              0,
+              3,
+              24,
+              0
+            ],
+            [
+              0,
+              5,
+              1,
+              17
+            ]
+          ],
+          "labels": [
+            "Vegetation / Agriculture",
+            "Built-up",
+            "Bare Soil / Fallow",
+            "Water"
+          ],
+          "per_class": [
+            {
+              "class_id": 1,
+              "class_name": "Vegetation / Agriculture",
+              "precision": 0.8260869565217391,
+              "recall": 0.7916666666666666,
+              "f1": 0.8085106382978723,
+              "support": 24
+            },
+            {
+              "class_id": 2,
+              "class_name": "Built-up",
+              "precision": 0.6666666666666666,
+              "recall": 0.75,
+              "f1": 0.7058823529411765,
+              "support": 24
+            },
+            {
+              "class_id": 3,
+              "class_name": "Bare Soil / Fallow",
+              "precision": 0.8,
+              "recall": 0.8888888888888888,
+              "f1": 0.8421052631578947,
+              "support": 27
+            },
+            {
+              "class_id": 4,
+              "class_name": "Water",
+              "precision": 0.9444444444444444,
+              "recall": 0.7391304347826086,
+              "f1": 0.8292682926829268,
+              "support": 23
+            }
+          ]
+        },
+        "Support Vector Machine": {
+          "overall_accuracy": 0.826530612244898,
+          "macro_f1": 0.8212360102582015,
+          "cohen_kappa": 0.7677725118483412,
+          "confusion_matrix": [
+            [
+              21,
+              0,
+              3,
+              0
+            ],
+            [
+              4,
+              18,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              26,
+              1
+            ],
+            [
+              0,
+              5,
+              2,
+              16
+            ]
+          ],
+          "labels": [
+            "Vegetation / Agriculture",
+            "Built-up",
+            "Bare Soil / Fallow",
+            "Water"
+          ],
+          "per_class": [
+            {
+              "class_id": 1,
+              "class_name": "Vegetation / Agriculture",
+              "precision": 0.84,
+              "recall": 0.875,
+              "f1": 0.8571428571428571,
+              "support": 24
+            },
+            {
+              "class_id": 2,
+              "class_name": "Built-up",
+              "precision": 0.782608695652174,
+              "recall": 0.75,
+              "f1": 0.7659574468085106,
+              "support": 24
+            },
+            {
+              "class_id": 3,
+              "class_name": "Bare Soil / Fallow",
+              "precision": 0.8125,
+              "recall": 0.9629629629629629,
+              "f1": 0.8813559322033898,
+              "support": 27
+            },
+            {
+              "class_id": 4,
+              "class_name": "Water",
+              "precision": 0.8888888888888888,
+              "recall": 0.6956521739130435,
+              "f1": 0.7804878048780488,
+              "support": 23
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "n_train": 382,
+      "n_test": 98,
+      "train_groups": [
+        "h5_quincy2:-18359:10518",
+        "h5_quincy2:-18360:10518",
+        "h5_quincy2:-18360:10519",
+        "h5_quincy2:-18360:10520",
+        "h5_quincy2:-18360:10522",
+        "h5_quincy2:-18361:10516",
+        "h5_quincy2:-18361:10518",
+        "h5_quincy2:-18361:10520",
+        "h5_quincy2:-18361:10521",
+        "h5_quincy2:-18361:10522",
+        "h5_quincy2:-18362:10514",
+        "h5_quincy2:-18362:10515",
+        "h5_quincy2:-18362:10516",
+        "h5_quincy2:-18362:10518",
+        "h5_quincy2:-18362:10519",
+        "h5_quincy2:-18362:10520",
+        "h5_quincy2:-18362:10521",
+        "h5_quincy2:-18362:10522",
+        "h5_quincy2:-18362:10523",
+        "h5_quincy2:-18363:10514",
+        "h5_quincy2:-18363:10517",
+        "h5_quincy2:-18363:10518",
+        "h5_quincy2:-18363:10520",
+        "h5_quincy2:-18363:10521",
+        "h5_quincy2:-18363:10522",
+        "h5_quincy2:-18364:10514",
+        "h5_quincy2:-18364:10516",
+        "h5_quincy2:-18364:10518",
+        "h5_quincy2:-18364:10522",
+        "h5_quincy2:-18364:10523",
+        "h5_quincy2:-18365:10514",
+        "h5_quincy2:-18365:10515",
+        "h5_quincy2:-18365:10516",
+        "h5_quincy2:-18365:10519",
+        "h5_quincy2:-18365:10520",
+        "h5_quincy2:-18365:10521",
+        "h5_quincy2:-18365:10523",
+        "h5_quincy2:-18366:10515",
+        "h5_quincy2:-18366:10516",
+        "h5_quincy2:-18366:10517",
+        "h5_quincy2:-18366:10518",
+        "h5_quincy2:-18366:10519",
+        "h5_quincy2:-18366:10520",
+        "h5_quincy2:-18366:10521",
+        "h5_quincy2:-18366:10523",
+        "h5_quincy2:-18366:10524",
+        "h5_quincy2:-18367:10514",
+        "h5_quincy2:-18367:10515",
+        "h5_quincy2:-18367:10516",
+        "h5_quincy2:-18367:10517",
+        "h5_quincy2:-18367:10518",
+        "h5_quincy2:-18367:10519",
+        "h5_quincy2:-18367:10520",
+        "h5_quincy2:-18367:10522",
+        "h5_quincy2:-18367:10523",
+        "h5_quincy2:-18368:10516",
+        "h5_quincy2:-18368:10517",
+        "h5_quincy2:-18368:10518",
+        "h5_quincy2:-18368:10520",
+        "h5_quincy2:-18368:10521",
+        "h5_quincy2:-18368:10522",
+        "h5_quincy2:-18369:10516",
+        "h5_quincy2:-18369:10517",
+        "h5_quincy2:-18369:10518",
+        "h5_quincy2:-18369:10519",
+        "h5_quincy2:-18369:10520",
+        "h5_quincy2:-18369:10521",
+        "h5_quincy2:-18369:10522",
+        "h5_quincy2:-18370:10519"
+      ],
+      "test_groups": [
+        "h5_quincy2:-18360:10517",
+        "h5_quincy2:-18361:10515",
+        "h5_quincy2:-18362:10517",
+        "h5_quincy2:-18363:10515",
+        "h5_quincy2:-18363:10516",
+        "h5_quincy2:-18363:10519",
+        "h5_quincy2:-18363:10523",
+        "h5_quincy2:-18364:10517",
+        "h5_quincy2:-18364:10519",
+        "h5_quincy2:-18364:10520",
+        "h5_quincy2:-18365:10517",
+        "h5_quincy2:-18365:10518",
+        "h5_quincy2:-18365:10522",
+        "h5_quincy2:-18366:10522",
+        "h5_quincy2:-18367:10521",
+        "h5_quincy2:-18368:10515",
+        "h5_quincy2:-18368:10519"
+      ],
+      "models": {
+        "Random Forest": {
+          "overall_accuracy": 0.6836734693877551,
+          "macro_f1": 0.6921626984126984,
+          "cohen_kappa": 0.5794573643410853,
+          "confusion_matrix": [
+            [
+              17,
+              5,
+              1,
+              1
+            ],
+            [
+              2,
+              18,
+              0,
+              4
+            ],
+            [
+              0,
+              13,
+              13,
+              0
+            ],
+            [
+              2,
+              3,
+              0,
+              19
+            ]
+          ],
+          "labels": [
+            "Vegetation / Agriculture",
+            "Built-up",
+            "Bare Soil / Fallow",
+            "Water"
+          ],
+          "per_class": [
+            {
+              "class_id": 1,
+              "class_name": "Vegetation / Agriculture",
+              "precision": 0.8095238095238095,
+              "recall": 0.7083333333333334,
+              "f1": 0.7555555555555555,
+              "support": 24
+            },
+            {
+              "class_id": 2,
+              "class_name": "Built-up",
+              "precision": 0.46153846153846156,
+              "recall": 0.75,
+              "f1": 0.5714285714285714,
+              "support": 24
+            },
+            {
+              "class_id": 3,
+              "class_name": "Bare Soil / Fallow",
+              "precision": 0.9285714285714286,
+              "recall": 0.5,
+              "f1": 0.65,
+              "support": 26
+            },
+            {
+              "class_id": 4,
+              "class_name": "Water",
+              "precision": 0.7916666666666666,
+              "recall": 0.7916666666666666,
+              "f1": 0.7916666666666666,
+              "support": 24
+            }
+          ]
+        },
+        "Support Vector Machine": {
+          "overall_accuracy": 0.7244897959183674,
+          "macro_f1": 0.732088966976973,
+          "cohen_kappa": 0.6335180055401662,
+          "confusion_matrix": [
+            [
+              18,
+              4,
+              1,
+              1
+            ],
+            [
+              2,
+              19,
+              0,
+              3
+            ],
+            [
+              0,
+              11,
+              15,
+              0
+            ],
+            [
+              2,
+              3,
+              0,
+              19
+            ]
+          ],
+          "labels": [
+            "Vegetation / Agriculture",
+            "Built-up",
+            "Bare Soil / Fallow",
+            "Water"
+          ],
+          "per_class": [
+            {
+              "class_id": 1,
+              "class_name": "Vegetation / Agriculture",
+              "precision": 0.8181818181818182,
+              "recall": 0.75,
+              "f1": 0.782608695652174,
+              "support": 24
+            },
+            {
+              "class_id": 2,
+              "class_name": "Built-up",
+              "precision": 0.5135135135135135,
+              "recall": 0.7916666666666666,
+              "f1": 0.6229508196721312,
+              "support": 24
+            },
+            {
+              "class_id": 3,
+              "class_name": "Bare Soil / Fallow",
+              "precision": 0.9375,
+              "recall": 0.5769230769230769,
+              "f1": 0.7142857142857143,
+              "support": 26
+            },
+            {
+              "class_id": 4,
+              "class_name": "Water",
+              "precision": 0.8260869565217391,
+              "recall": 0.7916666666666666,
+              "f1": 0.8085106382978723,
+              "support": 24
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "n_train": 388,
+      "n_test": 92,
+      "train_groups": [
+        "h5_quincy2:-18360:10517",
+        "h5_quincy2:-18360:10518",
+        "h5_quincy2:-18360:10519",
+        "h5_quincy2:-18360:10520",
+        "h5_quincy2:-18360:10522",
+        "h5_quincy2:-18361:10515",
+        "h5_quincy2:-18361:10518",
+        "h5_quincy2:-18361:10522",
+        "h5_quincy2:-18362:10514",
+        "h5_quincy2:-18362:10515",
+        "h5_quincy2:-18362:10516",
+        "h5_quincy2:-18362:10517",
+        "h5_quincy2:-18362:10519",
+        "h5_quincy2:-18362:10520",
+        "h5_quincy2:-18362:10522",
+        "h5_quincy2:-18362:10523",
+        "h5_quincy2:-18363:10514",
+        "h5_quincy2:-18363:10515",
+        "h5_quincy2:-18363:10516",
+        "h5_quincy2:-18363:10518",
+        "h5_quincy2:-18363:10519",
+        "h5_quincy2:-18363:10521",
+        "h5_quincy2:-18363:10522",
+        "h5_quincy2:-18363:10523",
+        "h5_quincy2:-18364:10516",
+        "h5_quincy2:-18364:10517",
+        "h5_quincy2:-18364:10518",
+        "h5_quincy2:-18364:10519",
+        "h5_quincy2:-18364:10520",
+        "h5_quincy2:-18364:10522",
+        "h5_quincy2:-18364:10523",
+        "h5_quincy2:-18365:10514",
+        "h5_quincy2:-18365:10516",
+        "h5_quincy2:-18365:10517",
+        "h5_quincy2:-18365:10518",
+        "h5_quincy2:-18365:10520",
+        "h5_quincy2:-18365:10521",
+        "h5_quincy2:-18365:10522",
+        "h5_quincy2:-18365:10523",
+        "h5_quincy2:-18366:10515",
+        "h5_quincy2:-18366:10516",
+        "h5_quincy2:-18366:10517",
+        "h5_quincy2:-18366:10518",
+        "h5_quincy2:-18366:10519",
+        "h5_quincy2:-18366:10520",
+        "h5_quincy2:-18366:10521",
+        "h5_quincy2:-18366:10522",
+        "h5_quincy2:-18366:10523",
+        "h5_quincy2:-18367:10515",
+        "h5_quincy2:-18367:10516",
+        "h5_quincy2:-18367:10518",
+        "h5_quincy2:-18367:10519",
+        "h5_quincy2:-18367:10520",
+        "h5_quincy2:-18367:10521",
+        "h5_quincy2:-18367:10522",
+        "h5_quincy2:-18367:10523",
+        "h5_quincy2:-18368:10515",
+        "h5_quincy2:-18368:10516",
+        "h5_quincy2:-18368:10518",
+        "h5_quincy2:-18368:10519",
+        "h5_quincy2:-18368:10520",
+        "h5_quincy2:-18368:10521",
+        "h5_quincy2:-18368:10522",
+        "h5_quincy2:-18369:10516",
+        "h5_quincy2:-18369:10517",
+        "h5_quincy2:-18369:10518",
+        "h5_quincy2:-18369:10521",
+        "h5_quincy2:-18369:10522",
+        "h5_quincy2:-18370:10519"
+      ],
+      "test_groups": [
+        "h5_quincy2:-18359:10518",
+        "h5_quincy2:-18361:10516",
+        "h5_quincy2:-18361:10520",
+        "h5_quincy2:-18361:10521",
+        "h5_quincy2:-18362:10518",
+        "h5_quincy2:-18362:10521",
+        "h5_quincy2:-18363:10517",
+        "h5_quincy2:-18363:10520",
+        "h5_quincy2:-18364:10514",
+        "h5_quincy2:-18365:10515",
+        "h5_quincy2:-18365:10519",
+        "h5_quincy2:-18366:10524",
+        "h5_quincy2:-18367:10514",
+        "h5_quincy2:-18367:10517",
+        "h5_quincy2:-18368:10517",
+        "h5_quincy2:-18369:10519",
+        "h5_quincy2:-18369:10520"
+      ],
+      "models": {
+        "Random Forest": {
+          "overall_accuracy": 0.75,
+          "macro_f1": 0.7345969125214409,
+          "cohen_kappa": 0.6641802888430408,
+          "confusion_matrix": [
+            [
+              24,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              16,
+              4,
+              4
+            ],
+            [
+              2,
+              5,
+              10,
+              2
+            ],
+            [
+              3,
+              3,
+              0,
+              19
+            ]
+          ],
+          "labels": [
+            "Vegetation / Agriculture",
+            "Built-up",
+            "Bare Soil / Fallow",
+            "Water"
+          ],
+          "per_class": [
+            {
+              "class_id": 1,
+              "class_name": "Vegetation / Agriculture",
+              "precision": 0.8275862068965517,
+              "recall": 1.0,
+              "f1": 0.9056603773584906,
+              "support": 24
+            },
+            {
+              "class_id": 2,
+              "class_name": "Built-up",
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "f1": 0.6666666666666666,
+              "support": 24
+            },
+            {
+              "class_id": 3,
+              "class_name": "Bare Soil / Fallow",
+              "precision": 0.7142857142857143,
+              "recall": 0.5263157894736842,
+              "f1": 0.6060606060606061,
+              "support": 19
+            },
+            {
+              "class_id": 4,
+              "class_name": "Water",
+              "precision": 0.76,
+              "recall": 0.76,
+              "f1": 0.76,
+              "support": 25
+            }
+          ]
+        },
+        "Support Vector Machine": {
+          "overall_accuracy": 0.7934782608695652,
+          "macro_f1": 0.793453482791718,
+          "cohen_kappa": 0.7226717436141521,
+          "confusion_matrix": [
+            [
+              23,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              18,
+              1,
+              4
+            ],
+            [
+              1,
+              5,
+              13,
+              0
+            ],
+            [
+              2,
+              4,
+              0,
+              19
+            ]
+          ],
+          "labels": [
+            "Vegetation / Agriculture",
+            "Built-up",
+            "Bare Soil / Fallow",
+            "Water"
+          ],
+          "per_class": [
+            {
+              "class_id": 1,
+              "class_name": "Vegetation / Agriculture",
+              "precision": 0.8518518518518519,
+              "recall": 0.9583333333333334,
+              "f1": 0.9019607843137255,
+              "support": 24
+            },
+            {
+              "class_id": 2,
+              "class_name": "Built-up",
+              "precision": 0.6428571428571429,
+              "recall": 0.75,
+              "f1": 0.6923076923076923,
+              "support": 24
+            },
+            {
+              "class_id": 3,
+              "class_name": "Bare Soil / Fallow",
+              "precision": 0.9285714285714286,
+              "recall": 0.6842105263157895,
+              "f1": 0.7878787878787878,
+              "support": 19
+            },
+            {
+              "class_id": 4,
+              "class_name": "Water",
+              "precision": 0.8260869565217391,
+              "recall": 0.76,
+              "f1": 0.7916666666666666,
+              "support": 25
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "n_train": 390,
+      "n_test": 90,
+      "train_groups": [
+        "h5_quincy2:-18359:10518",
+        "h5_quincy2:-18360:10517",
+        "h5_quincy2:-18360:10518",
+        "h5_quincy2:-18360:10519",
+        "h5_quincy2:-18360:10520",
+        "h5_quincy2:-18361:10515",
+        "h5_quincy2:-18361:10516",
+        "h5_quincy2:-18361:10520",
+        "h5_quincy2:-18361:10521",
+        "h5_quincy2:-18361:10522",
+        "h5_quincy2:-18362:10514",
+        "h5_quincy2:-18362:10516",
+        "h5_quincy2:-18362:10517",
+        "h5_quincy2:-18362:10518",
+        "h5_quincy2:-18362:10519",
+        "h5_quincy2:-18362:10520",
+        "h5_quincy2:-18362:10521",
+        "h5_quincy2:-18362:10522",
+        "h5_quincy2:-18362:10523",
+        "h5_quincy2:-18363:10514",
+        "h5_quincy2:-18363:10515",
+        "h5_quincy2:-18363:10516",
+        "h5_quincy2:-18363:10517",
+        "h5_quincy2:-18363:10518",
+        "h5_quincy2:-18363:10519",
+        "h5_quincy2:-18363:10520",
+        "h5_quincy2:-18363:10521",
+        "h5_quincy2:-18363:10523",
+        "h5_quincy2:-18364:10514",
+        "h5_quincy2:-18364:10516",
+        "h5_quincy2:-18364:10517",
+        "h5_quincy2:-18364:10519",
+        "h5_quincy2:-18364:10520",
+        "h5_quincy2:-18364:10523",
+        "h5_quincy2:-18365:10515",
+        "h5_quincy2:-18365:10517",
+        "h5_quincy2:-18365:10518",
+        "h5_quincy2:-18365:10519",
+        "h5_quincy2:-18365:10522",
+        "h5_quincy2:-18365:10523",
+        "h5_quincy2:-18366:10515",
+        "h5_quincy2:-18366:10516",
+        "h5_quincy2:-18366:10519",
+        "h5_quincy2:-18366:10520",
+        "h5_quincy2:-18366:10521",
+        "h5_quincy2:-18366:10522",
+        "h5_quincy2:-18366:10523",
+        "h5_quincy2:-18366:10524",
+        "h5_quincy2:-18367:10514",
+        "h5_quincy2:-18367:10515",
+        "h5_quincy2:-18367:10517",
+        "h5_quincy2:-18367:10518",
+        "h5_quincy2:-18367:10519",
+        "h5_quincy2:-18367:10520",
+        "h5_quincy2:-18367:10521",
+        "h5_quincy2:-18367:10523",
+        "h5_quincy2:-18368:10515",
+        "h5_quincy2:-18368:10516",
+        "h5_quincy2:-18368:10517",
+        "h5_quincy2:-18368:10519",
+        "h5_quincy2:-18368:10520",
+        "h5_quincy2:-18368:10521",
+        "h5_quincy2:-18368:10522",
+        "h5_quincy2:-18369:10516",
+        "h5_quincy2:-18369:10517",
+        "h5_quincy2:-18369:10519",
+        "h5_quincy2:-18369:10520",
+        "h5_quincy2:-18369:10521",
+        "h5_quincy2:-18369:10522"
+      ],
+      "test_groups": [
+        "h5_quincy2:-18360:10522",
+        "h5_quincy2:-18361:10518",
+        "h5_quincy2:-18362:10515",
+        "h5_quincy2:-18363:10522",
+        "h5_quincy2:-18364:10518",
+        "h5_quincy2:-18364:10522",
+        "h5_quincy2:-18365:10514",
+        "h5_quincy2:-18365:10516",
+        "h5_quincy2:-18365:10520",
+        "h5_quincy2:-18365:10521",
+        "h5_quincy2:-18366:10517",
+        "h5_quincy2:-18366:10518",
+        "h5_quincy2:-18367:10516",
+        "h5_quincy2:-18367:10522",
+        "h5_quincy2:-18368:10518",
+        "h5_quincy2:-18369:10518",
+        "h5_quincy2:-18370:10519"
+      ],
+      "models": {
+        "Random Forest": {
+          "overall_accuracy": 0.7333333333333333,
+          "macro_f1": 0.728769401330377,
+          "cohen_kappa": 0.6439169139465876,
+          "confusion_matrix": [
+            [
+              21,
+              2,
+              1,
+              0
+            ],
+            [
+              8,
+              10,
+              4,
+              2
+            ],
+            [
+              0,
+              3,
+              16,
+              0
+            ],
+            [
+              2,
+              2,
+              0,
+              19
+            ]
+          ],
+          "labels": [
+            "Vegetation / Agriculture",
+            "Built-up",
+            "Bare Soil / Fallow",
+            "Water"
+          ],
+          "per_class": [
+            {
+              "class_id": 1,
+              "class_name": "Vegetation / Agriculture",
+              "precision": 0.6774193548387096,
+              "recall": 0.875,
+              "f1": 0.7636363636363637,
+              "support": 24
+            },
+            {
+              "class_id": 2,
+              "class_name": "Built-up",
+              "precision": 0.5882352941176471,
+              "recall": 0.4166666666666667,
+              "f1": 0.4878048780487805,
+              "support": 24
+            },
+            {
+              "class_id": 3,
+              "class_name": "Bare Soil / Fallow",
+              "precision": 0.7619047619047619,
+              "recall": 0.8421052631578947,
+              "f1": 0.8,
+              "support": 19
+            },
+            {
+              "class_id": 4,
+              "class_name": "Water",
+              "precision": 0.9047619047619048,
+              "recall": 0.8260869565217391,
+              "f1": 0.8636363636363636,
+              "support": 23
+            }
+          ]
+        },
+        "Support Vector Machine": {
+          "overall_accuracy": 0.7666666666666667,
+          "macro_f1": 0.7674048174048175,
+          "cohen_kappa": 0.6881702689325193,
+          "confusion_matrix": [
+            [
+              21,
+              3,
+              0,
+              0
+            ],
+            [
+              5,
+              13,
+              4,
+              2
+            ],
+            [
+              0,
+              3,
+              16,
+              0
+            ],
+            [
+              2,
+              2,
+              0,
+              19
+            ]
+          ],
+          "labels": [
+            "Vegetation / Agriculture",
+            "Built-up",
+            "Bare Soil / Fallow",
+            "Water"
+          ],
+          "per_class": [
+            {
+              "class_id": 1,
+              "class_name": "Vegetation / Agriculture",
+              "precision": 0.75,
+              "recall": 0.875,
+              "f1": 0.8076923076923077,
+              "support": 24
+            },
+            {
+              "class_id": 2,
+              "class_name": "Built-up",
+              "precision": 0.6190476190476191,
+              "recall": 0.5416666666666666,
+              "f1": 0.5777777777777777,
+              "support": 24
+            },
+            {
+              "class_id": 3,
+              "class_name": "Bare Soil / Fallow",
+              "precision": 0.8,
+              "recall": 0.8421052631578947,
+              "f1": 0.8205128205128205,
+              "support": 19
+            },
+            {
+              "class_id": 4,
+              "class_name": "Water",
+              "precision": 0.9047619047619048,
+              "recall": 0.8260869565217391,
+              "f1": 0.8636363636363636,
+              "support": 23
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "gini_feature_importance": [
+    {
+      "feature": "SR_B2",
+      "importance": 0.092659139322504
+    },
+    {
+      "feature": "SR_B3",
+      "importance": 0.06656814873398642
+    },
+    {
+      "feature": "SR_B4",
+      "importance": 0.08310129651436707
+    },
+    {
+      "feature": "SR_B5",
+      "importance": 0.14394206565046286
+    },
+    {
+      "feature": "SR_B6",
+      "importance": 0.09848463916254567
+    },
+    {
+      "feature": "SR_B7",
+      "importance": 0.14434868948873483
+    },
+    {
+      "feature": "NDVI",
+      "importance": 0.08825726564243735
+    },
+    {
+      "feature": "NDBI",
+      "importance": 0.05305171839026064
+    },
+    {
+      "feature": "MNDWI",
+      "importance": 0.09362625809935417
+    },
+    {
+      "feature": "Albedo",
+      "importance": 0.13596077899534714
+    }
+  ],
+  "limitations": [
+    "Development-only data: these scores are not field accuracy.",
+    "Spatial blocks reduce but do not eliminate spatial dependence; no buffer gap is enforced.",
+    "Sample metrics are not area-adjusted accuracy or proof of operational heat.",
+    "Final fitted models are for inference; scores use held-out predictions only."
+  ]
+}

@@ -19,7 +19,7 @@ class DashboardTests(unittest.TestCase):
                     self.assertFalse(app.exception, [e.message for e in app.exception])
                     self.assertIn("Boardman" if site == "aws_pdx" else "Quincy", app.title[0].value)
                     if site == "h5_quincy2" and page == "Saved DIP artifacts":
-                        self.assertTrue(any("never substituted" in item.value for item in app.info))
+                        self.assertTrue(any("Quincy built-up area" in item.value for item in app.subheader))
 
 
 if __name__ == "__main__":
