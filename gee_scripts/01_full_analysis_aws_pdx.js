@@ -84,13 +84,13 @@ var FV_MIN = 0.7;                      // Fraksi piksel valid minimum per citra
 var THR_NDBI = -0.1;                   // Ambang awal NDBI
 var THR_NDVI_BUILT = 0.2;              // Ambang batas vegetasi vs terbangun
 
-// Kronologi AWS PDX:
-// Pra-konstruksi: 2019-2021 | Transisi/Konstruksi: 2022-2024 | Pasca-konstruksi/Operasional: 2025-2026
+// Jendela kandidat lama, belum diverifikasi per gedung dari citra bertanggal:
+// awal 2019-2021 | transisi 2022-2024 | akhir 2025-2026. Bukan tanggal operasi terverifikasi.
 var PRE_TAHUN  = [2019, 2020, 2021];
 var POST_TAHUN = [2025, 2026];
 var K_TAHUN = 2025;                    // Tahun acuan untuk K-means dan kalibrasi
 
-// Sakelar Modul (Semua diaktifkan secara berurutan)
+// Sakelar modul eksploratif; DiD tetap nonaktif sampai kontrol dan periode valid.
 var RUN_TERSEDIA   = true;   // Tahap 2 & Gerbang G3: Ketersediaan citra bersih
 var RUN_SERI       = true;   // Tahap 3 & 9: Runtun waktu tahunan per zona
 var RUN_BUILT      = true;   // Tahap 6: Peta tahun mulai terbangun persisten
@@ -100,7 +100,7 @@ var RUN_KMEANS     = true;   // Tahap 4: Clustering tanpa supervisi (k = 5, 10, 
 var RUN_TREN       = true;   // Tahap 9: Analisis tren piksel (Sen's Slope & Mann-Kendall)
 var RUN_REGRESI    = true;   // Tahap 11: Regresi spasial kovariat (NDVI, NDBI, elevasi, albedo, jarak)
 var RUN_IKTL       = true;   // Tahap 12: Indeks Koinsidensi Termal-Lahan & ablasi
-var RUN_PEMBANDING = true;   // Tahap 13: Pembanding berpasangan (Difference-in-Differences)
+var RUN_PEMBANDING = false;  // Nonaktif sampai kontrol, periode, dan pre-trend diverifikasi
 
 // ================= 1. ZONA SPASIAL & AREA REFERENSI =============
 var aoi = campus.buffer(2500);
@@ -131,9 +131,9 @@ var refMask = wc.eq(40).and(lereng.lt(3));
 var refGeom = campus.buffer(12000).difference(campus.buffer(5000));
 Map.addLayer(refMask.updateMask(refMask).clip(refGeom), {palette: ['00cc66']}, 'Area Referensi Pertanian', false);
 
-// Area Pembanding Berpasangan (Tingkat C - Fasilitas Non-Pusat Data di kawasan industri terdekat)
-var pembandingGeom = ee.Geometry.Point([-119.6975, 45.8361]).buffer(400); // Plot industri/logistik Boardman
-Map.addLayer(pembandingGeom, {color: 'magenta'}, 'Kontrol Pembanding Berpasangan (DiD)', false);
+// Titik perbandingan kandidat belum diverifikasi sebagai lokasi industri non-DC.
+var pembandingGeom = ee.Geometry.Point([-119.6975, 45.8361]).buffer(400);
+Map.addLayer(pembandingGeom, {color: 'magenta'}, 'Kandidat pembanding (belum terverifikasi)', false);
 
 // ================= 2. PREPROCESSING & PENGAYAAN BAND ============
 var L8 = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2');
@@ -398,9 +398,9 @@ function utama(ref) {
     tambah(function (selesai) {
       var palLST = ['blue', 'cyan', 'yellow', 'orange', 'red'];
       var palDiv = ['0000ff', 'ffffff', 'ff0000'];
-      Map.addLayer(pre.select('LST').clip(aoi), {min: 25, max: 48, palette: palLST}, 'LST Pra-Konstruksi (C)', false);
-      Map.addLayer(post.select('LST').clip(aoi), {min: 25, max: 48, palette: palLST}, 'LST Pasca-Konstruksi (C)');
-      Map.addLayer(dLSTanom.updateMask(tanpaAir).clip(aoi), {min: -4, max: 4, palette: palDiv}, 'Perubahan Anomali LST (Pasca - Pra)');
+      Map.addLayer(pre.select('LST').clip(aoi), {min: 25, max: 48, palette: palLST}, 'LST - Jendela Awal Kandidat 2019-2021 (C)', false);
+      Map.addLayer(post.select('LST').clip(aoi), {min: 25, max: 48, palette: palLST}, 'LST - Jendela Akhir Kandidat 2025-2026 (C)');
+      Map.addLayer(dLSTanom.updateMask(tanpaAir).clip(aoi), {min: -4, max: 4, palette: palDiv}, 'Perubahan Anomali LST (Jendela Akhir - Awal; Kandidat)');
 
       var stackZona = ee.Image.cat([
         pre.select('LSTanom').rename('anom_pre'),
@@ -416,7 +416,7 @@ function utama(ref) {
         print('5) Rerata Perubahan Anomali Termal Per Zona', tabel);
         print(ui.Chart.feature.byFeature(tabel, 'zona', ['anom_pre', 'anom_post'])
             .setChartType('ColumnChart')
-            .setOptions({title: 'Perbandingan Anomali LST Sebelum vs Sesudah Konstruksi'}));
+            .setOptions({title: 'Anomali LST antara Jendela Awal dan Akhir Kandidat'}));
 
         var getZ = function (zName, p) {
           for (var i = 0; i < r.features.length; i++) {
@@ -426,8 +426,8 @@ function utama(ref) {
         };
         var Gpre = (getZ('3_1-2km', 'anom_pre') - getZ('1_0-500m', 'anom_pre')) / 1.25;
         var Gpost = (getZ('3_1-2km', 'anom_post') - getZ('1_0-500m', 'anom_post')) / 1.25;
-        print('Gradien Spasial Pra-Konstruksi (C/km):', Gpre);
-        print('Gradien Spasial Pasca-Konstruksi (C/km):', Gpost);
+        print('Gradien Spasial - Jendela Awal Kandidat (C/km):', Gpre);
+        print('Gradien Spasial - Jendela Akhir Kandidat (C/km):', Gpost);
         print('Perubahan Gradien Spasial (Delta G):', Gpost - Gpre);
 
         // Audit Emisivitas ASTER GED
@@ -524,8 +524,8 @@ function utama(ref) {
       };
 
       ee.Dictionary({
-        pre: fitRegresi(pre, 'Pra-Konstruksi'),
-        post: fitRegresi(post, 'Pasca-Konstruksi')
+        pre: fitRegresi(pre, 'Jendela awal kandidat'),
+        post: fitRegresi(post, 'Jendela akhir kandidat')
       }).evaluate(function (d, err) {
         if (err) { print('Tahap 8 Error:', err); selesai(); return; }
         var formatKoef = function (arr) {
@@ -534,9 +534,9 @@ function utama(ref) {
             b3_Elevasi: arr[3], b4_Albedo: arr[4], b5_Jarak_km: arr[5]
           };
         };
-        print('8) Model Regresi Kovariat Pra-Konstruksi:', formatKoef(d.pre.koefisien));
-        print('8) Model Regresi Kovariat Pasca-Konstruksi:', formatKoef(d.post.koefisien));
-        print('Perubahan Efek Jarak (b5 Pasca - Pra):', (d.post.koefisien[5] - d.pre.koefisien[5]));
+        print('8) Model Regresi Kovariat - Jendela Awal Kandidat:', formatKoef(d.pre.koefisien));
+        print('8) Model Regresi Kovariat - Jendela Akhir Kandidat:', formatKoef(d.post.koefisien));
+        print('Perbedaan koefisien jarak antara dua jendela kandidat:', (d.post.koefisien[5] - d.pre.koefisien[5]));
         selesai();
       });
     });

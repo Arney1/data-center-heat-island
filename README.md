@@ -280,8 +280,11 @@ imagery access, and reference polygons and has not been performed in this update
 - The geodesic audit measures the configured polygons, not verified facility parcels.
 - Quincy construction periods remain unset. Boardman's 2019–2021 / 2025–2026
   periods remain candidate legacy windows: the 2022 county permit and secondary
-  2024 build-year listing do not verify the digitized footprint or completion dates.
-  See the [Boardman audit](docs/BOARDMAN_CHRONOLOGY_AUDIT.md) and
+  2024 build-year listing do not verify construction dates. The supplied GEE
+  screenshot supports the current connected-campus outline, not its legal parcel
+  boundary or history. The 400 m comparison point is unverified, so paired DiD is
+  disabled; the cropland ring is regional context, not a causal control. See the
+  [Boardman audit](docs/BOARDMAN_CHRONOLOGY_AUDIT.md) and
   [Quincy audit](docs/QUINCY_CHRONOLOGY_AUDIT.md). Ownership changes are not
   construction dates.
 - Pixel-sample accuracy is not error-adjusted mapped area or proof of waste heat.

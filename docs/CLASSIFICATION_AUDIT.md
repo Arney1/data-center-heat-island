@@ -83,8 +83,10 @@ Still required for empirical completion:
    identity and chronology, before making before/after or causal claims. See the
    [Boardman chronology audit](BOARDMAN_CHRONOLOGY_AUDIT.md) and
    [Quincy chronology audit](QUINCY_CHRONOLOGY_AUDIT.md).
-5. Separate checks of regional references, industrial controls, and historical
-   image counts before treating legacy DIP outputs as verified results.
+5. Boardman’s paired DiD is disabled: its 400 m comparison point is not verified
+   as an industrial non-data-center site, and the WorldCover-based cropland ring is
+   a regional reference candidate, not a causal control. Check image counts and
+   reference coverage before treating legacy DIP outputs as verified results.
 
 Technical basis: [Earth Engine classification](https://developers.google.com/earth-engine/guides/classification),
 [grouped validation](https://scikit-learn.org/stable/modules/cross_validation.html),

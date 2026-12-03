@@ -87,7 +87,10 @@ citra bertanggal harus mendahului pemilihan periode final.
   jarak bukan estimasi kausal panas server.
 - IKTL adalah indeks deskriptif; kelas dan bobot perlu sensitivitas/ablasi.
 - DiD memerlukan kontrol relevan, periode sah, parallel trends, uji plasebo dan
-  ketidakpastian. Kandidat koordinat kontrol Quincy belum tervalidasi.
+  ketidakpastian. Kandidat titik Boardman berada pada jalan lokal menurut
+  [OpenStreetMap](https://www.openstreetmap.org/way/1374895932),
+  tetapi bukan berarti lahan di buffer 400 m adalah kawasan industri non-DC;
+  titik Quincy juga belum tervalidasi. DiD Boardman kini nonaktif.
 
 ## 6. DIP dan ML
 
