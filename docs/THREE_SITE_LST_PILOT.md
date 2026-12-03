@@ -1,0 +1,65 @@
+# Three-site DIP and LST regression pilot
+
+The pilot asks whether Landsat NDVI and NDBI improve estimates of seasonal
+zonal land-surface temperature at a held-out site. The input is one row per
+zone and year. The indices are from the target year, so the experiment is a
+historical estimation test. A point-level experiment would require pixel data.
+
+## Local data audit
+
+| Site | Evidence reviewed | Outstanding check |
+|---|---|---|
+| Boardman | The legacy CSV has 84 rows. Mean NDVI shifts from 0.294 in 2013–2022 to 0.173 in 2023–2026. Mean NDBI shifts from −0.145 to 0.013. | Recreate the series with recorded scene IDs and QA. The shift may reflect physical change, data processing, or both. |
+| Quincy | The spectral estimate inside the roof zone changes from 0 ha in 2013–2015 to 1.39 ha in 2016 and stays near that level in 2017–2018. The Genesis application documents a planned expansion at 1500 M Street NE. | Inspect dated aerial imagery against the digitized polygons and the official site plan. Keep 2016 as a candidate physical transition. The building's opening date remains unverified. |
+| Prineville | The classification CSV has 164 pixels from 24 reference IDs. Its rows cite a Landsat reference dated 2025-07-19. Vegetation, built-up, bare soil and water contain 49, 43, 60 and 12 pixels respectively. The availability CSV records 2–5 clean campus scenes per year in 2013–2021 and 9–12 in 2022–2026 using the stored 70% threshold. | Check the original reference polygons and image identifiers, especially the five water reference IDs. The label source is from the same sensor family as the predictors, so assess labels against higher-resolution dated imagery before making field-accuracy claims. |
+
+[Genesis site plan](https://ecology.wa.gov/getattachment/68ce68d0-598a-4504-b900-edb7d2022517/20151223YahooNoticeofConstructionApp.pdf#page=36) · [2015 Washington NAIP imagery](https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2015_CONUS/ImageServer)
+
+## Executed experiment
+
+Run `python -m dip_pipeline.ml.lst_pilot` from the project root. The first
+experiment trains on 2013–2022 from all three sites and tests on 2023–2026.
+The second holds out both the target site and the test years. Each transfer
+test trains on 120 rows from the other two sites and evaluates 24 target rows.
+Site IDs are excluded from transfer predictors. The forest uses seed 42 and
+fixed parameters, and the baseline is fitted only on training-site zone means.
+
+| Held-out site | Training-zone mean MAE | RF zone MAE | RF zone + NDVI/NDBI MAE | RF with indices RMSE |
+|---|---:|---:|---:|---:|
+| Boardman | 9.85 °C | 9.84 °C | 11.86 °C | 12.27 °C |
+| Quincy | 1.99 °C | 2.04 °C | 5.63 °C | 6.15 °C |
+| Prineville | 10.89 °C | 10.91 °C | 4.56 °C | 4.71 °C |
+
+The indices improve transfer to Prineville and worsen transfer to Boardman and
+Quincy in this run. The existing CSVs have mixed provenance. The 24 rows per
+site cover four years and include overlapping zones, so they should not be
+treated as 24 independent replicates. These figures establish a baseline for
+reruns with a common export protocol.
+
+## Common Earth Engine export
+
+Open `gee_scripts/03_common_lst_export.js` in Code Editor. Run it once for each
+`SITE_ID` (`aws_pdx`, `h5_quincy2`, `meta_prineville`) and submit the two Drive
+tasks it creates. The script uses the same Landsat 8/9 Tier 1 L2SP collections,
+June–September median, shared optical and thermal mask, six campus zones, and
+30 m UTM output grid. Each zonal table supplies coverage alongside absolute LST,
+and the scene manifest records product IDs, dates, and valid campus fractions.
+Count scenes with `campus_valid_fraction >= 0.70` by site and year for the
+availability audit. The thermal measurement's native resolution is coarser
+than the 30 m sampling grid. The Quincy view also lists and displays available
+dated NAIP imagery for a footprint check.
+
+Save the downloads in a separate directory and run:
+
+```bash
+python -m dip_pipeline.ml.lst_pilot --common-export-dir PATH_TO_EXPORTS
+```
+
+This mode reports composite coverage below 70% and retains complete rows for
+consistent comparison with the first pilot. Before making a publication claim,
+specify a coverage rule, check sensitivity to excluding low-coverage years,
+and add a site-and-time evaluation that reports uncertainty by year and site.
+The export script passed JavaScript syntax checking. Live export and visual NAIP
+inspection still require an authenticated Earth Engine session.
+
+[Landsat 8 Collection 2 Level-2 catalog](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2)

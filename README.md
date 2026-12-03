@@ -122,6 +122,11 @@ a land-cover classifier. LST and LST anomalies use °C; they are not air tempera
 
 ## Audit local artifacts
 
+The [three-site LST pilot](docs/THREE_SITE_LST_PILOT.md) records the Boardman,
+Quincy, and Prineville data checks, the observed transfer errors, and the common
+Earth Engine export procedure. Run `python -m dip_pipeline.ml.lst_pilot` to
+reproduce the exploration with the repository CSVs.
+
 ```bash
 python -m dip_pipeline.audit --output data/processed/classification/local_audit.json
 python -m dip_pipeline.ml.runner_ml audit --csv data/processed/ml_feature_dataset.csv
