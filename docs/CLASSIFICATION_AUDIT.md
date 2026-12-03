@@ -79,8 +79,10 @@ Still required for empirical completion:
 1. Dated, independently interpreted reference regions across both AOIs.
 2. Actual GEE sample and feature-raster exports for each site/year.
 3. Review of label quality, coverage, spatial dependence, and block sensitivity.
-4. Validation of Quincy footprint identity and construction chronology before
-   before/after or causal language.
+4. Validate the Boardman footprint and candidate chronology, and Quincy footprint
+   identity and chronology, before making before/after or causal claims. See the
+   [Boardman chronology audit](BOARDMAN_CHRONOLOGY_AUDIT.md) and
+   [Quincy chronology audit](QUINCY_CHRONOLOGY_AUDIT.md).
 5. Separate checks of regional references, industrial controls, and historical
    image counts before treating legacy DIP outputs as verified results.
 

@@ -24,7 +24,9 @@ The Quincy run measures agreement with Dynamic World labels. Overall accuracy
 against those labels is 74.4% for RF and 77.9% for SVM. Independent land-cover
 validation is pending. The dashboard shows the spatial runs and their provenance.
 
-Read the [audit report](docs/CLASSIFICATION_AUDIT.md) and
+Read the [classification audit](docs/CLASSIFICATION_AUDIT.md),
+[Boardman chronology audit](docs/BOARDMAN_CHRONOLOGY_AUDIT.md),
+[Quincy chronology audit](docs/QUINCY_CHRONOLOGY_AUDIT.md), and
 [step-by-step GEE/classification guide](docs/SUPERVISED_CLASSIFICATION.md).
 
 ## What does “whole-area classification” mean?
@@ -276,8 +278,12 @@ imagery access, and reference polygons and has not been performed in this update
 ## Scientific limits and sources
 
 - The geodesic audit measures the configured polygons, not verified facility parcels.
-- Quincy construction periods remain unset. Boardman's pre/post periods are legacy
-  assumptions requiring evidence; ownership changes are not construction dates.
+- Quincy construction periods remain unset. Boardman's 2019–2021 / 2025–2026
+  periods remain candidate legacy windows: the 2022 county permit and secondary
+  2024 build-year listing do not verify the digitized footprint or completion dates.
+  See the [Boardman audit](docs/BOARDMAN_CHRONOLOGY_AUDIT.md) and
+  [Quincy audit](docs/QUINCY_CHRONOLOGY_AUDIT.md). Ownership changes are not
+  construction dates.
 - Pixel-sample accuracy is not error-adjusted mapped area or proof of waste heat.
 - Landsat's 30 m output grid does not create independent 30 m thermal observations.
 - Independent samples, representative reference coverage, spatial sensitivity,

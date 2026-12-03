@@ -59,10 +59,14 @@ data center: jenis penggunaan bangunan memerlukan referensi lain.
   sampel referensi menggunakan citra bertanggal, cek silang dan pisahkan polygon
   label train dari test. Jangan menganggap WorldCover satu tahun sebagai kebenaran
   historis seluruh periode.
-- Verifikasi enam poligon Quincy: ada tumpang tindih, sehingga union diperlukan
-  sebelum luas dijumlahkan. Jangan menyebutnya enam gedung/data hall terverifikasi.
-- Status kronologi: ikuti [audit Quincy](QUINCY_CHRONOLOGY_AUDIT.md). Jangan memilih
-  batas waktu hanya karena menghasilkan perubahan suhu terbesar.
+- Verifikasi enam anotasi atap Quincy: beberapa tumpang tindih, sehingga union
+  diperlukan sebelum luas dijumlahkan. Jangan menyebutnya enam gedung/data hall
+  yang sudah terverifikasi.
+- Cocokkan empat poligon atap Boardman dengan site plan yang disetujui dan citra
+  bertanggal; geometri lokal belum diverifikasi terhadap batas persil.
+- Status kronologi: ikuti [audit Boardman](BOARDMAN_CHRONOLOGY_AUDIT.md) dan
+  [audit Quincy](QUINCY_CHRONOLOGY_AUDIT.md). Jangan memilih periode hanya karena
+  menghasilkan perubahan suhu terbesar.
 
 ### B. Baseline dan ablasi klasifikasi
 

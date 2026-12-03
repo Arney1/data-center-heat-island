@@ -9,8 +9,8 @@ from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
 from .config import PROCESSED_DATA_DIR, SITES
-from .timeseries import load_zonal_timeseries
 from .ml.dataset import MLDatasetManager
+from .timeseries import load_zonal_timeseries
 
 
 def audit_project():
@@ -60,6 +60,7 @@ def audit_project():
                                         "reference_date", "reference_source"} - set(frame)),
             "claim_status": "unverified_legacy_not_field_accuracy"}
     report["research_blockers"] = ["Review independent reference-label quality and spatial coverage at each site.",
+        "Boardman candidate chronology relies on a county zoning approval and a secondary 2024 build-year listing; the digitized footprint and exact construction dates remain unverified.",
         "Quincy footprint identity and construction chronology remain unverified.",
         "The old 100% accuracy result uses a random split and unknown data provenance.",
         "Image counts, control suitability, and historical construction dates are not established by local CSVs."]
