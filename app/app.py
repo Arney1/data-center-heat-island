@@ -1,13 +1,13 @@
-"""Consistent two-site dashboard for LST, land cover, and audited results."""
-import json
+"""Dashboard for the blueprint's Landsat LST cross-site regression study."""
 import sys
 from pathlib import Path
 
 import folium
-import numpy as np
 import pandas as pd
 import plotly.express as px
+import plotly.graph_objects as go
 import streamlit as st
+from plotly.subplots import make_subplots
 from streamlit_folium import st_folium
 
 BASE_DIR = Path(__file__).resolve().parents[1]
@@ -17,20 +17,40 @@ from dip_pipeline.config import SITES
 from dip_pipeline.timeseries import load_zonal_timeseries
 
 DATA_DIR = BASE_DIR / "data" / "processed"
-st.set_page_config(page_title="Data Center LST & Land Cover", page_icon="🛰️", layout="wide")
-SITE_LABELS = {"aws_pdx": "AWS Boardman", "h5_quincy2": "H5 Quincy II",
-               "meta_prineville": "Meta Prineville"}
-site_id = st.sidebar.selectbox("Study site", list(SITE_LABELS), format_func=SITE_LABELS.get)
+RESEARCH_RUNS = {
+    "Common coverage (70%, >=1 clean scene)": "research_common_run",
+    "Strict sensitivity (80%, >=2 clean scenes)": "research_common_strict",
+}
+SITE_LABELS = {
+    "aws_pdx": "AWS PDX Boardman",
+    "h5_quincy2": "H5 Quincy II",
+    "meta_prineville": "Meta Prineville",
+}
+MODEL_LABELS = {
+    "zone_mean": "Training-zone mean",
+    "rf_base": "RF + zone",
+    "rf_indices": "RF + zone + NDVI/NDBI",
+}
+SPLIT_LABELS = {
+    "site": "Site holdout (train on other two sites)",
+    "year": "Year holdout (train 2013–2022; test 2023–2026)",
+    "site_and_year": "Joint holdout (other sites, 2013–2022 → target site, 2023–2026)",
+}
+SCOPE_LABELS = {
+    "all_zones": "All zones (primary)",
+    "disjoint_zones": "Disjoint zones (exclude full-campus aggregate)",
+    "campus_only": "Full-campus zone only",
+}
+
+st.set_page_config(page_title="Cross-site Landsat LST", page_icon="🛰️", layout="wide")
+site_id = st.sidebar.selectbox("Target / study site", list(SITE_LABELS),
+                               format_func=SITE_LABELS.get)
 site = SITES[site_id]
-page = st.sidebar.radio("Explore", ["Overview", "Study area", "LST & spectral time series",
-                                    "Supervised classification", "Saved DIP artifacts"])
-st.sidebar.caption("Landsat 8/9 Collection 2 Level-2 • June–September • 2013–2026")
-st.sidebar.caption("30 m optical grid; thermal measurements originate at 100 m.")
-st.title(f"{SITE_LABELS[site_id]} — LST & Land Cover")
-
-
-def read_json(path):
-    return json.loads(path.read_text(encoding="utf-8-sig"))
+page = st.sidebar.radio("Explore", ["Research results", "Overview",
+                                    "LST, NDVI/NDBI & image coverage", "Study area"])
+st.sidebar.caption("Landsat 8/9 Collection 2 Level-2 · June–September · 2013–2026")
+st.sidebar.caption("30 m output grid; Landsat thermal source observations are coarser.")
+st.title("Cross-site Landsat LST estimation")
 
 
 def read_timeseries():
@@ -38,10 +58,11 @@ def read_timeseries():
                 else f"{site_id}_timeseries.csv")
     saved = DATA_DIR / filename
     if saved.is_file():
-        with st.sidebar.expander("Use a different time-series CSV"):
-            uploaded = st.file_uploader("Upload a GEE time-series CSV", type="csv", key=f"ts_{site_id}")
+        with st.sidebar.expander("Review another zonal time-series CSV"):
+            uploaded = st.file_uploader("Upload a CSV", type="csv", key=f"ts_{site_id}")
     else:
-        uploaded = st.sidebar.file_uploader("Upload a GEE time-series CSV", type="csv", key=f"ts_{site_id}")
+        uploaded = st.sidebar.file_uploader("Upload a zonal time-series CSV", type="csv",
+                                            key=f"ts_{site_id}")
     source = uploaded if uploaded is not None else saved
     if uploaded is None and not saved.is_file():
         return None
@@ -53,239 +74,233 @@ def read_timeseries():
         st.error(f"The time-series CSV could not be loaded: {error}")
         return None
 
-SITE_NOTES = {
-    "meta_prineville": [
-        "LSTanom uses an irrigated-valley reference (WorldCover class 40) that is far cooler than the high-desert site, so anomalies are large in every zone. Use LST as the primary variable.",
-        "The 0–500 m to 1–2 km rings also contain other buildings (e.g. other data-center facilities) and different land cover (river, golf course, town). Ring gradients are not an estimate of a campus effect.",
-    ],
-}
-
-QUINCY_TRANSITION_NOTE = (
-    "The Landsat series begins in 2013. The built-up estimate within the digitized roof zone "
-    "rose from 0 ha in 2013–2015 to 1.39 ha in 2016, suggesting a physical transition around "
-    "2016. The footprint match to Project Genesis and the opening date still need verification. "
-    "[Project Genesis permit application](https://ecology.wa.gov/getattachment/68ce68d0-598a-4504-b900-edb7d2022517/20151223YahooNoticeofConstructionApp.pdf#page=9)"
-)
 
 def read_availability():
     path = DATA_DIR / f"{site_id}_availability.csv"
-    if not path.exists():
+    if not path.is_file():
         return None
     try:
         frame = pd.read_csv(path)
-        needed = ["tahun", "total_scene", "scene_bersih_70"]
-        missing = [column for column in needed if column not in frame.columns]
-        if missing:
-            raise ValueError(f"missing columns: {missing}")
-        if "site_id" in frame.columns and not frame["site_id"].eq(site_id).all():
+        needed = {"tahun", "total_scene", "scene_bersih_70"}
+        if not needed.issubset(frame.columns):
+            raise ValueError(f"Missing columns: {sorted(needed - set(frame.columns))}")
+        if "site_id" in frame and not frame["site_id"].eq(site_id).all():
             raise ValueError(f"site_id must be {site_id}")
         for column in needed:
             frame[column] = pd.to_numeric(frame[column], errors="raise")
         if frame["tahun"].duplicated().any():
-            raise ValueError("duplicate years")
+            raise ValueError("Duplicate years")
         return frame.sort_values("tahun")
     except (ValueError, OSError, UnicodeError) as error:
-        st.error(f"The availability CSV could not be loaded: {error}")
+        st.error(f"The scene-availability CSV could not be loaded: {error}")
         return None
+
+
+def read_research_run(run_name):
+    directory = DATA_DIR / run_name
+    scores = pd.read_csv(directory / "scores.csv")
+    predictions = pd.read_csv(directory / "predictions.csv")
+    coverage_path = directory / "coverage.csv"
+    coverage = pd.read_csv(coverage_path) if coverage_path.is_file() else None
+    score_columns = {"scope", "split", "site_id", "model", "n_train", "n_test",
+                     "test_years", "mae_c", "rmse_c", "bias_c"}
+    prediction_columns = {"scope", "split", "site_id", "tahun", "zona", "model",
+                          "LST", "estimated_lst_c", "error_c"}
+    if not score_columns.issubset(scores.columns):
+        raise ValueError(f"Invalid scores.csv schema in {run_name}.")
+    if not prediction_columns.issubset(predictions.columns):
+        raise ValueError(f"Invalid predictions.csv schema in {run_name}.")
+    if coverage is not None and not {"site_id", "tahun", "zona", "included"}.issubset(coverage.columns):
+        raise ValueError(f"Invalid coverage.csv schema in {run_name}.")
+    return scores, predictions, coverage
+
 
 def site_map():
     lon, lat = site["campus_centroid"]
-    result = folium.Map(location=[lat, lon], zoom_start=14, tiles="OpenStreetMap")
-    folium.Polygon([[p[1], p[0]] for p in site["campus_bounds"]],
-                   color="cyan", weight=3, tooltip="Digitized campus boundary").add_to(result)
-    for i, ring in enumerate(site["buildings_multipolygon"]):
-        folium.Polygon([[p[1], p[0]] for p in ring], color="red", fill=True,
-                       fill_opacity=0.3, tooltip=f"Roof annotation {i + 1}").add_to(result)
+    result = folium.Map(location=[lat, lon], zoom_start=13, tiles="OpenStreetMap")
+    folium.Polygon([[point[1], point[0]] for point in site["campus_bounds"]],
+                   color="cyan", weight=3, tooltip="Study campus boundary").add_to(result)
+    folium.Marker([lat, lon], tooltip=SITE_LABELS[site_id]).add_to(result)
     return result
 
 
-def show_scores(scores):
-    rows = [{"Model": name, "Overall accuracy": values["overall_accuracy"],
-             "Macro F1": values["macro_f1"], "Cohen's kappa": values["cohen_kappa"]}
-            for name, values in scores.items()]
-    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
-    model = st.selectbox("Model details", list(scores))
-    values = scores[model]
-    matrix = pd.DataFrame(values["confusion_matrix"], index=values["labels"], columns=values["labels"])
-    st.plotly_chart(px.imshow(matrix, text_auto=True, color_continuous_scale="Blues",
-                             labels={"x": "Predicted class", "y": "Reference class", "color": "Samples"}),
-                    width="stretch")
-    st.dataframe(pd.DataFrame(values["per_class"]), hide_index=True, width="stretch")
+def show_index_comparison(frame, zones):
+    preferred = "0_tapak_penuh" if "0_tapak_penuh" in zones else zones[0]
+    zone = st.selectbox("Zone for NDVI/NDBI comparison", zones,
+                        index=zones.index(preferred), key=f"indices_{site_id}")
+    series = frame.loc[frame.zona.eq(zone)].sort_values("tahun")
+    figure = make_subplots(specs=[[{"secondary_y": True}]])
+    figure.add_trace(go.Scatter(x=series.tahun, y=series.NDVI, mode="lines+markers",
+                                name="NDVI"), secondary_y=False)
+    figure.add_trace(go.Scatter(x=series.tahun, y=series.NDBI, mode="lines+markers",
+                                name="NDBI"), secondary_y=True)
+    figure.update_layout(title=f"NDVI and NDBI · {zone}", xaxis_title="Year",
+                         legend={"orientation": "h", "y": 1.12})
+    figure.update_yaxes(title_text="NDVI", secondary_y=False)
+    figure.update_yaxes(title_text="NDBI", secondary_y=True)
+    st.plotly_chart(figure, width="stretch")
+    changes = []
+    for index_name in ("NDVI", "NDBI"):
+        valid = series.dropna(subset=[index_name])
+        if valid.empty:
+            changes.append({"Index": index_name, "Valid years": 0,
+                            "First value": None, "Last value": None, "Change": None})
+        else:
+            changes.append({"Index": index_name, "Valid years": len(valid),
+                            "First value": valid.iloc[0][index_name],
+                            "Last value": valid.iloc[-1][index_name],
+                            "Change": valid.iloc[-1][index_name] - valid.iloc[0][index_name]})
+    st.dataframe(pd.DataFrame(changes), hide_index=True, width="stretch")
+    st.caption("NDVI uses NIR and red; NDBI uses SWIR1 and NIR. They are not complements, so both can decrease. The axes use separate scales. Endpoint changes are descriptive; check scene manifests and valid-pixel support before interpreting them.")
 
 
-if page == "Overview":
-    st.write("Explore surface temperature and land cover at the configured data-center study sites using the same navigation.")
-    st.write(f"**Location:** {site['location']}")
-    st.write(f"**Digitized roof polygons:** {len(site['buildings_multipolygon'])}")
-    st.caption("Roof annotations can overlap; annotation count is not a verified count of data halls. See the geometry audit for measured polygon areas; these do not verify facility parcels.")
-    st.info("Classification assigns vegetation, built-up land, bare soil, or water to pixels throughout each campus and its 2.5 km surroundings. It does not identify whether a building is a data center.")
-    st.write("A pooled model can learn from both sites. Each site's map and evaluation remain identifiable, and leave-site-out tests measure transfer to the other site.")
-    st.info("Research accuracy requires independent, dated reference labels. Development-only runs and legacy scores are not verified field accuracy.")
-    if site_id == "h5_quincy2":
-        st.info(QUINCY_TRANSITION_NOTE)
+def show_research_results():
+    run_label = st.selectbox("Standardized export set", list(RESEARCH_RUNS))
+    run_name = RESEARCH_RUNS[run_label]
+    try:
+        scores, predictions, coverage = read_research_run(run_name)
+    except (OSError, ValueError, pd.errors.ParserError) as error:
+        st.error(f"Research outputs could not be loaded: {error}")
+        st.info("Run `dip_pipeline.ml.lst_research` using all six common GEE exports first.")
+        return
+
+    split = st.selectbox("Evaluation split", list(SPLIT_LABELS),
+                         format_func=SPLIT_LABELS.get)
+    scope = st.selectbox("Zone scope", list(SCOPE_LABELS),
+                         format_func=SCOPE_LABELS.get)
+    selected = scores.loc[scores.scope.eq(scope) & scores.split.eq(split)].copy()
+    target = selected.loc[selected.site_id.eq(site_id)].set_index("model")
+    if target.empty or not {"zone_mean", "rf_base", "rf_indices"}.issubset(target.index):
+        st.warning("This target site has no complete set of scores for the selected split and scope.")
+        return
+
+    target_row = target.loc["rf_indices"]
+    base_mae = float(target.loc["rf_base", "mae_c"])
+    index_mae = float(target.loc["rf_indices", "mae_c"])
+    improvement = base_mae - index_mae
+    st.caption(f"Target site: {SITE_LABELS[site_id]} · {run_label}. Positive ΔMAE means adding NDVI/NDBI reduced error versus RF + zone.")
+    columns = st.columns(4)
+    columns[0].metric("RF + NDVI/NDBI · MAE", f"{index_mae:.2f} °C")
+    columns[1].metric("RF + NDVI/NDBI · RMSE", f"{target_row.rmse_c:.2f} °C")
+    columns[2].metric("RF + NDVI/NDBI · bias", f"{target_row.bias_c:+.2f} °C")
+    columns[3].metric("MAE reduction from indices", f"{improvement:+.2f} °C")
+
+    model_order = ["zone_mean", "rf_base", "rf_indices"]
+    detail = target.loc[model_order, ["n_train", "n_test", "test_years",
+                                     "mae_c", "rmse_c", "bias_c"]].copy()
+    detail.insert(0, "Model", [MODEL_LABELS[model] for model in model_order])
+    detail = detail.rename(columns={"n_train": "Train rows", "n_test": "Test rows",
+                                    "test_years": "Test years", "mae_c": "MAE (°C)",
+                                    "rmse_c": "RMSE (°C)", "bias_c": "Bias (°C)"})
+    st.dataframe(detail.reset_index(drop=True), hide_index=True, width="stretch")
+
+    wide = selected.pivot(index="site_id", columns="model", values="mae_c")
+    if {"rf_base", "rf_indices", "zone_mean"}.issubset(wide.columns):
+        wide["MAE reduction (RF + zone → + indices, °C)"] = wide.rf_base - wide.rf_indices
+        wide.index = wide.index.map(SITE_LABELS)
+        st.subheader("Matched site comparison")
+        st.dataframe(wide.rename(columns=MODEL_LABELS).reset_index(names="Target site"),
+                     hide_index=True, width="stretch")
+
+    if coverage is not None:
+        summary = coverage.groupby("site_id").included.agg(
+            total_rows="size", retained_rows="sum").reset_index()
+        summary["excluded_rows"] = summary.total_rows - summary.retained_rows
+        summary["site_id"] = summary.site_id.map(SITE_LABELS)
+        st.subheader("Coverage and exclusions")
+        st.caption("Coverage is the same for all models in a comparison. Main: zonal valid fraction ≥70% and ≥1 scene with ≥70% campus coverage. Strict sensitivity: ≥80% and ≥2 qualifying scenes.")
+        st.dataframe(summary.rename(columns={"site_id": "Site", "total_rows": "Rows",
+                                             "retained_rows": "Retained", "excluded_rows": "Excluded"}),
+                     hide_index=True, width="stretch")
+        with st.expander("Inspect zone-year coverage rows"):
+            st.dataframe(coverage, hide_index=True, width="stretch")
+
+    st.subheader("Held-out errors by year and zone")
+    residual_model = st.selectbox("Residual model", model_order, index=2,
+                                  format_func=MODEL_LABELS.get)
+    residuals = predictions.loc[
+        predictions.scope.eq(scope) & predictions.split.eq(split)
+        & predictions.site_id.eq(site_id) & predictions.model.eq(residual_model)
+    ]
+    if residuals.empty:
+        st.info("No held-out predictions are available for this selection.")
     else:
-        st.write(f"**Construction chronology:** {site['chronology_status'].replace('_', ' ')}.")
-    st.caption("LST is surface temperature. Observed differences do not directly measure server heat or establish a causal effect of operations.")
+        figure = px.scatter(residuals, x="tahun", y="error_c", color="zona",
+                            hover_data=["LST", "estimated_lst_c"],
+                            labels={"tahun": "Test year", "error_c": "Estimate − observed LST (°C)",
+                                    "zona": "Zone"},
+                            title=f"{MODEL_LABELS[residual_model]} residuals · {SITE_LABELS[site_id]}")
+        figure.add_hline(y=0, line_dash="dash", line_color="gray")
+        st.plotly_chart(figure, width="stretch")
+        st.caption("Positive residual means overestimation. Zone-years repeat within sites and are not independent observations; only three sites are available, so uncertainty claims must respect that limit.")
 
-elif page == "Study area":
-    st_folium(site_map(), height=520, use_container_width=True, key=f"geometry_{site_id}")
-    st.caption("Cyan: digitized campus. Red: roof annotations. These are the configured study footprints; their identity and chronology still need verification.")
-    st.write("Analysis zones: campus, roofs, campus excluding roofs, 0–500 m, 500–1,000 m, and 1–2 km from the campus edge. The classification AOI extends 2.5 km from that edge.")
-    st.caption("The regional reference and industrial control require separate suitability checks. No construction-period comparison is inferred from this map.")
 
-elif page == "LST & spectral time series":
-    if site_id == "h5_quincy2":
-        st.info(QUINCY_TRANSITION_NOTE)
+def show_overview():
+    st.subheader("Research question")
+    st.write("Do same-season Landsat NDVI and NDBI improve estimates of seasonal zonal LST when an entire data-center site is withheld from training?")
+    st.write("The unit of analysis is a campus zone in one June–September season. The target is land surface temperature (°C), not air temperature, server heat, or a causal operational effect.")
+
+    columns = st.columns(3)
+    columns[0].metric("Study sites", "3")
+    columns[1].metric("Site-year-zone rows", "252")
+    columns[2].metric("Primary rows retained", "211 / 252")
+    st.markdown("### Research pipeline")
+    st.markdown("**DIP:** Landsat QA and thermal/optical masking → calibrated seasonal median composites → zonal LST, NDVI, NDBI, valid-pixel and scene-manifest exports.")
+    st.markdown("**ML:** training-zone mean baseline → Random Forest with zone information → the same RF with NDVI and NDBI added.")
+    st.markdown("**Evaluation:** site holdout, year holdout (2013–2022 → 2023–2026), and joint site-and-year holdout. The strict coverage run checks sensitivity to 80% zonal coverage and at least two qualifying scenes.")
+    st.info("The primary transfer result is zone-dependent: adding NDVI/NDBI reduces all-zone site-holdout MAE at all three sites, but the campus-only comparison reverses at Quincy. Prineville loses all distance-ring rows under the primary coverage rule.")
+    st.caption("Canonical design: docs/RESEARCH_BLUEPRINT.md · Manuscript source: paper/main.typ")
+
+
+if page == "Research results":
+    show_research_results()
+
+elif page == "Overview":
+    show_overview()
+
+elif page == "LST, NDVI/NDBI & image coverage":
     frame = read_timeseries()
     if frame is None:
-        st.info("No usable time series is available for this site. Upload its GEE CSV in the sidebar.")
+        st.info("No usable zonal time series is available. Upload a site-specific CSV from the sidebar.")
     else:
         if site_id == "aws_pdx":
-            st.caption("Boardman data are stored legacy results; image-level provenance has not been revalidated.")
-        st.caption("An uploaded CSV without site_id is assigned to the selected site. Check its origin before uploading.")
-        for note in SITE_NOTES.get(site_id, []):
-            st.warning(note)
+            st.warning("Boardman's dashboard CSV is a legacy series. Compare it with the common GEE export and inspect the NDVI/NDBI shift around 2023 before interpreting it.")
+        elif site_id == "h5_quincy2":
+            st.warning("The roof outline and candidate 2016 transition need checks against dated imagery and the permit map; this is not an operating-date claim.")
+        else:
+            st.warning("Prineville has years with few qualifying scenes and incomplete distance-ring coverage. Keep its scene manifest with any trend interpretation.")
+
         zones = frame.zona.unique().tolist()
-        selected = st.multiselect("Zones", zones, default=["0_tapak_penuh"] if "0_tapak_penuh" in zones else zones[:1])
-        variable = st.selectbox("Variable", ["LST", "LSTanom", "NDVI", "NDBI", "EMIS"])
-        view = frame[frame.zona.isin(selected)]
+        selected_zones = st.multiselect("Zones", zones,
+                                        default=["0_tapak_penuh"] if "0_tapak_penuh" in zones else zones[:1])
+        variable = st.selectbox("Quantity", ["LST", "NDVI", "NDBI"])
+        if variable in {"NDVI", "NDBI"}:
+            show_index_comparison(frame, zones)
+        view = frame.loc[frame.zona.isin(selected_zones)]
         if not view.empty:
             st.line_chart(view.pivot(index="tahun", columns="zona", values=variable))
-            stats = view.groupby("zona")[variable].agg(["count", "mean", "min", "max"])
-            st.dataframe(stats, width="stretch")
-            st.caption("Statistics summarize available annual zone means. Missing values remain missing; LST/LSTanom use °C. Anomalies depend on a suitable regional reference.")
+            st.dataframe(view.groupby("zona")[variable].agg(
+                valid_years="count", mean="mean", minimum="min", maximum="max"),
+                width="stretch")
             st.dataframe(view, hide_index=True, width="stretch")
-            st.download_button("Download selected time series", view.to_csv(index=False),
-                               file_name=f"{site_id}_timeseries.csv", mime="text/csv")
+            st.download_button("Download selected zone-years", view.to_csv(index=False),
+                               file_name=f"{site_id}_zonal_timeseries.csv", mime="text/csv")
+
         availability = read_availability()
         if availability is not None:
-            with st.expander("Image availability per year (composite quality)"):
-                st.bar_chart(availability.set_index("tahun")[["total_scene", "scene_bersih_70"]])
-                st.caption("Clean scene = at least 70% valid pixels over the campus. Years with few clean scenes give weak median composites; compare years with very different scene counts cautiously.")
+            with st.expander("Annual image availability"):
+                st.bar_chart(availability.set_index("tahun")[
+                    ["total_scene", "scene_bersih_70"]])
+                st.caption("A qualifying clean scene has at least 70% valid pixels over the campus. This count is a site-level screen, not a substitute for the per-zone composite valid_fraction in the common research export.")
                 st.dataframe(availability, hide_index=True, width="stretch")
 
-elif page == "Supervised classification":
-    st.write("Classes: vegetation/agriculture, built-up land, bare soil/fallow, and water.")
-    st.caption("Models cover the full AOI of each selected site. A pooled run uses both AOIs, not the land between the cities.")
-    runs = []
-    for path in sorted((DATA_DIR / "classification").glob("*/metrics.json")):
-        try:
-            result = read_json(path)
-            if result.get("schema_version") == 2 and site_id in result.get("site_ids", []):
-                runs.append((path, result))
-        except (ValueError, OSError):
-            st.warning(f"A saved classification run could not be read: {path.parent.name}")
-    if not runs:
-        st.info("No classification run is available for this site. Reference-label collection is the next step; an LST zone-average CSV cannot train a pixel classifier.")
-        st.write("See the README and supervised-classification guide for drawing reference areas in GEE, exporting labeled pixels, and running RF/SVM.")
-    else:
-        selected_run = st.selectbox("Saved run", range(len(runs)), format_func=lambda i: runs[i][0].parent.name)
-        path, report = runs[selected_run]
-        if report["claim_status"] == "development_only":
-            st.warning("Development only. Scores measure agreement with the supplied labels. Independent accuracy validation is pending.")
-            st.caption("Label sources: " + ", ".join(report.get("label_sources", [])))
-        else:
-            st.info("Scores use spatially held-out reference labels. Label interpretation and sampling representativeness still require review.")
-        st.write(f"**Validation:** {report['validation']} · **Evaluated samples:** {report['n_evaluated_samples']} · **Folds:** {report['n_folds']}")
-        scores = report.get("per_site_performance", {}).get(site_id)
-        if scores:
-            st.caption(f"Held-out scores for {SITE_LABELS[site_id]}; run-wide results are available in the report download.")
-            # Baseline site scores are optional for older schema-v2 artifacts.
-            show_scores(scores)
-        else:
-            st.info("This site was used for training only in this transfer run; no held-out score is available for it.")
-        predictions_path = path.parent / "heldout_predictions.csv"
-        if predictions_path.exists():
-            predictions = pd.read_csv(predictions_path)
-            pixels = predictions[predictions.site_id.eq(site_id) & predictions.fold.ge(0)]
-            with st.expander("Held-out sample predictions"):
-                st.dataframe(pixels.head(1000), hide_index=True, width="stretch")
-                if not pixels.empty:
-                    model_col = "Random Forest"
-                    points = pixels.head(1000)
-                    fig = px.scatter_map(points, lat="latitude", lon="longitude",
-                                         color=points[model_col].astype(str),
-                                         map_style="open-street-map", zoom=12,
-                                         title="Held-out sample points — not a classified raster")
-                    st.plotly_chart(fig, width="stretch")
-                st.download_button("Download held-out samples", pixels.to_csv(index=False),
-                                   file_name=f"{site_id}_heldout_predictions.csv", mime="text/csv")
-        importance = pd.DataFrame(report["gini_feature_importance"])
-        st.plotly_chart(px.bar(importance.sort_values("importance"), x="importance", y="feature",
-                              orientation="h", title="RF feature importance — descriptive, not causal"),
-                        width="stretch")
-        st.subheader("Full-area classified raster")
-        matching_rasters = []
-        for raster_path in sorted(path.parent.glob("*.tif")):
-            try:
-                import rasterio
-                with rasterio.open(raster_path) as raster:
-                    tags = raster.tags()
-                    if tags.get("site_id") == site_id and tags.get("dataset_sha256") == report["dataset_sha256"]:
-                        matching_rasters.append(raster_path)
-            except (OSError, ImportError):
-                st.warning(f"Could not inspect raster {raster_path.name}.")
-        if matching_rasters:
-            raster_path = st.selectbox("Classified raster", matching_rasters, format_func=lambda p: p.name)
-            with rasterio.open(raster_path) as raster:
-                factor = min(1, 1000 / max(raster.height, raster.width))
-                classes = raster.read(1, out_shape=(max(1, int(raster.height * factor)),
-                                                   max(1, int(raster.width * factor))))
-                colors = np.array([[255, 255, 255], [44, 160, 44], [214, 39, 40],
-                                   [188, 189, 34], [31, 119, 180]], dtype="uint8")
-                if not np.isin(classes, [0, 1, 2, 3, 4]).all():
-                    st.error("Raster contains unexpected class IDs.")
-                else:
-                    st.image(colors[classes], caption=f"{raster_path.name}: green vegetation; red built-up; yellow bare soil; blue water; white no data.")
-                    st.caption("Downsampled class-raster preview. It is separate from the held-out sample map and inherits this run's validation limitations.")
-        else:
-            st.info("No full-area classification raster has been produced for this run and site. Held-out sample points above are not a complete land-cover map.")
-        st.download_button("Download run report", json.dumps(report, indent=2),
-                           file_name=f"{path.parent.name}_metrics.json", mime="application/json")
-        for limitation in report["limitations"]:
-            st.caption(limitation)
-
-elif page == "Saved DIP artifacts":
-    if site_id == "h5_quincy2":
-        st.info(QUINCY_TRANSITION_NOTE)
-        path = DATA_DIR / "h5_quincy2_builtup_expansion_trajectory.csv"
-        upload = st.file_uploader("Upload the Quincy built-up area CSV", type="csv")
-        if upload is not None or path.exists():
-            try:
-                built = pd.read_csv(upload if upload is not None else path)
-                required = {"site_id", "tahun", "zona", "ha"}
-                if not required.issubset(built) or built.empty or not built.site_id.eq(site_id).all():
-                    raise ValueError("Expected Quincy rows with site_id, tahun, zona, and ha.")
-                built["tahun"] = pd.to_numeric(built["tahun"], errors="raise")
-                built["ha"] = pd.to_numeric(built["ha"], errors="raise")
-                if (not built.tahun.between(2013, 2026).all() or not built.tahun.mod(1).eq(0).all()
-                        or not built.zona.isin(["bangunan", "sisa_tapak"]).all()
-                        or not (np.isfinite(built.ha.dropna()) & built.ha.dropna().ge(0)).all()):
-                    raise ValueError("Check the years, zone names and area values.")
-                st.subheader("Quincy built-up area by year")
-                st.bar_chart(built.pivot(index="tahun", columns="zona", values="ha").sort_index())
-                st.caption("Landsat spectral estimate in hectares. Blank values indicate missing observations.")
-            except (ValueError, OSError) as error:
-                st.error(f"Could not load the built-up CSV: {error}")
-        else:
-            st.info("Upload the Earth Engine built-up area export to display the graph.")
-        st.caption("Quincy gradient, DiD and IKTL results are pending.")
-    elif site_id != "aws_pdx":
-        st.info(f"No {SITE_LABELS[site_id]} built-area, DiD, gradient, or IKTL artifacts are available. Boardman artifacts are never substituted.")
-    else:
-        st.warning("Boardman artifacts are legacy outputs. Review chronology, control suitability and image counts before interpreting them.")
-        metrics_path = DATA_DIR / "spatial_metrics_summary.json"
-        built_path = DATA_DIR / "builtup_expansion_trajectory.csv"
-        if built_path.exists():
-            built = pd.read_csv(built_path)
-            st.subheader("Stored built-area trajectory")
-            st.bar_chart(built.pivot(index="tahun", columns="zona", values="ha"))
-            st.caption("Stored spectral built-up estimates are not ground-truth roof areas.")
-        if metrics_path.exists():
-            legacy = read_json(metrics_path)
-            section = st.selectbox("Stored artifact", list(legacy))
-            st.json(legacy[section])
-        st.caption("The old 100% classification JSON is retained on disk for traceability and is excluded from current classification results.")
+elif page == "Study area":
+    st_folium(site_map(), height=520, use_container_width=True,
+              key=f"study_area_{site_id}")
+    st.caption("Configured campus boundary. The analysis uses the six campus/roof/remainder/distance zones defined by the common GEE export script; footprint and zone suitability still require review.")
+    st.write(f"**Location:** {site['location']}")
+    st.write("The 30 m output grid does not create independent 30 m thermal measurements; Landsat surface-temperature source observations are coarser.")
+    st.caption("Shared zone definitions and export protocol: gee_scripts/03_common_lst_export.js")
 
 st.divider()
-st.caption("Data Center LST & Land Cover • observational remote-sensing study")
+st.caption("Cross-site Landsat LST estimation · DIP preprocessing + Random Forest regression")

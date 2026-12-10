@@ -1,5 +1,7 @@
 # Roadmap DIP, Machine Learning, dan Paper
 
+> **Dokumen arsip / superseded untuk paper utama.** Satu-satunya desain penelitian dan sumber kebenaran naskah adalah [RESEARCH_BLUEPRINT.md](RESEARCH_BLUEPRINT.md). Roadmap lama ini membahas klasifikasi tutupan lahan dan SVM; komponen tersebut tidak digunakan dalam paper LST lintas lokasi.
+
 Diperbarui 20 November 2026. Rancangan dasar tetap
 `PROGRES-PROYEK-DATA-CENTER-v2-refactor.md`; status di dokumen ini mencerminkan kode
 yang diperiksa, bukan janji semua tahap telah selesai.
