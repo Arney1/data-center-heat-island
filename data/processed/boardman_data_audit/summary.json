@@ -1,0 +1,385 @@
+{
+  "site_id": "aws_pdx",
+  "audit_scope": "Saved CSV tables only: common zonal export, common scene manifest, legacy zonal series and derived built-up trajectory. No Earth Engine access, no pixel inspection, no independent construction record.",
+  "inputs": {
+    "zonal": {
+      "path": "/home/arney1/dev/courses/digital-image-processing/projects/tubes/data/processed/research_common_inputs/aws_pdx_common_lst.csv",
+      "rows": 84,
+      "sha256": "2f85a5ec7a1a19b58d59895438ac821c9554dba96b8aa49b1e4e738632e3f096"
+    },
+    "scene_manifest": {
+      "path": "/home/arney1/dev/courses/digital-image-processing/projects/tubes/data/processed/research_common_inputs/aws_pdx_scene_manifest.csv",
+      "rows": 180,
+      "sha256": "d88acf3b28a0ebd7164b2a11f8bebf729b67753a422d47a0d27e6482ea0b36e2"
+    },
+    "legacy": {
+      "path": "/home/arney1/dev/courses/digital-image-processing/projects/tubes/data/processed/zonal_lst_timeseries_2013_2026.csv",
+      "rows": 84,
+      "sha256": "37a35f309d0dea8f844ec8a8010135dcae6dfe7e1387e1d72c0ac896294fbdbf"
+    }
+  },
+  "validation": {
+    "status": "pass",
+    "checks": [
+      {
+        "check": "zonal_columns",
+        "passed": true,
+        "detail": "missing=none"
+      },
+      {
+        "check": "zonal_site_id",
+        "passed": true,
+        "detail": "values=['aws_pdx']"
+      },
+      {
+        "check": "zonal_years",
+        "passed": true,
+        "detail": "expected 2013-2026, found [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]"
+      },
+      {
+        "check": "zonal_zone_names",
+        "passed": true,
+        "detail": "found=['0_tapak_penuh', '0a_bangunan', '0b_sisa_tapak', '1_0-500m', '2_500-1000m', '3_1-2km']"
+      },
+      {
+        "check": "zonal_unique_year_zone",
+        "passed": true,
+        "detail": "duplicates=0"
+      },
+      {
+        "check": "zonal_completeness",
+        "passed": true,
+        "detail": "rows=84 of 84"
+      },
+      {
+        "check": "zonal_finite_metrics",
+        "passed": true,
+        "detail": "LST/NDVI/NDBI/EMIS are finite"
+      },
+      {
+        "check": "zonal_valid_fraction_range",
+        "passed": true,
+        "detail": "min=1.0, max=1.0"
+      },
+      {
+        "check": "manifest_columns",
+        "passed": true,
+        "detail": "missing=none"
+      },
+      {
+        "check": "manifest_unique_scene_ids",
+        "passed": true,
+        "detail": "rows=180, duplicates=0"
+      },
+      {
+        "check": "manifest_dates_in_year_and_season",
+        "passed": true,
+        "detail": "all scene dates fall in June-September of their labelled year"
+      },
+      {
+        "check": "manifest_years_match_zonal",
+        "passed": true,
+        "detail": "every manifest year appears in the zonal table"
+      },
+      {
+        "check": "manifest_fraction_range",
+        "passed": true,
+        "detail": "min=0.0, max=1.0"
+      },
+      {
+        "check": "legacy_columns",
+        "passed": true,
+        "detail": "missing=none"
+      },
+      {
+        "check": "legacy_row_count",
+        "passed": true,
+        "detail": "legacy=84, common=84"
+      },
+      {
+        "check": "legacy_unique_year_zone",
+        "passed": true,
+        "detail": "no duplicate year/zone rows"
+      }
+    ]
+  },
+  "coverage": {
+    "zone_years": 84,
+    "expected_zone_years": 84,
+    "years": [
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "zones": [
+      "0_tapak_penuh",
+      "0a_bangunan",
+      "0b_sisa_tapak",
+      "1_0-500m",
+      "2_500-1000m",
+      "3_1-2km"
+    ],
+    "valid_fraction_min": 1.0,
+    "valid_fraction_max": 1.0,
+    "rows_below_primary_coverage": 0
+  },
+  "shift": {
+    "common": {
+      "break_year": 2021,
+      "break_detail": {
+        "largest_drop_year": 2021,
+        "largest_drop_value": -0.41199304821040633,
+        "first_negative_year": null
+      },
+      "campus_pre_mean": 0.70569707824394,
+      "campus_post_mean": 0.15191064906275184,
+      "campus_change": -0.5537864291811881,
+      "ring_pre_mean": 0.5954703930069214,
+      "ring_post_mean": 0.5763057802223865,
+      "ring_change": -0.01916461278453485,
+      "campus_to_ring_change_ratio": 28.896301501487876,
+      "localised": true,
+      "campus_ring_gap_first_negative_year": 2021
+    },
+    "legacy": {
+      "break_year": 2022,
+      "break_detail": {
+        "largest_drop_year": 2022,
+        "largest_drop_value": -0.07299999999999998,
+        "first_negative_year": null
+      },
+      "campus_pre_mean": 0.28425925925925927,
+      "campus_post_mean": 0.15199999999999997,
+      "campus_change": -0.1322592592592593,
+      "ring_pre_mean": 0.3194444444444445,
+      "ring_post_mean": 0.2156,
+      "ring_change": -0.10384444444444446,
+      "all_zone_pre_mean": 0.30185185185185187,
+      "all_zone_post_mean": 0.18380000000000002,
+      "all_zone_change": -0.11805185185185185,
+      "campus_to_ring_change_ratio": 1.2736286468364364,
+      "localised": false
+    }
+  },
+  "legacy_reconciliation": {
+    "rows_merged": 84,
+    "metrics": {
+      "LST": {
+        "pearson_r": 0.40785022348916383,
+        "mean_absolute_difference": 3.746272657746784,
+        "common_mean": 36.399481403737994,
+        "legacy_mean": 33.71654761904762
+      },
+      "NDVI": {
+        "pearson_r": 0.7199122437292492,
+        "mean_absolute_difference": 0.2848576923368353,
+        "common_mean": 0.5278085123470614,
+        "legacy_mean": 0.25969047619047614
+      },
+      "NDBI": {
+        "pearson_r": 0.5814735988487552,
+        "mean_absolute_difference": 0.13769525008969902,
+        "common_mean": -0.21607923586796307,
+        "legacy_mean": -0.09989285714285716
+      },
+      "EMIS": {
+        "pearson_r": 0.46236775915026906,
+        "mean_absolute_difference": 0.013590947049125493,
+        "common_mean": 0.9769718994300777,
+        "legacy_mean": 0.963380952380952
+      }
+    },
+    "yearly_mean_difference": {
+      "2013": {
+        "LST_common_minus_legacy": 3.1608703380944476,
+        "NDVI_common_minus_legacy": 0.3956062044326984,
+        "NDBI_common_minus_legacy": -0.17689041882775228,
+        "EMIS_common_minus_legacy": 0.011822647010980014
+      },
+      "2014": {
+        "LST_common_minus_legacy": -0.9191749881729372,
+        "NDVI_common_minus_legacy": 0.2843572477396257,
+        "NDBI_common_minus_legacy": -0.10692224996988267,
+        "EMIS_common_minus_legacy": 0.009756133219241625
+      },
+      "2015": {
+        "LST_common_minus_legacy": 0.5835419682478644,
+        "NDVI_common_minus_legacy": 0.3359186991542598,
+        "NDBI_common_minus_legacy": -0.09866482811777369,
+        "EMIS_common_minus_legacy": 0.010995233181798292
+      },
+      "2016": {
+        "LST_common_minus_legacy": 3.930448417542223,
+        "NDVI_common_minus_legacy": 0.3254704397534636,
+        "NDBI_common_minus_legacy": -0.07086783481698594,
+        "EMIS_common_minus_legacy": 0.01032354069928998
+      },
+      "2017": {
+        "LST_common_minus_legacy": 3.1176562568971704,
+        "NDVI_common_minus_legacy": 0.34312241354278145,
+        "NDBI_common_minus_legacy": -0.1438829131184937,
+        "EMIS_common_minus_legacy": 0.010885578254918982
+      },
+      "2018": {
+        "LST_common_minus_legacy": -0.34829473024029056,
+        "NDVI_common_minus_legacy": 0.357789315016201,
+        "NDBI_common_minus_legacy": -0.14233139463268116,
+        "EMIS_common_minus_legacy": 0.010915983886118141
+      },
+      "2019": {
+        "LST_common_minus_legacy": 1.8595926544535963,
+        "NDVI_common_minus_legacy": 0.3668237201239495,
+        "NDBI_common_minus_legacy": -0.1632490744211479,
+        "EMIS_common_minus_legacy": 0.01119725318352549
+      },
+      "2020": {
+        "LST_common_minus_legacy": -0.02594431463978708,
+        "NDVI_common_minus_legacy": 0.37924851190713266,
+        "NDBI_common_minus_legacy": -0.1567204023641288,
+        "EMIS_common_minus_legacy": 0.01133865665605216
+      },
+      "2021": {
+        "LST_common_minus_legacy": 3.5318278858072176,
+        "NDVI_common_minus_legacy": 0.16492438078475563,
+        "NDBI_common_minus_legacy": -0.008555751808864559,
+        "EMIS_common_minus_legacy": 0.007895220852255025
+      },
+      "2022": {
+        "LST_common_minus_legacy": 6.417812501293341,
+        "NDVI_common_minus_legacy": 0.22198094311701685,
+        "NDBI_common_minus_legacy": -0.0022878558854451947,
+        "EMIS_common_minus_legacy": 0.013740567888892108
+      },
+      "2023": {
+        "LST_common_minus_legacy": 8.807520222244115,
+        "NDVI_common_minus_legacy": 0.1632967706753306,
+        "NDBI_common_minus_legacy": -0.0998760632780165,
+        "EMIS_common_minus_legacy": 0.017972938322645682
+      },
+      "2024": {
+        "LST_common_minus_legacy": -1.9369789058924312,
+        "NDVI_common_minus_legacy": 0.16423116441739685,
+        "NDBI_common_minus_legacy": -0.15802631799589928,
+        "EMIS_common_minus_legacy": 0.023424390029128217
+      },
+      "2025": {
+        "LST_common_minus_legacy": 5.363262855753597,
+        "NDVI_common_minus_legacy": 0.13803904601157926,
+        "NDBI_common_minus_legacy": -0.17655207200031592,
+        "EMIS_common_minus_legacy": 0.020081857276562864
+      },
+      "2026": {
+        "LST_common_minus_legacy": 4.018932824277158,
+        "NDVI_common_minus_legacy": 0.11284364951600243,
+        "NDBI_common_minus_legacy": -0.1217821249140952,
+        "EMIS_common_minus_legacy": 0.019923258226348217
+      }
+    }
+  },
+  "scene_support": {
+    "years_with_full_composite_coverage": 14,
+    "years": 14,
+    "n_scenes_range": [
+      8,
+      20
+    ],
+    "n_clean_scenes_range": [
+      4,
+      10
+    ],
+    "weak_support_years": [
+      {
+        "tahun": 2015,
+        "n_scenes": 8,
+        "n_clean_scenes": 4,
+        "n_low_scenes": 4,
+        "clean_scene_share": 0.5
+      },
+      {
+        "tahun": 2017,
+        "n_scenes": 9,
+        "n_clean_scenes": 4,
+        "n_low_scenes": 5,
+        "clean_scene_share": 0.4444444444444444
+      },
+      {
+        "tahun": 2018,
+        "n_scenes": 16,
+        "n_clean_scenes": 5,
+        "n_low_scenes": 8,
+        "clean_scene_share": 0.3125
+      },
+      {
+        "tahun": 2020,
+        "n_scenes": 11,
+        "n_clean_scenes": 4,
+        "n_low_scenes": 7,
+        "clean_scene_share": 0.36363636363636365
+      },
+      {
+        "tahun": 2023,
+        "n_scenes": 17,
+        "n_clean_scenes": 4,
+        "n_low_scenes": 13,
+        "clean_scene_share": 0.23529411764705882
+      },
+      {
+        "tahun": 2024,
+        "n_scenes": 20,
+        "n_clean_scenes": 5,
+        "n_low_scenes": 15,
+        "clean_scene_share": 0.25
+      },
+      {
+        "tahun": 2025,
+        "n_scenes": 18,
+        "n_clean_scenes": 6,
+        "n_low_scenes": 9,
+        "clean_scene_share": 0.3333333333333333
+      },
+      {
+        "tahun": 2026,
+        "n_scenes": 18,
+        "n_clean_scenes": 8,
+        "n_low_scenes": 10,
+        "clean_scene_share": 0.4444444444444444
+      }
+    ],
+    "note": "valid_fraction describes the per-zone composite, not any single scene. campus_valid_fraction describes per-scene support. A year can have a fully valid composite and still rest on few high-coverage scenes."
+  },
+  "builtup": {
+    "pearson_r_builtup_vs_campus_ndvi": -0.902063901543255,
+    "overlap_years": 14,
+    "builtup_first_large_increase_year": 2022,
+    "note": "The built-up trajectory is a derived project artifact, not an independent reference label. Its correlation is corroborating context, not validation."
+  },
+  "findings": [
+    "The common export is complete for Boardman: 84/84 zone-years, 14 years and 6 zones, with valid_fraction=1.00 in every row.",
+    "Campus NDVI falls most sharply in 2021 (-0.412 year over year) and stays low. Across the break, campus NDVI changes -0.554 while ring NDVI changes -0.019 (ratio 28.9x).",
+    "The common NDVI/NDBI change is localised to the three campus zones; the 0-500 m, 500 m-1 km and 1-2 km rings stay near their earlier level.",
+    "The legacy Boardman series does not reproduce that pattern: its largest NDVI drop is in 2022, it affects the ring zones too (campus -0.132, ring -0.104, ratio 1.3x), and the rings partly recover after 2024. It cannot be used as independent construction evidence.",
+    "Common and legacy tables are not interchangeable: NDVI differs by 0.285 on average (r=0.72) and LST by 3.75 C (r=0.41). The common export is the primary source.",
+    "Campus emissivity falls from 0.9829 (2013-2020) to 0.9739 (2021-2026), which is consistent with a vegetation-to-built transition.",
+    "Scene support is uneven. The composite is fully valid in every year, but clean campus scenes range from 4 to 10 per year. 8 years have fewer than five clean scenes or less than half clean coverage; report scene counts next to those index values.",
+    "The common campus signal begins in 2021, before the 29 March 2022 county zoning approval. The data audit cannot decide whether this is site preparation, an earlier phase, or a compositing effect. Dated imagery over the same polygons is still required before any construction date.",
+    "The derived built-up trajectory correlates with campus NDVI (r=-0.90) and its first large increase is in 2022, but it is not an independent reference and is not used as proof."
+  ],
+  "limits": [
+    "Zone-years are repeated measurements, not independent observations.",
+    "valid_fraction is a composite property, not a per-scene guarantee.",
+    "The legacy CSV has different provenance and is not a second independent dataset.",
+    "No dated image review or construction record was performed in this audit.",
+    "A localised spectral change is consistent with development but does not prove operational heat or a construction date."
+  ]
+}

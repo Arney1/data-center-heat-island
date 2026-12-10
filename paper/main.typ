@@ -53,7 +53,7 @@ Aturan cakupan utama mensyaratkan LST, NDVI, dan NDBI finite, validitas komposit
   table(
     columns: (1.25fr, 0.8fr, 0.8fr, 0.8fr, 0.8fr),
     table.header([Lokasi], [Baris awal], [Aturan utama], [Aturan ketat], [Catatan utama]),
-    [Boardman], [84], [84], [84], [Rekonsiliasi NDVI/NDBI dengan seri legacy.],
+    [Boardman], [84], [84], [84], [Perubahan indeks terlokalisasi di kampus; sinyal mulai 2021.],
     [Quincy], [84], [84], [84], [Audit batas atap dan transisi kandidat 2016.],
     [Prineville], [84], [43], [33], [Eksklusi seluruh ring pada aturan utama.],
     [Total], [252], [211], [201], [Ketat: validitas zona ≥80%, ≥2 scene bersih.],
@@ -62,6 +62,8 @@ Aturan cakupan utama mensyaratkan LST, NDVI, dan NDBI finite, validitas komposit
 ) <tab-coverage>
 
 Pada aturan utama, 41 baris yang dikeluarkan seluruhnya berasal dari ring Prineville: 13 pada ring 0–500 m, 14 pada 500 m–1 km, dan 14 pada 1–2 km. Pada aturan ketat, jumlah baris tersisa turun menjadi 201. Ketiadaan ring Prineville membatasi perbandingan all-zones dan wajib dilaporkan bersama hasil campus-only.
+
+Audit tabel Boardman (`tools/boardman_data_audit.py`) menunjukkan ekspor umum lengkap (84/84 zone-years) dan perubahan NDVI/NDBI terkonsentrasi di tiga zona kampus, sementara tiga ring jarak tetap mendekati baseline. Penurunan NDVI kampus terbesar terjadi pada 2021, satu musim sebelum izin zonasi Maret 2022, sehingga audit ini belum dapat menetapkan tanggal konstruksi. Seri legacy tidak mereproduksi pola terlokalisasi tersebut dan tidak dipakai sebagai bukti independen.
 
 == Model regresi
 
@@ -158,7 +160,7 @@ Signed bias menunjukkan transfer tetap menyisakan offset lokasi. Pada site holdo
 1. Prineville kehilangan seluruh observasi ring pada aturan utama. Pelaporan harus menyertakan matched campus-only dan aturan cakupan ketat, bukan menyembunyikan eksklusi.
 2. Zone-years berulang dan zona agregat bertumpang tindih. Pengamatan tidak independen; ringkasan skor tidak boleh diperlakukan sebagai ribuan sampel independen.
 3. Hanya ada tiga lokasi. Bootstrap atau interval yang memperlakukan setiap baris sebagai independen akan memberi ketidakpastian terlalu optimistis. Jika interval ditambahkan, unit resampling harus berupa tahun atau lokasi dan keterbatasan tiga lokasi harus dinyatakan.
-4. Boardman memerlukan pemeriksaan perubahan NDVI/NDBI sekitar 2023 terhadap citra dan scene manifest. Quincy memerlukan pencocokan geometri atap dan dokumen izin; 2016 tetap transisi kandidat. Prineville memerlukan pemeriksaan scene/tahun dan alasan tidak adanya ring.
+4. Audit tabel Boardman sudah selesai, tetapi sinyal kampus mulai 2021 masih memerlukan pemeriksaan citra bertanggal untuk menjelaskan onset sebelum izin 2022; tahun dengan sedikit scene bersih (2023–2024) juga memerlukan QA piksel per scene. Quincy memerlukan pencocokan geometri atap dan dokumen izin; 2016 tetap transisi kandidat. Prineville memerlukan pemeriksaan scene/tahun dan alasan tidak adanya ring.
 5. LST Landsat adalah suhu permukaan pada waktu lintasan. Hasil tidak membuktikan suhu udara, panas server, beban AI, ataupun hubungan sebab-akibat dengan operasi pusat data.
 6. Sebelum pengajuan, reproduksi semua tabel dari enam ekspor asli, tambahkan peta area dan plot residual final, dokumentasikan versi skrip/geometri/tanggal ekspor, dan lengkapi tinjauan pustaka jurnal sasaran.
 

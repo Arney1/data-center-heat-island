@@ -14,7 +14,7 @@ The primary analysis requires finite LST, NDVI and NDBI, at least 70% valid cove
 
 | Site | Evidence to reconcile before submission |
 |---|---|
-| Boardman | Compare new exports with the legacy CSV, inspect the NDVI/NDBI shift around 2023, and record which scene and zone checks support any explanation. |
+| Boardman | Reconciled in [`BOARDMAN_DATA_AUDIT.md`](BOARDMAN_DATA_AUDIT.md). The common export is complete (84/84 zone-years); its NDVI/NDBI change is confined to the campus zones and starts in 2021, while the rings stay stable. The legacy CSV does not reproduce this and is not independent evidence. Dated imagery is still needed to explain the 2021 onset before the 2022 permit. |
 | Quincy | Compare dated aerial imagery with the digitized roof outline and permit map. Treat 2016 as a candidate physical transition while the footprint match and operating date remain open. |
 | Prineville | Review years with few usable scenes and retain image IDs. If reporting classification accuracy, verify the reference imagery and inspect the sparsely sampled water class. |
 

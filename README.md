@@ -78,6 +78,21 @@ python -m dip_pipeline.ml.lst_research \
 
 To collect a fresh export, run `gee_scripts/03_common_lst_export.js` once per `SITE_ID` in the Earth Engine Code Editor, download both the zonal CSV and scene manifest, and preserve the script revision, export date, geometry, and original files together. The Python run never fetches imagery or silently substitutes synthetic data.
 
+### Boardman data audit
+
+The Boardman common export, scene manifest, and legacy series are reconciled by
+a reproducible audit:
+
+```bash
+python tools/boardman_data_audit.py
+```
+
+It writes `summary.json` and CSV tables to
+`data/processed/boardman_data_audit/`. Findings and interpretation are in
+[`docs/BOARDMAN_DATA_AUDIT.md`](docs/BOARDMAN_DATA_AUDIT.md). The headline: the
+common NDVI/NDBI change is confined to the campus zones and starts in 2021,
+the rings stay stable, and the legacy CSV does not reproduce that pattern.
+
 ## Dashboard
 
 ```bash
@@ -101,7 +116,7 @@ The minimum target is a suitable **SINTA 3** journal; SINTA 2 is a stretch targe
 
 - The 500 m grid zones and years are repeated measurements, not independent observations. There are only three sites; do not overstate uncertainty or generalization.
 - Prineville has no qualifying ring rows under the primary threshold. Report all-zone and matched campus-only results together.
-- Quincy roof geometry and the candidate 2016 transition still need dated-image/permit checks; Boardman's legacy shifts need reconciliation with the new common exports; Prineville's scene support needs per-year review.
+- Quincy roof geometry and the candidate 2016 transition still need dated-image/permit checks; Prineville's scene support needs per-year review. Boardman's exports are reconciled in [`docs/BOARDMAN_DATA_AUDIT.md`](docs/BOARDMAN_DATA_AUDIT.md): the common NDVI/NDBI change is campus-localised and starts in 2021, but that onset still needs dated-image explanation.
 - The common and strict exports improve provenance comparability, but do not turn satellite LST into air temperature or evidence of operational heat.
 
 ## Checks

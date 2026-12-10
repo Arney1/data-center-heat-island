@@ -1,6 +1,6 @@
 # Boardman (Bombing Range Road / PDX-178) Footprint and Chronology Audit
 
-Audit date: 3 December 2026. Status: **the county record and supplied GEE screenshot support the Boardman site and the current developed-campus outline; the legal parcel boundary and exact construction/operating dates remain unverified**. The configured periods are still candidate study windows, not verified event labels.
+Audit date: 3 December 2026. Status: **the county record and supplied GEE screenshot support the Boardman site and the current developed-campus outline; the legal parcel boundary and exact construction/operating dates remain unverified**. The configured periods are still candidate study windows, not verified event labels. The saved common export was audited separately on 11 December 2026; see [`BOARDMAN_DATA_AUDIT.md`](BOARDMAN_DATA_AUDIT.md).
 
 “Bombing” is the project’s informal shorthand derived from Bombing Range Road. It is not presented here as an official operator name. This audit concerns the Amazon Data Services campus on Bombing Range Road in Boardman (local `aws_pdx`; commonly listed as PDX-178), not every AWS facility in eastern Oregon.
 
@@ -54,6 +54,33 @@ The clearest Landsat 8/9 STAC candidates (ranked by scene-wide cloud metadata, n
 These are **candidate timestamps only**. The scene-wide cloud score is not a clear-pixel guarantee; inspect each image over the whole campus with the same outline/roof polygons and verify pixel masks in GEE. The 2019 candidate is not the lowest-cloud scene overall, but is a Landsat 8 item on the same WRS path/row as the other listed review scenes, which helps keep the sensor/coverage comparison more consistent.
 
 The local built-up trajectory CSV shows a sharp increase in its `bangunan` estimate from 0.15 ha in 2019–2021 to 3.6 ha in 2022, 8.9 ha in 2023, and 12.4 ha in 2024. That pattern is temporally consistent with the proposed development, but the CSV is a derived project artifact without independent reference labels or a dated image review protocol in the repository. It is a lead for visual checking, not independent proof of construction chronology. The annual LST CSV has 84 schema-valid rows, but does not provide a per-scene manifest or establish imagery coverage and quality by year.
+
+## Data-series audit update (11 December 2026)
+
+The saved common export and scene manifest were audited with
+`tools/boardman_data_audit.py`; full results are in
+[`BOARDMAN_DATA_AUDIT.md`](BOARDMAN_DATA_AUDIT.md). The main findings that
+affect this chronology audit are:
+
+- The common export is complete for Boardman (84/84 zone-years,
+  `valid_fraction = 1.00`), so no row is excluded by the primary coverage rule.
+- The common NDVI/NDBI change is confined to the three campus zones; the
+  0–500 m, 500 m–1 km and 1–2 km rings stay near baseline. Campus NDVI falls
+  from 0.706 (2013–2020) to 0.152 (2021–2026), while ring NDVI changes only
+  from 0.595 to 0.576.
+- The largest campus NDVI drop is in **2021**, one season before the 29 March
+  2022 zoning approval. This remains an unexplained timing gap: site
+  preparation, an earlier phase, or a compositing effect are all possible.
+- The legacy CSV does not reproduce the campus-localised pattern; its NDVI
+  drop peaks in 2022 and affects the rings almost as much as the campus. It is
+  not independent evidence.
+- Scene support is uneven. 2023 has 17 scenes but only 4 with ≥70% campus
+  coverage; 2024 has 5 of 20. Report per-year scene counts with the index values.
+
+This removes the old "reconcile the new exports with the legacy CSV" task. The
+remaining chronological check is visual: compare dated imagery over the same
+polygons for 2020–2023 and record whether clearing or grading is visible before
+the 2022 permit.
 
 ## Chronology decision
 

@@ -1,0 +1,82 @@
+{
+  "site_id": "aws_pdx",
+  "scope": "Independent Landsat 8/9 C2 L2 reads from the public Microsoft Planetary Computer archive. Small windows around the campus; no Earth Engine login.",
+  "utm_crs": "EPSG:32611",
+  "mask_rule": "QA_PIXEL bits 0-5 clear, QA_RADSAT==0, ST_QA<3 K, ST_CDIST>0.2 km",
+  "manifest_comparison": {
+    "manifest_rows": 37,
+    "matched_rows": 30,
+    "not_found_rows": 2,
+    "max_absolute_difference": 0.006165060601049571,
+    "mean_absolute_difference": 0.0002055020200349857,
+    "pearson_r": 0.9999968860849482,
+    "note": "The independent mask uses QA_PIXEL bits 0-5, QA_RADSAT==0, ST_QA<3 K and ST_CDIST>0.2 km over the same campus polygon and UTM grid as the GEE export."
+  },
+  "chronology": {
+    "years": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "figure": "/home/arney1/dev/courses/digital-image-processing/projects/tubes/data/processed/boardman_scene_qa/boardman_chronology_panels.png",
+    "scenes": {
+      "2019": {
+        "pc_id": "LC08_L2SP_044028_20190807_02_T1",
+        "date": "2019-08-07",
+        "scene_cloud_cover_pct": 0.61,
+        "campus_valid_fraction": 1.0,
+        "campus_ndvi": 0.6189739571846586,
+        "campus_ndbi": -0.2382483869818395,
+        "campus_lst_c": 43.858444711476984
+      },
+      "2020": {
+        "pc_id": "LC08_L2SP_044028_20200809_02_T1",
+        "date": "2020-08-09",
+        "scene_cloud_cover_pct": 0.09,
+        "campus_valid_fraction": 1.0,
+        "campus_ndvi": 0.7959542709905338,
+        "campus_ndbi": -0.4451077792855188,
+        "campus_lst_c": 30.364962463535097
+      },
+      "2021": {
+        "pc_id": "LC08_L2SP_044028_20210711_02_T1",
+        "date": "2021-07-11",
+        "scene_cloud_cover_pct": 0.0,
+        "campus_valid_fraction": 1.0,
+        "campus_ndvi": 0.2930249128991682,
+        "campus_ndbi": -0.027368382249273647,
+        "campus_lst_c": 54.98770818125907
+      },
+      "2022": {
+        "pc_id": "LC09_L2SP_044028_20220722_02_T1",
+        "date": "2022-07-22",
+        "scene_cloud_cover_pct": 0.0,
+        "campus_valid_fraction": 1.0,
+        "campus_ndvi": 0.2754763889099526,
+        "campus_ndbi": 0.10331180051351833,
+        "campus_lst_c": 43.29937084934624
+      },
+      "2023": {
+        "pc_id": "LC08_L2SP_044028_20230701_02_T1",
+        "date": "2023-07-01",
+        "scene_cloud_cover_pct": 0.0,
+        "campus_valid_fraction": 1.0,
+        "campus_ndvi": 0.0743799192829684,
+        "campus_ndbi": 0.02084002137218976,
+        "campus_lst_c": 49.29944426290556
+      },
+      "2024": {
+        "pc_id": "LC08_L2SP_044028_20240804_02_T1",
+        "date": "2024-08-04",
+        "scene_cloud_cover_pct": 0.09,
+        "campus_valid_fraction": 1.0,
+        "campus_ndvi": 0.06465176170090448,
+        "campus_ndbi": -0.026232325065707524,
+        "campus_lst_c": 47.726691602566575
+      }
+    }
+  }
+}
