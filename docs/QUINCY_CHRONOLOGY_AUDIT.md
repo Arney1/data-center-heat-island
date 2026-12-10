@@ -1,5 +1,24 @@
 # Audit Kronologi dan Identitas Footprint Quincy
 
+## Pemeriksaan citra udara dan hasil model, 10 Desember 2026
+
+![Perbandingan USDA NAIP pada batas tampilan yang sama](quincy-naip-comparison.jpg)
+
+Garis sian menunjukkan poligon kampus studi dan garis merah menunjukkan anotasi atap dari konfigurasi Quincy, diproyeksikan pada dua potongan RGB dengan batas WGS84 yang sama (barat −119.8305, selatan 47.2455, timur −119.8225, utara 47.2498). Data berasal dari USDA NAIP melalui Microsoft Planetary Computer. ID pada nama file menyimpan tanggal akuisisi dan pengolahan secara terpisah.
+
+| Tanggal akuisisi | Bukti pada area anotasi atap |
+|---|---|
+| 23 Juni 2015 | Pola barisan tanaman terlihat di dalam anotasi. Kompleks ber atap terang sudah terlihat di sebelah barat. [Potongan asli](wa_m_4711950_nw_11_1_20150623_20160104.png) · [Metadata citra](https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wa_m_4711950_nw_11_1_20150623_20160104) |
+| 18 Juli 2017 | Atap memanjang terlihat di dalam poligon, sejajar dengan anotasi, di sebelah timur kompleks lama. [Potongan asli](wa_m_4711950_nw_11_1_20170718_20171128.png) · [Metadata citra](https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wa_m_4711950_nw_11_1_20170718_20171128) |
+
+Perubahan lahan menjadi area beratap terjadi di antara kedua pengambilan citra. Estimasi Landsat tahun 2016 berada dalam interval ini. Permohonan Project Genesis tertanggal 23 Desember 2015 menempatkan rencana kompleks baru di 1500 M Street NE, tepat di timur fasilitas lama di 1010 Yahoo Way. Susunan timur–barat pada citra mendukung kecocokan lokasi ekspansi secara kualitatif. Pencocokan batas persil secara geometris dan tanggal mulai operasi masih terbuka. Gunakan istilah **subtapak Quincy yang didigitasi** untuk poligon studi. [Deskripsi lokasi, hlm. 9](https://ecology.wa.gov/getattachment/68ce68d0-598a-4504-b900-edb7d2022517/20151223YahooNoticeofConstructionApp.pdf#page=9) · [Denah permohonan, Gambar 2](https://ecology.wa.gov/getattachment/68ce68d0-598a-4504-b900-edb7d2022517/20151223YahooNoticeofConstructionApp.pdf#page=36)
+
+### Kesalahan estimasi ketika Quincy menjadi lokasi uji
+
+Pada semua zona, MAE RF turun dari 3,80 menjadi 2,75 °C setelah NDVI dan NDBI ditambahkan. Pada pengujian khusus zona kampus penuh, rata-rata kesalahan absolut naik dari 3,18 menjadi 3,91 °C dalam 14 musim. Selisih dihitung sebagai kesalahan absolut RF dengan indeks dikurangi kesalahan absolut RF berbasis zona, pada tahun yang sama. Kesalahan meningkat pada 9 dari 14 tahun. Kenaikan terbesar terjadi pada 2018 (+5,14 °C), 2024 (+5,08 °C), dan 2019 (+4,72 °C). Perbaikan terbesar terjadi pada 2014 (−10,64 °C). Dengan penyaringan lebih ketat, MAE kampus juga naik, dari 3,23 menjadi 3,88 °C. Perbandingan ini mengukur perubahan kinerja prediksi; penyebab fisik perbedaan tahunan masih terbuka. [Tabel tahunan](quincy_campus_errors.csv) · [Prediksi utama](../data/processed/research_common_run/predictions.csv) · [Prediksi penyaringan ketat](../data/processed/research_common_strict/predictions.csv)
+
+## Catatan audit awal, 20 November 2026
+
 Tanggal pemeriksaan: 20 November 2026. Status: **belum cukup bukti untuk menetapkan
 periode pra/pasca konstruksi pada poligon pengguna**. Jangan mengisi kekosongan ini
 dengan periode AWS Boardman.
