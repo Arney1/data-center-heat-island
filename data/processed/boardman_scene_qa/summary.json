@@ -5,11 +5,11 @@
   "mask_rule": "QA_PIXEL bits 0-5 clear, QA_RADSAT==0, ST_QA<3 K, ST_CDIST>0.2 km",
   "manifest_comparison": {
     "manifest_rows": 37,
-    "matched_rows": 30,
+    "matched_rows": 35,
     "not_found_rows": 2,
-    "max_absolute_difference": 0.006165060601049571,
-    "mean_absolute_difference": 0.0002055020200349857,
-    "pearson_r": 0.9999968860849482,
+    "max_absolute_difference": 0.008239158445020656,
+    "mean_absolute_difference": 0.000619049229190278,
+    "pearson_r": 0.9999894338060296,
     "note": "The independent mask uses QA_PIXEL bits 0-5, QA_RADSAT==0, ST_QA<3 K and ST_CDIST>0.2 km over the same campus polygon and UTM grid as the GEE export."
   },
   "chronology": {
@@ -22,6 +22,7 @@
       2024
     ],
     "figure": "/home/arney1/dev/courses/digital-image-processing/projects/tubes/data/processed/boardman_scene_qa/boardman_chronology_panels.png",
+    "paper_figure": "/home/arney1/dev/courses/digital-image-processing/projects/tubes/data/processed/boardman_scene_qa/boardman_paper_imagery.png",
     "scenes": {
       "2019": {
         "pc_id": "LC08_L2SP_044028_20190807_02_T1",

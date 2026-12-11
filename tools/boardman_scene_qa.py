@@ -36,8 +36,8 @@ from pyproj import Transformer
 from rasterio.features import geometry_mask
 from rasterio.transform import array_bounds
 from rasterio.windows import from_bounds
+from shapely import transform as shapely_transform
 from shapely.geometry import Polygon
-from shapely.ops import transform as shapely_transform
 from shapely.ops import unary_union
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -62,7 +62,19 @@ SR_SCALE, SR_OFFSET = 2.75e-05, -0.2
 LST_SCALE, LST_OFFSET = 0.00341802, -124.15  # DN -> degrees Celsius (149 K - 273.15)
 EMIS_SCALE = 0.0001
 
-ASSETS = ("qa_pixel", "qa_radsat", "qa", "cdist", "red", "nir08", "swir16", "lwir11", "emis")
+ASSETS = (
+    "qa_pixel",
+    "qa_radsat",
+    "qa",
+    "cdist",
+    "red",
+    "green",
+    "blue",
+    "nir08",
+    "swir16",
+    "lwir11",
+    "emis",
+)
 QA_ASSETS = ("qa_pixel", "qa_radsat", "qa", "cdist", "red", "lwir11")
 
 
@@ -180,8 +192,13 @@ def zones_for_crs(zones: dict[str, Polygon], crs: Any) -> dict[str, Polygon]:
     """
     if crs is None or str(crs) == UTM_CRS:
         return zones
-    project = Transformer.from_crs(UTM_CRS, crs, always_xy=True).transform
-    return {name: shapely_transform(project, geometry) for name, geometry in zones.items()}
+    transformer = Transformer.from_crs(UTM_CRS, crs, always_xy=True)
+
+    def project(coords: np.ndarray) -> np.ndarray:
+        x, y = transformer.transform(coords[:, 0], coords[:, 1])
+        return np.column_stack([x, y])
+
+    return {name: shapely_transform(geometry, project) for name, geometry in zones.items()}
 
 
 def valid_mask(data: dict[str, np.ndarray]) -> np.ndarray:
@@ -221,8 +238,8 @@ def masks_and_indices(data: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
         "lst": lst,
         "emis": emis,
         "red": red,
-        "green": data.get("green", red) * SR_SCALE + SR_OFFSET,
-        "blue": data.get("blue", red) * SR_SCALE + SR_OFFSET,
+        "green": data.get("green", data["red"]) * SR_SCALE + SR_OFFSET,
+        "blue": data.get("blue", data["red"]) * SR_SCALE + SR_OFFSET,
     }
 
 
@@ -255,13 +272,6 @@ def campus_valid_fraction(valid: np.ndarray, zones: dict[str, Polygon], transfor
         [zones["0_tapak_penuh"]], out_shape=valid.shape, transform=transform, invert=True
     )
     return float(valid[mask].mean()) if mask.sum() else float("nan")
-
-
-def manifest_pc_id(scene_id: str) -> str | None:
-    parts = str(scene_id).split("_")
-    if len(parts) < 7:
-        return None
-    return "_".join(parts[:4] + parts[-3:])
 
 
 def index_items(items: list[dict[str, Any]]) -> dict[tuple[str, str], dict[str, Any]]:
@@ -403,7 +413,7 @@ def _add_outlines(ax: Any, zones: dict[str, Polygon]) -> None:
         ax.plot(exterior[:, 0], exterior[:, 1], color="#00e5ff", linewidth=0.7)
 
 
-def render_panels(selected: dict[int, dict[str, Any]], zones: dict[str, Polygon], output: Path) -> None:
+def render_panels(selected: dict[int, dict[str, Any]], output: Path) -> None:
     years = sorted(selected)
     if not years:
         return
@@ -416,12 +426,13 @@ def render_panels(selected: dict[int, dict[str, Any]], zones: dict[str, Polygon]
         chosen = selected[year]
         layers = chosen["layers"]
         transform = chosen["transform"]
+        scene_zones = chosen["zones"]
         height, width = layers["valid"].shape
         west, south, east, north = array_bounds(height, width, transform)
 
         # Crop the display to a 1.2 km buffer so the campus is readable; zonal
         # statistics were already computed over the full 2 km window.
-        crop = zones["0_tapak_penuh"].buffer(1200).bounds
+        crop = scene_zones["0_tapak_penuh"].buffer(1200).bounds
         col0 = max(0, int(round((crop[0] - west) / transform.a)))
         col1 = min(width, int(round((crop[2] - west) / transform.a)))
         row0 = max(0, int(round((crop[3] - north) / transform.e)))
@@ -459,7 +470,7 @@ def render_panels(selected: dict[int, dict[str, Any]], zones: dict[str, Polygon]
                 )
                 if column == 2:
                     figure.colorbar(image, ax=ax, fraction=0.046, pad=0.02)
-            _add_outlines(ax, zones)
+            _add_outlines(ax, scene_zones)
             ax.set_xticks([])
             ax.set_yticks([])
             if row == 0:
@@ -470,6 +481,73 @@ def render_panels(selected: dict[int, dict[str, Any]], zones: dict[str, Polygon]
     figure.suptitle("Boardman campus: dated Landsat true colour, NDVI and NDBI", fontsize=12)
     output.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(output, dpi=170, bbox_inches="tight")
+    plt.close(figure)
+
+
+def render_paper_imagery(
+    selected: dict[int, dict[str, Any]], output: Path, years: tuple[int, ...] = (2020, 2021, 2023)
+) -> None:
+    """Compact true-colour/NDVI panel for the printable manuscript."""
+    available = [year for year in years if year in selected]
+    if not available:
+        return
+    figure, axes = plt.subplots(2, len(available), figsize=(7.2, 4.6), constrained_layout=True)
+    if len(available) == 1:
+        axes = np.atleast_2d(axes).T
+    for column, year in enumerate(available):
+        chosen = selected[year]
+        layers = chosen["layers"]
+        transform = chosen["transform"]
+        scene_zones = chosen["zones"]
+        height, width = layers["valid"].shape
+        west, south, east, north = array_bounds(height, width, transform)
+        crop = scene_zones["0_tapak_penuh"].buffer(750).bounds
+        col0 = max(0, int(round((crop[0] - west) / transform.a)))
+        col1 = min(width, int(round((crop[2] - west) / transform.a)))
+        row0 = max(0, int(round((crop[3] - north) / transform.e)))
+        row1 = min(height, int(round((crop[1] - north) / transform.e)))
+        display = (slice(row0, row1), slice(col0, col1))
+        display_extent = (
+            west + col0 * transform.a,
+            west + col1 * transform.a,
+            north + row1 * transform.e,
+            north + row0 * transform.e,
+        )
+        valid = layers["valid"][display]
+        rgb = np.dstack(
+            [layers["red"][display], layers["green"][display], layers["blue"][display]]
+        )
+        rgb = np.where(valid[..., None], rgb, np.nan)
+        if np.isfinite(rgb).any():
+            low = np.nanpercentile(rgb, 2, axis=(0, 1))
+            high = np.nanpercentile(rgb, 98, axis=(0, 1))
+            rgb = np.clip((rgb - low) / np.maximum(high - low, 1e-3), 0, 1) ** 0.8
+        panels = [
+            (rgb, None, None),
+            (layers["ndvi"][display], "RdYlGn", (-0.2, 0.8)),
+        ]
+        for row, (array, cmap, limits) in enumerate(panels):
+            ax = axes[row, column]
+            if array.ndim == 3:
+                ax.imshow(array, extent=display_extent)
+            else:
+                shown = np.where(valid, array, np.nan)
+                ax.imshow(
+                    shown,
+                    extent=display_extent,
+                    cmap=cmap,
+                    vmin=limits[0],
+                    vmax=limits[1],
+                )
+            _add_outlines(ax, scene_zones)
+            ax.set_xticks([])
+            ax.set_yticks([])
+            if row == 0:
+                date = str(chosen["item"]["properties"]["datetime"])[:10]
+                ax.set_title(date, fontsize=9)
+            if column == 0:
+                ax.set_ylabel("True colour" if row == 0 else "NDVI", fontsize=9)
+    figure.savefig(output, dpi=300, bbox_inches="tight")
     plt.close(figure)
 
 
@@ -529,7 +607,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{year}: no scene with sufficient campus coverage found")
                 continue
             selected[year] = chosen
-            metrics = zonal_metrics(chosen["layers"], zones, chosen["transform"])
+            metrics = zonal_metrics(chosen["layers"], chosen["zones"], chosen["transform"])
             date = str(chosen["item"]["properties"]["datetime"])[:10]
             for zone, values in metrics.items():
                 rows.append(
@@ -550,28 +628,28 @@ def main(argv: list[str] | None = None) -> int:
         if rows:
             tables["scene_zonal"] = pd.DataFrame(rows)
         figure_path = args.output_dir / "boardman_chronology_panels.png"
-        render_panels(selected, zones, figure_path)
+        render_panels(selected, figure_path)
+        paper_figure_path = args.output_dir / "boardman_paper_imagery.png"
+        render_paper_imagery(selected, paper_figure_path)
+        chronology = {}
+        for year, chosen in selected.items():
+            campus = zonal_metrics(
+                chosen["layers"], chosen["zones"], chosen["transform"]
+            )["0_tapak_penuh"]
+            chronology[str(year)] = {
+                "pc_id": chosen["item"]["id"],
+                "date": str(chosen["item"]["properties"]["datetime"])[:10],
+                "scene_cloud_cover_pct": chosen["item"]["properties"].get("eo:cloud_cover"),
+                "campus_valid_fraction": chosen["fraction"],
+                "campus_ndvi": campus["ndvi"],
+                "campus_ndbi": campus["ndbi"],
+                "campus_lst_c": campus["lst"],
+            }
         report["chronology"] = {
             "years": sorted(selected),
             "figure": str(figure_path),
-            "scenes": {
-                str(year): {
-                    "pc_id": chosen["item"]["id"],
-                    "date": str(chosen["item"]["properties"]["datetime"])[:10],
-                    "scene_cloud_cover_pct": chosen["item"]["properties"].get("eo:cloud_cover"),
-                    "campus_valid_fraction": chosen["fraction"],
-                    "campus_ndvi": zonal_metrics(chosen["layers"], zones, chosen["transform"])[
-                        "0_tapak_penuh"
-                    ]["ndvi"],
-                    "campus_ndbi": zonal_metrics(chosen["layers"], zones, chosen["transform"])[
-                        "0_tapak_penuh"
-                    ]["ndbi"],
-                    "campus_lst_c": zonal_metrics(chosen["layers"], zones, chosen["transform"])[
-                        "0_tapak_penuh"
-                    ]["lst"],
-                }
-                for year, chosen in selected.items()
-            },
+            "paper_figure": str(paper_figure_path),
+            "scenes": chronology,
         }
 
     args.output_dir.mkdir(parents=True, exist_ok=True)

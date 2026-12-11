@@ -93,6 +93,19 @@ It writes `summary.json` and CSV tables to
 common NDVI/NDBI change is confined to the campus zones and starts in 2021,
 the rings stay stable, and the legacy CSV does not reproduce that pattern.
 
+An independent companion check reads the actual public Landsat pixels (no Earth
+Engine login), reproduces the 2023–2024 per-scene campus coverage, and renders
+dated panels:
+
+```bash
+python tools/boardman_scene_qa.py
+```
+
+Outputs go to `data/processed/boardman_scene_qa/`. The dated scenes show the
+campus going bare between August 2020 and July 2021, before the March 2022
+zoning approval, and building-scale change in 2022–2024. This explains the 2021
+spectral onset but is not a verified construction or operating date.
+
 ## Dashboard
 
 ```bash
@@ -116,7 +129,7 @@ The minimum target is a suitable **SINTA 3** journal; SINTA 2 is a stretch targe
 
 - The 500 m grid zones and years are repeated measurements, not independent observations. There are only three sites; do not overstate uncertainty or generalization.
 - Prineville has no qualifying ring rows under the primary threshold. Report all-zone and matched campus-only results together.
-- Quincy roof geometry and the candidate 2016 transition still need dated-image/permit checks; Prineville's scene support needs per-year review. Boardman's exports are reconciled in [`docs/BOARDMAN_DATA_AUDIT.md`](docs/BOARDMAN_DATA_AUDIT.md): the common NDVI/NDBI change is campus-localised and starts in 2021, but that onset still needs dated-image explanation.
+- Quincy roof geometry and the candidate 2016 transition still need dated-image/permit checks; Prineville's scene support needs per-year review. Boardman's exports, per-scene pixel QA, and dated-image check are in [`docs/BOARDMAN_DATA_AUDIT.md`](docs/BOARDMAN_DATA_AUDIT.md): the common NDVI/NDBI change is campus-localised and starts in 2021, the raw imagery shows campus clearing by July 2021, and the clearing predates the March 2022 permit. Do not convert that into a construction date.
 - The common and strict exports improve provenance comparability, but do not turn satellite LST into air temperature or evidence of operational heat.
 
 ## Checks

@@ -1,27 +1,35 @@
-#set page(paper: "a4", margin: (x: 17mm, y: 17mm))
+#set page(
+  paper: "a4",
+  margin: (x: 17mm, y: 17mm),
+  numbering: "1",
+  number-align: center,
+)
 #set text(size: 10pt, lang: "id")
 #set par(justify: true, leading: 0.62em)
 #set heading(numbering: "1.")
 #show heading.where(level: 1): set text(size: 13pt, weight: "bold")
 #show heading.where(level: 2): set text(size: 11pt, weight: "bold")
+#show table: set text(size: 8.5pt)
+#show table: set par(leading: 0.55em)
+#show figure: set block(width: 100%)
 
 #align(center)[
   #text(size: 16pt, weight: "bold")[Evaluasi Lintas Lokasi Estimasi Suhu Permukaan Lahan Berbasis Landsat di Sekitar Tiga Pusat Data]
   #v(7pt)
-  #text(size: 11pt)[Nama Penulis 1¹, Nama Penulis 2¹]
-  #text(size: 9pt)[¹Program Studi / Institusi — lengkapi sebelum pengajuan]
+  #text(size: 11pt)[Arkan Ramadhan Nugraha#super[1], Julian Dio Saputra#super[1], Gilang Maulana#super[1]] \
+  #text(size: 9pt)[#super[1] D4 Teknik Informatika / Politeknik Negeri Bandung]
   #v(4pt)
   #text(size: 9pt, style: "italic")[Draf artikel untuk Tugas Besar Digital Image Processing]
 ]
 
 #v(8pt)
 #block(fill: luma(245), inset: 8pt, radius: 4pt)[
-  *DRAF KERJA — ikuti `docs/RESEARCH_BLUEPRINT.md`.* Target minimum adalah jurnal SINTA 3; SINTA 2 merupakan target aspiratif, bukan jaminan. Kandidat awal Jurnal Geografi Gea perlu diperiksa kembali status akreditasi, cakupan, dan formatnya sebelum pengajuan. Peta lokasi, plot residual final, audit tanggal/geometri, dan tinjauan pustaka khusus jurnal target masih harus dilengkapi.
+  *DRAF ARTIKEL — Tugas Besar Digital Image Processing.* Target minimum adalah jurnal SINTA 3; SINTA 2 merupakan target aspiratif, bukan jaminan. Kandidat awal Jurnal Geografi Gea perlu diperiksa kembali status akreditasi, cakupan, dan formatnya sebelum pengajuan. Pemeriksaan geometri dan citra Quincy serta Prineville masih berlanjut; angka dan batas interpretasi dilaporkan apa adanya.
 ]
 
 = Abstrak
 
-Penelitian ini menguji apakah indeks NDVI dan NDBI dari komposit musiman Landsat memperbaiki estimasi suhu permukaan lahan (land surface temperature, LST) ketika satu lokasi studi dikeluarkan seluruhnya dari data latih. Unit analisis adalah satu zona pada satu musim Juni–September, dan target prediksi adalah LST dalam °C. Data Landsat 8/9 Collection 2 Level-2 diproses dengan protokol masking kualitas, komposit median, dan ekstraksi statistik zonal serta manifest scene yang sama di Boardman, Quincy, dan Prineville. Model yang dibandingkan adalah rerata zona data latih, Random Forest (RF) dengan informasi zona, dan RF yang sama dengan NDVI serta NDBI. Evaluasi mencakup site holdout, year holdout 2013–2022 ke 2023–2026, dan joint site-and-year holdout. Pada aturan cakupan utama, 211 dari 252 zone-years dipertahankan; aturan sensitivitas yang lebih ketat mempertahankan 201. Untuk site holdout semua zona, penambahan indeks menurunkan MAE RF dari 6,96 menjadi 2,73 °C di Boardman, 3,80 menjadi 2,75 °C di Quincy, dan 9,83 menjadi 4,69 °C di Prineville. Namun pada perbandingan zona kampus saja, MAE Quincy meningkat dari 3,18 menjadi 3,91 °C. Semua 41 eksklusi pada aturan utama berasal dari ring jarak Prineville. Hasil menunjukkan kontribusi indeks bergantung pada lokasi dan jenis zona, bukan perbaikan universal. Ketergantungan antar-zone-years, hanya tiga lokasi, serta pemeriksaan geometri dan tanggal citra yang belum selesai membatasi generalisasi dan inferensi.
+Penelitian ini menguji apakah indeks NDVI dan NDBI dari komposit musiman Landsat memperbaiki estimasi suhu permukaan lahan (land surface temperature, LST) ketika satu lokasi studi dikeluarkan seluruhnya dari data latih. Unit analisis adalah satu zona pada satu musim Juni–September, dan target prediksi adalah LST dalam °C. Data Landsat 8/9 Collection 2 Level-2 diproses dengan protokol masking kualitas, komposit median, dan ekstraksi statistik zonal serta manifest scene yang sama di Boardman, Quincy, dan Prineville. Model yang dibandingkan adalah rerata zona data latih, Random Forest (RF) dengan informasi zona, dan RF yang sama dengan NDVI serta NDBI. Evaluasi mencakup site holdout, year holdout 2013–2022 ke 2023–2026, dan joint site-and-year holdout. Pada aturan cakupan utama, 211 dari 252 zone-years dipertahankan; aturan sensitivitas yang lebih ketat mempertahankan 201. Untuk site holdout semua zona, penambahan indeks menurunkan MAE RF dari 6,96 menjadi 2,73 °C di Boardman, 3,80 menjadi 2,75 °C di Quincy, dan 9,83 menjadi 4,69 °C di Prineville. Namun pada perbandingan zona kampus saja, MAE Quincy meningkat dari 3,18 menjadi 3,91 °C. Semua 41 eksklusi pada aturan utama berasal dari ring jarak Prineville. Hasil menunjukkan kontribusi indeks bergantung pada lokasi dan jenis zona, bukan perbaikan universal. Ketergantungan antar-zone-years, hanya tiga lokasi, serta pemeriksaan geometri dan tanggal citra yang belum tuntas di semua lokasi membatasi generalisasi dan inferensi.
 
 *Keywords:* Landsat; suhu permukaan lahan; NDVI; NDBI; Random Forest regression; validasi lintas lokasi
 
@@ -43,11 +51,21 @@ Lokasi studi adalah AWS PDX Boardman, H5 Quincy II di Quincy, dan Meta Prinevill
 
 Unit analisis adalah rerata zonal pada satu tahun-musim, bukan piksel individual. Enam zona mencakup kampus penuh, area anotasi atap, sisa kampus, dan tiga ring jarak dari batas kampus. Kampus penuh merupakan agregat yang tumpang tindih dengan dua subzona kampus; karena itu hasil utama all-zones dilengkapi analisis disjoint-zones dan campus-only. Identitas serta kesesuaian sebagian geometri lokasi masih perlu diverifikasi terhadap citra bertanggal dan dokumen tapak.
 
+#figure(
+  image("figures/fig01_study_area.png", width: 100%),
+  caption: [Tiga lokasi studi: Boardman (Oregon), Quincy (Washington), dan Prineville (Oregon). Batas county dan negara bagian digambar dari data U.S. Census Bureau; titik adalah pusat poligon kampus proyek. Inset menunjukkan posisi di Amerika Serikat kontinental.],
+) <fig-map>
+
 == Pemrosesan citra digital dan aturan cakupan
 
 Alur DIP dijalankan dengan skrip GEE `03_common_lst_export.js`. Protokol menyaring produk Landsat yang sesuai, menerapkan masking piksel dan kualitas termal, membentuk komposit median Juni–September, lalu mengekstrak LST, NDVI, NDBI, fraksi piksel valid, dan daftar scene untuk zona yang sama. Rekaman termal Landsat beresolusi lebih kasar daripada grid keluaran 30 m; pengubahan grid tidak menambah resolusi informasi termal. Scene ID, tanggal, dan fraksi valid disimpan untuk audit.
 
 Aturan cakupan utama mensyaratkan LST, NDVI, dan NDBI finite, validitas komposit zonal sekurang-kurangnya 70%, serta sedikitnya satu scene pada musim tersebut dengan cakupan valid kampus sekurang-kurangnya 70%. Ambang ini merupakan keputusan awal penelitian. Analisis sensitivitas menggunakan validitas zona 80% dan sedikitnya dua scene yang memenuhi ambang cakupan kampus. Baris dan tahun yang dikeluarkan dilaporkan; setiap model dalam satu perbandingan menggunakan baris yang sama.
+
+#figure(
+  image("figures/fig02_workflow.png", width: 100%),
+  caption: [Alur penelitian: protokol citra yang sama di tiga lokasi, diikuti tiga desain holdout dan metrik error yang sama.],
+) <fig-workflow>
 
 #figure(
   table(
@@ -63,7 +81,7 @@ Aturan cakupan utama mensyaratkan LST, NDVI, dan NDBI finite, validitas komposit
 
 Pada aturan utama, 41 baris yang dikeluarkan seluruhnya berasal dari ring Prineville: 13 pada ring 0–500 m, 14 pada 500 m–1 km, dan 14 pada 1–2 km. Pada aturan ketat, jumlah baris tersisa turun menjadi 201. Ketiadaan ring Prineville membatasi perbandingan all-zones dan wajib dilaporkan bersama hasil campus-only.
 
-Audit tabel Boardman (`tools/boardman_data_audit.py`) menunjukkan ekspor umum lengkap (84/84 zone-years) dan perubahan NDVI/NDBI terkonsentrasi di tiga zona kampus, sementara tiga ring jarak tetap mendekati baseline. Penurunan NDVI kampus terbesar terjadi pada 2021, satu musim sebelum izin zonasi Maret 2022, sehingga audit ini belum dapat menetapkan tanggal konstruksi. Seri legacy tidak mereproduksi pola terlokalisasi tersebut dan tidak dipakai sebagai bukti independen.
+Audit tabel Boardman (`tools/boardman_data_audit.py`) menunjukkan ekspor umum lengkap (84/84 zone-years) dan perubahan NDVI/NDBI terkonsentrasi di tiga zona kampus, sementara tiga ring jarak tetap mendekati baseline. Penurunan NDVI kampus terbesar terjadi pada 2021, satu musim sebelum izin zonasi Maret 2022. Pembacaan piksel independen dari arsip Landsat publik (`tools/boardman_scene_qa.py`) mereproduksi fraksi cakupan per scene 2023–2024 dalam selisih 0,008 dan menunjukkan kampus sudah gundul pada 11 Juli 2021 sementara ring tetap hijau. Onset 2021 karena itu merupakan perubahan tutupan lahan nyata, bukan artefak komposit, tetapi pembersihan tersebut mendahului izin dan bukan tanggal konstruksi. Seri legacy tidak mereproduksi pola terlokalisasi tersebut dan tidak dipakai sebagai bukti independen.
 
 == Model regresi
 
@@ -104,6 +122,16 @@ Pada aturan utama, site holdout mempertahankan 84 test rows untuk Boardman dan Q
 
 Untuk semua tiga lokasi, perubahan MAE RF+zone ke RF+indices adalah penurunan 4,23 °C di Boardman, 1,05 °C di Quincy, dan 5,15 °C di Prineville. Nilai ini merupakan perbandingan prediktif pada data yang tersedia, bukan bukti bahwa perubahan indeks menyebabkan perubahan LST.
 
+#figure(
+  image("figures/fig03_model_mae.png", width: 100%),
+  caption: [MAE site holdout untuk semua zona (kiri) dan hanya zona kampus (kanan). Baseline rerata zona dan RF+zone hampir berimpit; penambahan NDVI/NDBI menurunkan error di semua lokasi pada semua zona, tetapi tidak di zona kampus Quincy.],
+) <fig-mae>
+
+#figure(
+  image("figures/fig04_predictions.png", width: 100%),
+  caption: [LST observasi versus estimasi RF+zone+NDVI/NDBI pada site holdout semua zona. Garis putus-putus adalah garis 1:1. Prineville hanya memuat titik kampus karena ring-nya tidak lolos aturan cakupan utama.],
+) <fig-predictions>
+
 == Perbandingan campus-only dan sensitivitas zona
 
 Analisis campus-only menguji tipe zona yang sama di ketiga lokasi tanpa ring, tetapi jumlah uji hanya 14 zone-years per lokasi pada aturan utama. Hasil Quincy berbeda arah dari all-zones. Karena itu, kinerja tidak dapat diringkas sebagai penambahan indeks yang selalu bermanfaat.
@@ -141,6 +169,17 @@ Pada year holdout, model dilatih menggunakan data sampai 2022 dan diuji pada 202
 
 Hasil pada temporal holdout tidak identik dengan site holdout. Bias Prineville pada year holdout adalah +2,02 °C, sedangkan site holdout adalah −4,69 °C; kedua split mengukur bentuk transfer yang berbeda. Joint holdout menghasilkan bias +2,72 °C di Quincy dan −3,77 °C di Prineville. Pelaporan MAE tanpa bias akan menyembunyikan arah kesalahan tersebut.
 
+== Konteks tapak Boardman
+
+Sinyal Boardman perlu dibaca sebagai konteks tapak, bukan sebagai label konstruksi. Gambar @fig-boardman-ts menunjukkan NDVI kampus turun tajam pada 2021, sementara ring 0–2 km tetap stabil; NDBI kampus berubah dari negatif ke sekitar nol, dan LST kampus naik. Pola ini konsisten dengan perubahan tutupan lokal, tetapi LST tahun 2024 tetap outlier dan tidak boleh dibaca sebagai deret operasional.
+
+#figure(
+  image("figures/fig05_boardman_timeseries.png", width: 100%),
+  caption: [Rerata zonal Boardman 2013–2026: kampus penuh versus gabungan ring 0–2 km. Area kuning menandai periode pasca-onset 2021; garis titik adalah izin zonasi Maret 2022. LST 2024 adalah outlier dan tidak dipakai sebagai bukti operasional.],
+) <fig-boardman-ts>
+
+Pembacaan piksel independen dari arsip Landsat publik menunjukkan kampus sudah gundul pada 11 Juli 2021, sekitar 8,5 bulan sebelum izin zonasi, sementara ring tetap hijau. Panel citra lengkap untuk 2019–2024 ada di Lampiran (Gambar @fig-boardman-imagery). Ini menjelaskan onset 2021 sebagai perubahan tutupan lahan nyata, tetapi penyebabnya masih dapat berupa pertanian, persiapan lahan, atau pekerjaan awal; bukan tanggal konstruksi.
+
 == Tinjauan pustaka terkait dan posisi penelitian
 
 Studi LST perkotaan di Jurnal Geografi Gea, misalnya analisis Medan 2013–2022, menurunkan LST, NDVI, dan NDBI dari Landsat serta menggunakan regresi langsung untuk mengkaji UHI dalam satu wilayah [@pisyam2024]. Studi Gea di Kotamobagu menelaah perubahan kepadatan vegetasi dan LST dengan dukungan interpretasi lapangan [@dama2025]. Keduanya memberi konteks komparatif lokal, sedangkan penelitian ini berfokus pada estimasi prediktif dan uji transfer ke lokasi yang tidak dilatih. Studi LST–vegetasi Landsat lainnya menekankan bahwa hubungan suhu dan indeks bergantung pada tipe tutupan dan skala [@weng2004]. Penelitian ini tidak membandingkan besar koefisien atau error secara langsung karena unit analisis dan tujuan inferensinya berbeda. Perbedaannya adalah pertanyaan generalisasi: apakah fitur yang sama membantu ketika lokasi geografis tidak hadir pada pelatihan.
@@ -155,17 +194,29 @@ Baseline rerata zona dan RF+zone memiliki MAE yang hampir sama pada site holdout
 
 Signed bias menunjukkan transfer tetap menyisakan offset lokasi. Pada site holdout all-zones, RF+indices cenderung mengestimasi terlalu tinggi di Boardman dan Quincy, tetapi terlalu rendah di Prineville. Kemampuan menurunkan MAE tidak sama dengan kalibrasi tanpa bias. Dengan tiga lokasi, pola tersebut tidak cukup untuk menggeneralisasi ke semua iklim, lanskap, atau fasilitas.
 
+#figure(
+  image("figures/fig06_residuals.png", width: 100%),
+  caption: [Bias rerata per lokasi dan tahun uji pada site holdout semua zona dengan RF+indices. Sel biru berarti estimasi lebih rendah dari observasi; sel merah berarti lebih tinggi. Nilai Boardman 2024 dipengaruhi outlier LST tahun tersebut.],
+) <fig-residuals>
+
 == Keterbatasan dan pekerjaan lanjutan
 
 1. Prineville kehilangan seluruh observasi ring pada aturan utama. Pelaporan harus menyertakan matched campus-only dan aturan cakupan ketat, bukan menyembunyikan eksklusi.
 2. Zone-years berulang dan zona agregat bertumpang tindih. Pengamatan tidak independen; ringkasan skor tidak boleh diperlakukan sebagai ribuan sampel independen.
 3. Hanya ada tiga lokasi. Bootstrap atau interval yang memperlakukan setiap baris sebagai independen akan memberi ketidakpastian terlalu optimistis. Jika interval ditambahkan, unit resampling harus berupa tahun atau lokasi dan keterbatasan tiga lokasi harus dinyatakan.
-4. Audit tabel Boardman sudah selesai, tetapi sinyal kampus mulai 2021 masih memerlukan pemeriksaan citra bertanggal untuk menjelaskan onset sebelum izin 2022; tahun dengan sedikit scene bersih (2023–2024) juga memerlukan QA piksel per scene. Quincy memerlukan pencocokan geometri atap dan dokumen izin; 2016 tetap transisi kandidat. Prineville memerlukan pemeriksaan scene/tahun dan alasan tidak adanya ring.
+4. Audit tabel, QA piksel per scene, dan pemeriksaan citra bertanggal Boardman sudah selesai; citra menunjukkan pembersihan lahan sebelum izin 2022 dan perubahan berskala bangunan pada 2022–2024, tetapi bukan tanggal konstruksi atau operasi. Pencocokan poligon dengan rencana tapak Z-2956-22 masih opsional dan belum tersedia. Quincy memerlukan pencocokan geometri atap dan dokumen izin; 2016 tetap transisi kandidat. Prineville memerlukan pemeriksaan scene/tahun dan alasan tidak adanya ring.
 5. LST Landsat adalah suhu permukaan pada waktu lintasan. Hasil tidak membuktikan suhu udara, panas server, beban AI, ataupun hubungan sebab-akibat dengan operasi pusat data.
 6. Sebelum pengajuan, reproduksi semua tabel dari enam ekspor asli, tambahkan peta area dan plot residual final, dokumentasikan versi skrip/geometri/tanggal ekspor, dan lengkapi tinjauan pustaka jurnal sasaran.
 
 = Kesimpulan
 
 Eksperimen lintas lokasi pada komposit Landsat umum menunjukkan bahwa penambahan NDVI dan NDBI pada RF menurunkan MAE site holdout all-zones di Boardman, Quincy, dan Prineville. Perbaikan tidak universal untuk semua unit analisis: pada campus-only Quincy, MAE meningkat pada aturan utama maupun ketat. Tahun dan joint holdout memperlihatkan error serta bias yang berbeda, sementara cakupan Prineville menghilangkan semua ring pada aturan utama. Dengan demikian, kesimpulan yang didukung adalah kontribusi NDVI/NDBI bersifat bergantung lokasi dan zona pada data ini. Validasi geometri/citra, analisis residual, dan keterbatasan tiga lokasi harus diselesaikan sebelum hasil digunakan untuk klaim yang lebih luas.
+
+= Lampiran: citra Landsat bertanggal Boardman
+
+#figure(
+  image("figures/fig07_boardman_imagery.png", width: 74%),
+  caption: [Panel true colour, NDVI, dan NDBI Boardman untuk scene Landsat 8/9 yang paling bersih pada 2019–2024. Garis hitam adalah batas kampus dan ring; garis biru muda adalah poligon atap. Semua panel menggunakan skala warna yang sama.],
+) <fig-boardman-imagery>
 
 #bibliography("references.bib", style: "ieee")

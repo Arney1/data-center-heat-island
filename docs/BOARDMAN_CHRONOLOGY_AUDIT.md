@@ -1,6 +1,6 @@
 # Boardman (Bombing Range Road / PDX-178) Footprint and Chronology Audit
 
-Audit date: 3 December 2026. Status: **the county record and supplied GEE screenshot support the Boardman site and the current developed-campus outline; the legal parcel boundary and exact construction/operating dates remain unverified**. The configured periods are still candidate study windows, not verified event labels. The saved common export was audited separately on 11 December 2026; see [`BOARDMAN_DATA_AUDIT.md`](BOARDMAN_DATA_AUDIT.md).
+Audit date: 3 December 2026, updated 11 December 2026. Status: **the county record and supplied GEE screenshot support the Boardman site and the current developed-campus outline; the legal parcel boundary and exact construction/operating dates remain unverified**. Dated Landsat scenes now show campus vegetation loss by 11 July 2021, before the March 2022 permit, and building-scale change in 2022–2024; this is a land-cover chronology, not a construction record. The configured periods are still candidate study windows, not verified event labels. The saved common export and independent pixel QA were audited separately on 11 December 2026; see [`BOARDMAN_DATA_AUDIT.md`](BOARDMAN_DATA_AUDIT.md).
 
 “Bombing” is the project’s informal shorthand derived from Bombing Range Road. It is not presented here as an official operator name. This audit concerns the Amazon Data Services campus on Bombing Range Road in Boardman (local `aws_pdx`; commonly listed as PDX-178), not every AWS facility in eastern Oregon.
 
@@ -14,7 +14,7 @@ Audit date: 3 December 2026. Status: **the county record and supplied GEE screen
 | Local `data/raw/aws_pdx_boardman.geojson` and `dip_pipeline/config.py` | The project’s manually digitized campus outline and four roof polygons are located in the Boardman/Bombing Range Road area. | These files contain no dated imagery references, parcel overlay, operator confirmation, or independent validation of the four roof labels. |
 | User-provided GEE screenshot (`2026-12-03_21-47.png`; Satellite basemap) | The red roof polygons visually align with four long buildings; the yellow outline encloses the connected developed campus and support area. The console reports about 38.1435 ha. | The screenshot shows imagery credits but no acquisition date; it is a current-footprint cross-check, not historical chronology or a legal parcel survey. |
 | Morrow County `Taxlots_wo_Ownership` FeatureServer, filtered query in `tools/boardman_source_audit.py` | The configured campus polygon intersects current taxlots 100 and 101 on assessor map 04N25E24. | The query does not return parcel geometry. It does not establish how these current lot numbers relate to the 2022 permit's taxlot 1701 or establish legal boundaries. |
-| Earth Search STAC, `landsat-c2-l2`, filtered by the configured polygon and June–September dates | Provides Landsat item dates, item IDs, scene-wide cloud metadata, and counts for candidate historical image review. | STAC intersection/counts and scene-wide cloud cover are not pixel-level QA and do not prove the entire AOI is clear or usable. No historical image sequence has yet been visually reviewed. |
+| Earth Search STAC, `landsat-c2-l2`, filtered by the configured polygon and June–September dates | Provides Landsat item dates, item IDs, scene-wide cloud metadata, and counts for candidate historical image review. | STAC intersection/counts and scene-wide cloud cover are not pixel-level QA and do not prove the entire AOI is clear or usable. The follow-up pixel QA and dated-image read are now in `tools/boardman_scene_qa.py`. |
 
 ## Footprint and local artifact checks
 
@@ -51,7 +51,16 @@ The clearest Landsat 8/9 STAC candidates (ranked by scene-wide cloud metadata, n
 | Transition (2022–2024) | 2022-07-14 (`LC08_L2SP_044028_20220714_02_T1`; 0.00%), 2023-07-01 (`LC08_L2SP_044028_20230701_02_T1`; 0.00%), 2024-07-11 (`LC09_L2SP_044028_20240711_02_T1`; 0.00%) |
 | Post (2025–2026) | 2025-07-14 (`LC09_L2SP_044028_20250714_02_T1`; 0.00%), 2026-08-18 (`LC09_L2SP_044028_20260818_02_T1`; 0.05%) |
 
-These are **candidate timestamps only**. The scene-wide cloud score is not a clear-pixel guarantee; inspect each image over the whole campus with the same outline/roof polygons and verify pixel masks in GEE. The 2019 candidate is not the lowest-cloud scene overall, but is a Landsat 8 item on the same WRS path/row as the other listed review scenes, which helps keep the sensor/coverage comparison more consistent.
+These were **candidate timestamps only**. They are now resolved by
+`tools/boardman_scene_qa.py`, which reads the actual public Landsat pixels over
+the same polygons (no GEE login). The reviewed scenes are 2019-08-07,
+2020-08-09, 2021-07-11, 2022-07-22, 2023-07-01, and 2024-08-04; all have
+`campus_valid_fraction = 1.00` in the independent mask. Two listed candidates
+(2022-07-14 and 2024-07-11) were not available as clean public-archive items on
+those exact dates, so the nearest clean Landsat 8/9 scenes were used instead.
+The 2019 candidate is not the lowest-cloud scene overall, but is a Landsat 8
+item on the same WRS path/row as the other listed review scenes, which keeps
+the sensor/coverage comparison more consistent.
 
 The local built-up trajectory CSV shows a sharp increase in its `bangunan` estimate from 0.15 ha in 2019–2021 to 3.6 ha in 2022, 8.9 ha in 2023, and 12.4 ha in 2024. That pattern is temporally consistent with the proposed development, but the CSV is a derived project artifact without independent reference labels or a dated image review protocol in the repository. It is a lead for visual checking, not independent proof of construction chronology. The annual LST CSV has 84 schema-valid rows, but does not provide a per-scene manifest or establish imagery coverage and quality by year.
 
@@ -78,9 +87,13 @@ affect this chronology audit are:
   coverage; 2024 has 5 of 20. Report per-year scene counts with the index values.
 
 This removes the old "reconcile the new exports with the legacy CSV" task. The
-remaining chronological check is visual: compare dated imagery over the same
-polygons for 2020–2023 and record whether clearing or grading is visible before
-the 2022 permit.
+dated-image check is also complete (same date). The independent read reproduces
+the per-scene 2023–2024 campus coverage to within 0.008 and shows the campus
+already bare on 11 July 2021 while the surrounding rings stay green, about 8.5
+months before the 29 March 2022 approval. Building-scale change appears in
+2022–2024. The clearing therefore explains the 2021 spectral onset, but its
+cause (agricultural fallowing, field preparation, or early site work) cannot be
+resolved from Landsat alone.
 
 ## Chronology decision
 
@@ -90,7 +103,7 @@ The code currently assigns:
 - candidate construction/transition period: **2022–2024**;
 - candidate post-period: **2025–2026**.
 
-The county record provides a strong dated planning milestone on **29 March 2022**. The secondary 2024 listing is consistent with the configured transition window and suggests the campus may have been built by then. Neither source demonstrates that all four digitized roofs were absent in each pre-year, under construction in every transition year, or complete and operating throughout both post-years. No historical image sequence or per-building permit/completion record was reviewed for this audit.
+The county record provides a strong dated planning milestone on **29 March 2022**. The secondary 2024 listing is consistent with the configured transition window and suggests the campus may have been built by then. Neither source demonstrates that all four digitized roofs were absent in each pre-year, under construction in every transition year, or complete and operating throughout both post-years. The dated Landsat sequence shows vegetation loss by July 2021 and roof-scale change by 2023, but it still does not establish a per-building construction or completion record.
 
 **Decision:** retain these years only as legacy candidate windows for exploratory plots. Keep `chronology_status` as requiring verification. Do not describe them as confirmed pre-construction / post-operation periods, do not treat the 2022–2024 image-derived trajectory as independent validation, and do not use the dates alone to claim an operational heat effect. The GEE paired-comparison/DiD module is disabled. Other before/after maps and model outputs still use these candidate windows and must be described as exploratory, not as verified event effects.
 
@@ -105,7 +118,7 @@ The regional-reference mask in the script is the 5–12 km ring, filtered to ESA
 ## Evidence still needed
 
 1. The full Z-2956-22 site plan/parcel overlay would clarify legal boundaries, but it is **optional**, not a blocker for the descriptive analysis. If unavailable, keep the distinction above and report the parcel match as unknown.
-2. For chronology, visually compare date-stamped historical imagery with the same polygons visible. Candidate Landsat 8/9 dates are now listed above (for example 2021-07-11, 2022-07-14, 2023-07-01, and 2025-07-14); the supplied screenshot remains a current-footprint view without an acquisition date. In GEE, check the whole AOI and capture dated views with the image source/date and polygon overlays visible. This visual chronology check is still outstanding.
+2. ~~For chronology, visually compare date-stamped historical imagery with the same polygons visible.~~ **Done 11 December 2026** with the independent public-archive read in `tools/boardman_scene_qa.py`; the dated panels, six-zone table, and scene IDs are in `BOARDMAN_DATA_AUDIT.md`. Additional clean scenes per year would still strengthen the 2023–2024 gap.
 3. Separately run the existing `RUN_TERSEDIA` availability module in the authenticated GEE project. The local STAC item counts above are not a substitute: `RUN_TERSEDIA` prints project-filtered total and clean Landsat scenes by year. Those counts establish whether the seasonal temperature series has enough observations; they do not by themselves date construction.
 4. For the reference/control audit, export the 2021 WorldCover class proportions in the 400-m candidate buffer and 5–12 km ring, inspect current and historical imagery for development/irrigation context, and check year-to-year valid-pixel coverage. A screenshot of the point alone is not enough to establish land-use comparability.
 5. Keep DiD off unless a genuinely comparable non-data-center site, defensible periods, and pre-trend checks are established. Otherwise report annual/zonal patterns descriptively.
@@ -119,9 +132,11 @@ The regional-reference mask in the script is the 5–12 km ring, filtered to ESA
 - `data/processed/zonal_lst_timeseries_2013_2026.csv`
 - `data/processed/classification/local_audit.json` (local geometry and schema checks)
 - `tools/boardman_source_audit.py` (filtered Morrow County parcel and Landsat STAC metadata query; run with `python tools/boardman_source_audit.py`)
+- `tools/boardman_scene_qa.py` (independent public-archive pixel QA and dated panels; run with `python tools/boardman_scene_qa.py`)
+- `data/processed/boardman_scene_qa/` (QA summary, per-scene comparison, six-zone table, dated panels)
 - `2026-12-03_21-47.png` (user-provided GEE screenshot; visual current-footprint check)
 
-The local audit does not authenticate to Earth Engine, fetch historical imagery, verify a parcel boundary, or validate labels. This document is a source/metadata audit, not a new GEE analysis or facility survey.
+The local audit does not authenticate to Earth Engine, verify a parcel boundary, or validate labels. The scene QA reads public Landsat COGs rather than GEE assets. This document remains a source/imagery audit, not a facility survey or construction record.
 
 ## References
 

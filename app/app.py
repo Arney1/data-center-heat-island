@@ -264,7 +264,7 @@ elif page == "LST, NDVI/NDBI & image coverage":
         st.info("No usable zonal time series is available. Upload a site-specific CSV from the sidebar.")
     else:
         if site_id == "aws_pdx":
-            st.warning("Boardman's dashboard CSV is the legacy series. The common-export audit found a campus-localised NDVI/NDBI change starting in 2021, while the legacy shift affects all zones and can recover in the rings; do not read the legacy series as construction evidence. See docs/BOARDMAN_DATA_AUDIT.md.")
+            st.warning("Boardman's dashboard CSV is the legacy series. The common-export audit found a campus-localised NDVI/NDBI change starting in 2021, and the independent dated-image check shows campus clearing by July 2021 while the rings stay green. That clearing predates the March 2022 permit, so it is not a construction date. The legacy shift affects all zones and can recover in the rings; do not read it as construction evidence. See docs/BOARDMAN_DATA_AUDIT.md.")
         elif site_id == "h5_quincy2":
             st.warning("The roof outline and candidate 2016 transition need checks against dated imagery and the permit map; this is not an operating-date claim.")
         else:

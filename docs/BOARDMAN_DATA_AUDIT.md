@@ -1,26 +1,34 @@
 # Boardman common-export data audit
 
 Audit date: 11 December 2026. Scope: the saved `aws_pdx` common Landsat export,
-its scene manifest, the legacy Boardman zonal CSV, and the derived built-up
-trajectory. This is a table-level audit; it does not authenticate to Earth
-Engine, inspect imagery, or verify construction records.
+its scene manifest, the legacy Boardman zonal CSV, the derived built-up
+trajectory, and an independent read of the public Landsat pixels in 2019–2024.
+The table audit does not authenticate to Earth Engine; the companion scene QA
+does not use Earth Engine either. Neither verifies construction records.
 
 Status: **the common export passes schema and completeness checks. Its
 NDVI/NDBI shift is localised to the campus zones and starts in 2021, while the
-surrounding rings stay stable. The legacy CSV does not reproduce that pattern
-and is not independent evidence. A 2021 onset and the exact construction
-history remain unresolved and still require dated-image review.**
+surrounding rings stay stable. An independent read of the public Landsat
+archive reproduces the scene mask (35/37 comparisons, max difference 0.008) and
+shows a real, campus-localised vegetation loss between 9 August 2020 and
+11 July 2021. That clearing predates the 29 March 2022 zoning approval, so it
+still cannot be labelled the construction start. Building-scale change appears
+in the 2022–2023 imagery. The legacy CSV does not reproduce the pattern and is
+not independent evidence.**
 
 Reproduce:
 
 ```bash
 python tools/boardman_data_audit.py
+python tools/boardman_scene_qa.py
 ```
 
 Outputs: `data/processed/boardman_data_audit/summary.json`,
 `yearly_summary.csv`, `scene_support.csv`, and
-`legacy_reconciliation.csv`. Regression tests:
-`python -m unittest tests.test_boardman_data_audit -v`.
+`legacy_reconciliation.csv`; plus
+`data/processed/boardman_scene_qa/{summary.json,manifest_comparison.csv,scene_zonal.csv,boardman_chronology_panels.png}`.
+Regression tests:
+`python -m unittest tests.test_boardman_data_audit tests.test_boardman_scene_qa -v`.
 
 ## Inputs and checks
 
@@ -129,8 +137,72 @@ Clean campus scenes range from 4 to 10 per year. Eight years fall below five
 clean scenes or below half clean coverage. The 2023 shift year is the thinnest
 post-2020 support (4 clean of 17 scenes). This does **not** make the export
 invalid under the stated rule, which requires at least one clean scene, but it
-means 2023 index values must be reported with their scene counts and should be
-checked against per-scene pixel QA before publication.
+means 2023 index values must be reported with their scene counts. The
+independent per-scene QA below confirms that this support limit is real rather
+than a masking error.
+
+## Independent per-scene pixel QA (2023–2024)
+
+`tools/boardman_scene_qa.py` reads small windows from the public Microsoft
+Planetary Computer Landsat Collection 2 Level-2 archive (Landsat 8/9), over the
+same six polygons and the same UTM grid. It applies the same mask rule as the
+export: `QA_PIXEL` bits 0–5 clear, `QA_RADSAT == 0`, `ST_QA < 3 K`, and
+`ST_CDIST > 0.2 km`. Adjacent path-045 scenes over this site are delivered in
+UTM zone 10, so the polygons are reprojected to the scene CRS before masking.
+
+| Manifest year | Rows | Matched | Not in public STAC | Max abs. difference | Mean abs. difference | Pearson *r* |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2023 | 17 | 16 | 1 | 0.008 | 0.0006 | 0.99999 |
+| 2024 | 20 | 19 | 1 | 0.006 | 0.0006 | 0.99999 |
+| **Total** | **37** | **35** | **2** | **0.008** | **0.0006** | **0.99999** |
+
+Both unavailable scenes already carry `campus_valid_fraction = 0.0` in the
+manifest, so no usable scene is lost. **The independent mask reproduces the
+GEE per-scene coverage almost exactly.** The thin 2023 and 2024 support (4/17
+and 5/20 clean scenes) is therefore a real archive/cloud limitation, not a
+masking error. Per-scene rows are in `manifest_comparison.csv`.
+
+## Dated imagery, 2019–2024
+
+One low-cloud summer scene per year was selected from the clean manifest dates
+and read directly from the public archive. All seven zone means are in
+`scene_zonal.csv`; the figure is `boardman_chronology_panels.png`.
+
+| Date | Scene | Cloud % | Campus valid | Campus NDVI | Campus NDBI | Campus LST °C |
+|---|---|---:|---:|---:|---:|---:|
+| 2019-08-07 | `LC08_L2SP_044028_20190807_02_T1` | 0.61 | 1.00 | 0.619 | −0.238 | 43.9 |
+| 2020-08-09 | `LC08_L2SP_044028_20200809_02_T1` | 0.09 | 1.00 | 0.796 | −0.445 | 30.4 |
+| **2021-07-11** | `LC08_L2SP_044028_20210711_02_T1` | 0.00 | 1.00 | **0.293** | −0.027 | 55.0 |
+| 2022-07-22 | `LC09_L2SP_044028_20220722_02_T1` | 0.00 | 1.00 | 0.276 | **+0.103** | 43.3 |
+| 2023-07-01 | `LC08_L2SP_044028_20230701_02_T1` | 0.00 | 1.00 | 0.074 | +0.021 | 49.3 |
+| 2024-08-04 | `LC08_L2SP_044028_20240804_02_T1` | 0.09 | 1.00 | 0.065 | −0.026 | 47.7 |
+
+In the same 2021 scene the campus NDVI is 0.293 while the 0–500 m, 500–1000 m,
+and 1–2 km rings are 0.595, 0.552, and 0.560. The campus is already bare while
+the surrounding irrigated fields remain green. The true-colour, NDVI, and NDBI
+panels show the same sequence: a vegetated campus in 2019–2020, a bare strip in
+2021, a positive-NDBI core in 2022, and a bright elongated roof by 2023–2024.
+
+What this changes:
+
+- **The 2021 onset is not a compositing artefact.** It is present in raw
+  single-scene pixels, so the annual NDVI drop corresponds to a real surface
+  change.
+- **The change is local and starts before the permit.** Vegetation loss is
+  already visible on 11 July 2021, about 8.5 months before the 29 March 2022
+  zoning approval. The imagery cannot distinguish agricultural fallowing,
+  field preparation, or early site work; it only shows that the campus field
+  was taken out of vegetation before approval.
+- **Building-scale change appears after approval.** Campus NDBI turns positive
+  in 2022 and a bright roof is visible in 2023–2024, consistent with the
+  permitted development. This is still not a verified construction or
+  operating date.
+
+Single-scene NDVI and NDBI agree with the annual composite to within about 0.04
+on average. Single-scene LST does **not**: it differs from the composite by
+about 7 °C on average and by up to 14 °C, because the acquisition time and
+thermal state differ. Use the indices for the chronology; do not read a
+single-scene LST jump as an operational heat signal.
 
 ## What the audit supports
 
@@ -138,15 +210,24 @@ checked against per-scene pixel QA before publication.
    coverage rule for all 84 zone-years.
 2. The NDVI/NDBI/EMIS change is spatially confined to the campus zones and
    persists through 2026; the rings remain near baseline.
-3. The pattern is consistent with a vegetation-to-built surface transition and
+3. The independent public-archive read reproduces the per-scene campus coverage
+   for 2023–2024 to within 0.008, so the weak-support flags are genuine.
+4. Dated single scenes show the campus going from vegetated (August 2020) to
+   bare (July 2021) while the rings stay green, and show building-scale change
+   in 2022–2024. The 2021 onset is therefore a real land-cover change, not only
+   a composite statistic.
+5. The pattern is consistent with a vegetation-to-built surface transition and
    with local heating of the campus surface.
-4. The legacy CSV cannot be used as a second data source or as construction
+6. The legacy CSV cannot be used as a second data source or as construction
    evidence.
 
 ## What the audit does not support
 
-1. A construction or operating date. The data break (2021) precedes the county
-   zoning approval (March 2022), and no dated image review was performed.
+1. A construction or operating date. Clearing is already visible by 11 July
+   2021, before the 29 March 2022 zoning approval, and the imagery cannot say
+   whether that clearing was agricultural, preparatory, or unauthorised. The
+   later building-scale change is consistent with the permitted project but is
+   not a permit or commissioning record.
 2. A causal claim about data-center operations, servers, or waste heat. This is
    an observational land-surface signal, not an operational measurement.
 3. Independent validation of the digitized campus/roof polygons or of the
@@ -157,14 +238,10 @@ checked against per-scene pixel QA before publication.
 
 ## Remaining checks before submission
 
-1. In GEE or dated aerial imagery, review the same polygons in 2020, 2021,
-   2022, and 2023 (candidate Landsat dates are listed in
-   [`BOARDMAN_CHRONOLOGY_AUDIT.md`](BOARDMAN_CHRONOLOGY_AUDIT.md)) and record
-   whether clearing/grading is visible before the 2022 permit.
-2. Run per-scene pixel QA over the campus for the low-clean years, especially
-   2023 and 2024, and keep the image IDs with the export.
-3. Match the polygon to the approved Z-2956-22 site plan if it becomes
+1. Match the polygon to the approved Z-2956-22 site plan if it becomes
    available; otherwise keep the parcel match explicitly unknown.
-4. Keep the paper's Boardman wording descriptive: a localised surface change
+2. Keep the paper's Boardman wording descriptive: a localised surface change
    consistent with development, not a verified construction or operational
    effect.
+3. If more imagery is added, sample additional clean scenes rather than relying
+   on one scene per year; the 2023–2024 archive gaps remain.
