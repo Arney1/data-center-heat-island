@@ -32,7 +32,7 @@ sys.path.insert(0, str(PROJECT_ROOT / "tools"))
 
 import boardman_scene_qa as qa  # noqa: E402
 
-DEFAULT_YEARS = (2021, 2022, 2023, 2024)
+DEFAULT_YEARS = (2020, 2021, 2022, 2023, 2024)
 
 
 def scene_metrics(
@@ -86,9 +86,11 @@ def summarize(frame: pd.DataFrame, years: list[int]) -> dict:
         "matched_scenes": int(frame.status.eq("matched").sum()),
         "per_year": per_year,
         "note": (
-            "Every manifest scene with campus_valid_fraction >= 0.70 is read. "
-            "These are descriptive per-scene spreads, not independent construction "
-            "dates; the single-scene LST remains sensitive to acquisition time."
+            "Every manifest scene with campus_valid_fraction >= 0.70 is attempted. "
+            "Scenes absent from the public archive are reported as "
+            "not_found_in_public_stac. These are descriptive per-scene spreads, "
+            "not independent construction dates; the single-scene LST remains "
+            "sensitive to acquisition time."
         ),
     }
 

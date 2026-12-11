@@ -1,0 +1,84 @@
+{
+  "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "clean_manifest_scenes": 30,
+  "matched_scenes": 24,
+  "per_year": {
+    "2020": {
+      "matched_scenes": 4,
+      "campus_ndvi_mean": 0.6724304730559789,
+      "campus_ndvi_min": 0.5153549566399515,
+      "campus_ndvi_max": 0.7959542709905338,
+      "campus_ndvi_std": 0.1311244776086406,
+      "campus_ndbi_mean": -0.3059134495803213,
+      "campus_ndbi_min": -0.4451077792855188,
+      "campus_ndbi_max": -0.1395119569076541,
+      "campus_lst_c_mean": 31.725369596864393,
+      "campus_lst_c_min": 24.715463692106525,
+      "campus_lst_c_max": 40.86617924145278,
+      "ring_ndvi_mean": 0.5681018249899668
+    },
+    "2021": {
+      "matched_scenes": 7,
+      "campus_ndvi_mean": 0.3457888538168419,
+      "campus_ndvi_min": 0.2930249128991682,
+      "campus_ndvi_max": 0.3848774638333623,
+      "campus_ndvi_std": 0.030262356475704803,
+      "campus_ndbi_mean": -0.06952960140926101,
+      "campus_ndbi_min": -0.0986674903031725,
+      "campus_ndbi_max": -0.027368382249273647,
+      "campus_lst_c_mean": 41.209463663167774,
+      "campus_lst_c_min": 19.081878609489042,
+      "campus_lst_c_max": 54.98770818125907,
+      "ring_ndvi_mean": 0.5447869338841393
+    },
+    "2022": {
+      "matched_scenes": 4,
+      "campus_ndvi_mean": 0.28363451140230217,
+      "campus_ndvi_min": 0.2597933686546053,
+      "campus_ndvi_max": 0.3303944564575669,
+      "campus_ndvi_std": 0.03182936369819019,
+      "campus_ndbi_mean": 0.10041082640941132,
+      "campus_ndbi_min": 0.09406627096049928,
+      "campus_ndbi_max": 0.10353322706492869,
+      "campus_lst_c_mean": 47.282903499757865,
+      "campus_lst_c_min": 43.29937084934624,
+      "campus_lst_c_max": 52.49016179486682,
+      "ring_ndvi_mean": 0.6047355587686308
+    },
+    "2023": {
+      "matched_scenes": 4,
+      "campus_ndvi_mean": 0.08613537708690738,
+      "campus_ndvi_min": 0.0743799192829684,
+      "campus_ndvi_max": 0.09223451508459543,
+      "campus_ndvi_std": 0.008083804204454398,
+      "campus_ndbi_mean": 0.01598759836472097,
+      "campus_ndbi_min": 0.009337654218953478,
+      "campus_ndbi_max": 0.02084002137218976,
+      "campus_lst_c_mean": 49.0629532798426,
+      "campus_lst_c_min": 44.55029996072638,
+      "campus_lst_c_max": 56.192746443002406,
+      "ring_ndvi_mean": 0.5914635162519064
+    },
+    "2024": {
+      "matched_scenes": 5,
+      "campus_ndvi_mean": 0.06764616824711107,
+      "campus_ndvi_min": 0.05740351230450588,
+      "campus_ndvi_max": 0.07437905487257544,
+      "campus_ndvi_std": 0.00678687265798782,
+      "campus_ndbi_mean": -0.027207933414052272,
+      "campus_ndbi_min": -0.029730649731016766,
+      "campus_ndbi_max": -0.026149638176455357,
+      "campus_lst_c_mean": 35.95597321751004,
+      "campus_lst_c_min": 28.12012610305084,
+      "campus_lst_c_max": 47.726691602566575,
+      "ring_ndvi_mean": 0.49637186889188867
+    }
+  },
+  "note": "Every manifest scene with campus_valid_fraction >= 0.70 is attempted. Scenes absent from the public archive are reported as not_found_in_public_stac. These are descriptive per-scene spreads, not independent construction dates; the single-scene LST remains sensitive to acquisition time."
+}

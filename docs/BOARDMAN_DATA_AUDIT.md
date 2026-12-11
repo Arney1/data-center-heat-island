@@ -11,24 +11,27 @@ NDVI/NDBI shift is localised to the campus zones and starts in 2021, while the
 surrounding rings stay stable. An independent read of the public Landsat
 archive reproduces the scene mask (35/37 comparisons, max difference 0.008) and
 shows a real, campus-localised vegetation loss between 9 August 2020 and
-11 July 2021. That clearing predates the 29 March 2022 zoning approval, so it
-still cannot be labelled the construction start. Building-scale change appears
-in the 2022–2023 imagery. The legacy CSV does not reproduce the pattern and is
-not independent evidence.**
+9 June 2021 (the earliest clean 2021 scene is already low). That clearing
+predates the 29 March 2022 zoning approval, so it still cannot be labelled the
+construction start. All clean-scene replicates for 2020–2024 preserve the
+2020→2021 NDVI separation. Building-scale change appears in the 2022–2024
+imagery, strongest in the true-colour panels. The legacy CSV does not reproduce the
+pattern and is not independent evidence.**
 
 Reproduce:
 
 ```bash
 python tools/boardman_data_audit.py
 python tools/boardman_scene_qa.py
+python tools/boardman_scene_replicates.py
 ```
 
 Outputs: `data/processed/boardman_data_audit/summary.json`,
 `yearly_summary.csv`, `scene_support.csv`, and
 `legacy_reconciliation.csv`; plus
-`data/processed/boardman_scene_qa/{summary.json,manifest_comparison.csv,scene_zonal.csv,boardman_chronology_panels.png}`.
+`data/processed/boardman_scene_qa/{summary.json,manifest_comparison.csv,scene_zonal.csv,boardman_chronology_panels.png,boardman_paper_imagery.png,scene_replicates.csv,scene_replicates_summary.json}`.
 Regression tests:
-`python -m unittest tests.test_boardman_data_audit tests.test_boardman_scene_qa -v`.
+`python -m unittest tests.test_boardman_data_audit tests.test_boardman_scene_qa tests.test_boardman_scene_replicates -v`.
 
 ## Inputs and checks
 
@@ -189,20 +192,55 @@ What this changes:
   single-scene pixels, so the annual NDVI drop corresponds to a real surface
   change.
 - **The change is local and starts before the permit.** Vegetation loss is
-  already visible on 11 July 2021, about 8.5 months before the 29 March 2022
+  already visible on 9 June 2021, more than nine months before the 29 March 2022
   zoning approval. The imagery cannot distinguish agricultural fallowing,
   field preparation, or early site work; it only shows that the campus field
   was taken out of vegetation before approval.
 - **Building-scale change appears after approval.** Campus NDBI turns positive
   in 2022 and a bright roof is visible in 2023–2024, consistent with the
-  permitted development. This is still not a verified construction or
-  operating date.
+  permitted development. Per-scene NDBI is not monotonic (the 2024 replicate
+  mean is slightly negative), so the roof-scale reading rests on the
+  true-colour sequence and the 2022 NDBI, not on one index trend. This is still
+  not a verified construction or operating date.
 
 Single-scene NDVI and NDBI agree with the annual composite to within about 0.04
 on average. Single-scene LST does **not**: it differs from the composite by
 about 7 °C on average and by up to 14 °C, because the acquisition time and
 thermal state differ. Use the indices for the chronology; do not read a
 single-scene LST jump as an operational heat signal.
+
+## All clean-scene replicates, 2020–2024
+
+The one-scene-per-year panel could hide an unusual acquisition. To check that,
+`tools/boardman_scene_replicates.py` reads **every** manifest scene with
+`campus_valid_fraction >= 0.70` for 2020–2024, using the same public archive and
+mask. It reads 4 + 7 + 4 + 4 + 5 = 24 scenes. The 2022 manifest has 10 clean
+scenes, but six (2022-06-28, 07-14, 08-15, 08-23, 09-08, 09-16) return 404 from
+the Planetary Computer item API and cannot be read without another archive or
+credentials; the remaining four are used.
+
+| Year | Clean manifest | Read | Campus NDVI mean (range) | Campus NDBI mean (range) | Ring NDVI mean |
+|---:|---:|---:|---|---|---:|
+| 2020 | 4 | 4 | 0.672 (0.515–0.796) | −0.306 (−0.445 to −0.140) | 0.568 |
+| 2021 | 7 | 7 | 0.346 (0.293–0.385) | −0.070 (−0.099 to −0.027) | 0.545 |
+| 2022 | 10 | 4 | 0.284 (0.260–0.330) | +0.100 (0.094–0.104) | 0.605 |
+| 2023 | 4 | 4 | 0.086 (0.074–0.092) | +0.016 (0.009–0.021) | 0.591 |
+| 2024 | 5 | 5 | 0.068 (0.057–0.074) | −0.027 (−0.030 to −0.026) | 0.496 |
+
+The year separation is not an artefact of scene choice. The **lowest 2020 campus
+NDVI (0.515) is still above the highest 2021 value (0.385)**, and the 2021
+spread (±0.03) is small relative to the 2020→2021 drop. The 2022 scenes remain
+in the low-vegetation range and overlap the lower 2021 values, which fits
+clearing plus early site work rather than a completed campus. The 2023 and 2024
+ranges are tight (standard deviations 0.008 and 0.007) and well below 2022,
+so the thin 2023–2024 clean-scene support does not produce a wide result.
+
+The per-scene LST spread is much wider than the index spread: 2021 ranges from
+19.1 to 55.0 °C, 2023 from 44.6 to 56.2 °C, and 2024 from 28.1 to 47.7 °C.
+That is acquisition-time and surface-state noise, not an operational heat
+signal. Keep LST claims at the multi-year composite level and report the scene
+counts. NDBI also is not monotonic across the 2023–2024 replicates, so use the
+true-colour panels for the roof-scale reading.
 
 ## What the audit supports
 
@@ -212,10 +250,10 @@ single-scene LST jump as an operational heat signal.
    persists through 2026; the rings remain near baseline.
 3. The independent public-archive read reproduces the per-scene campus coverage
    for 2023–2024 to within 0.008, so the weak-support flags are genuine.
-4. Dated single scenes show the campus going from vegetated (August 2020) to
-   bare (July 2021) while the rings stay green, and show building-scale change
-   in 2022–2024. The 2021 onset is therefore a real land-cover change, not only
-   a composite statistic.
+4. Dated single scenes show the campus going from vegetated (August 2020) to a
+   low-vegetation state (June 2021) while the rings stay green, and show
+   building-scale change in 2022–2024. The 2021 onset is therefore a real
+   land-cover change, not only a composite statistic.
 5. The pattern is consistent with a vegetation-to-built surface transition and
    with local heating of the campus surface.
 6. The legacy CSV cannot be used as a second data source or as construction
@@ -223,7 +261,7 @@ single-scene LST jump as an operational heat signal.
 
 ## What the audit does not support
 
-1. A construction or operating date. Clearing is already visible by 11 July
+1. A construction or operating date. Clearing is already visible by 9 June
    2021, before the 29 March 2022 zoning approval, and the imagery cannot say
    whether that clearing was agricultural, preparatory, or unauthorised. The
    later building-scale change is consistent with the permitted project but is
@@ -243,5 +281,6 @@ single-scene LST jump as an operational heat signal.
 2. Keep the paper's Boardman wording descriptive: a localised surface change
    consistent with development, not a verified construction or operational
    effect.
-3. If more imagery is added, sample additional clean scenes rather than relying
-   on one scene per year; the 2023–2024 archive gaps remain.
+3. The clean-scene replicate check is done for 2020–2024. If more imagery is
+   added, extend the same script rather than relying on one scene per year; the
+   2023–2024 archive gaps and the six unavailable 2022 items remain.
