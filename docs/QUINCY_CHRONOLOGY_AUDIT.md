@@ -1,5 +1,24 @@
 # Audit Kronologi dan Identitas Footprint Quincy
 
+## Audit tabel ekspor umum, 11 Desember 2026
+
+`tools/quincy_data_audit.py` memeriksa empat tabel tersimpan: ekspor zonal umum, manifest scene, seri legacy `h5_quincy2_timeseries.csv`, dan lintasan bangunan legacy. Dua puluh pemeriksaan struktur lolos. Audit ini hanya membaca tabel; ia tidak membaca citra, tidak mencocokkan persil atau izin, dan tidak menetapkan tanggal operasi.
+
+| Pemeriksaan | Hasil |
+|---|---|
+| Kelengkapan ekspor umum | 84/84 zone-years, 14 tahun (2013–2026), enam zona, tanpa duplikasi; semua LST/NDVI/NDBI/EMIS finite |
+| Fraksi valid zonal | 1,000 pada seluruh 84 baris |
+| Perubahan NDVI kampus | Paling tajam pada 2016 (−0,693 year over year); rerata 2013–2015 0,815 → 2017–2026 0,062 (perubahan −0,753) |
+| Perubahan NDVI ring | −0,066 pada periode yang sama; rasio kampus/ring 11,5× |
+| Hubungan NDVI–NDBI kampus | r = −0,999, konsisten dengan penggantian vegetasi oleh permukaan terbangun |
+| LST kampus | 33,8 °C (2013–2015) → 43,7 °C (2017–2026), perubahan +9,9 °C |
+| LST ring | Perubahan +0,4 °C pada periode yang sama |
+| Aturan cakupan | 84/84 baris lolos aturan utama dan 84/84 lolos aturan ketat; tidak ada eksklusi ring |
+| Seri legacy | NDVI MAE 0,010 (r = 0,999); LST MAE 0,32 °C (r = 0,996) terhadap ekspor umum |
+| Lintasan bangunan legacy | 0 ha pada 2013–2015 → 1,39 ha pada 2016 dan bertahan |
+
+Manifest memuat 278 scene; 159 di antaranya lolos cakupan kampus ≥0,70. Seri legacy dan lintasan bangunan hampir identik dengan ekspor umum, sehingga keduanya merupakan duplikat/derivat, bukan konfirmasi independen. Lompatan 0 → 1,39 ha pada 2016 konsisten dengan break spektral, tetapi tetap produk turunan ambang, bukan tanggal konstruksi. Dengan demikian 2016 tetap **transisi fisik kandidat**, bukan tanggal pembangunan atau operasi terverifikasi.
+
 ## Pemeriksaan citra udara dan hasil model, 10 Desember 2026
 
 ![Perbandingan USDA NAIP pada batas tampilan yang sama](quincy-naip-comparison.jpg)

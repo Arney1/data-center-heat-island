@@ -1,0 +1,181 @@
+{
+  "years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "clean_manifest_scenes": 45,
+  "manifest_comparison": {
+    "manifest_rows": 45,
+    "matched_rows": 41,
+    "not_found_rows": 4,
+    "max_absolute_difference": 0.07447690723008826,
+    "mean_absolute_difference": 0.005730202996136143,
+    "pearson_r": 0.9734244361076011,
+    "note": "The independent mask uses QA_PIXEL bits 0-5, QA_RADSAT==0, ST_QA<3 K and ST_CDIST>0.2 km over the same campus polygon and UTM grid as the GEE export."
+  },
+  "gate_diagnosis": {
+    "years": [
+      2017,
+      2018,
+      2021,
+      2022,
+      2024
+    ],
+    "scenes_read": 27,
+    "rows": 162,
+    "by_zone": [
+      {
+        "zone": "0_tapak_penuh",
+        "scenes": 27,
+        "valid_fraction_mean": 0.8146274955643416,
+        "qa_pixel_fail_mean": 0.0,
+        "qa_pixel_exclusive_mean": 0.0,
+        "qa_radsat_fail_mean": 0.0006067961165048543,
+        "qa_radsat_exclusive_mean": 0.0005843221862639338,
+        "st_qa_fail_mean": 0.18478818224939458,
+        "st_qa_exclusive_mean": 0.18476570831915365,
+        "st_cdist_fail_mean": 0.0,
+        "st_cdist_exclusive_mean": 0.0,
+        "positive_bands_fail_mean": 0.0,
+        "positive_bands_exclusive_mean": 0.0,
+        "dominant_gate": "st_qa",
+        "scenes_with_no_exclusive_failure": 0
+      },
+      {
+        "zone": "0a_bangunan",
+        "scenes": 27,
+        "valid_fraction_mean": 0.7801259177228168,
+        "qa_pixel_fail_mean": 0.0,
+        "qa_pixel_exclusive_mean": 0.0,
+        "qa_radsat_fail_mean": 0.0,
+        "qa_radsat_exclusive_mean": 0.0,
+        "st_qa_fail_mean": 0.21987408227718303,
+        "st_qa_exclusive_mean": 0.21987408227718303,
+        "st_cdist_fail_mean": 0.0,
+        "st_cdist_exclusive_mean": 0.0,
+        "positive_bands_fail_mean": 0.0,
+        "positive_bands_exclusive_mean": 0.0,
+        "dominant_gate": "st_qa",
+        "scenes_with_no_exclusive_failure": 0
+      },
+      {
+        "zone": "0b_sisa_tapak",
+        "scenes": 27,
+        "valid_fraction_mean": 0.8236058872879023,
+        "qa_pixel_fail_mean": 0.0,
+        "qa_pixel_exclusive_mean": 0.0,
+        "qa_radsat_fail_mean": 0.0007668711656441718,
+        "qa_radsat_exclusive_mean": 0.0007384685298795728,
+        "st_qa_fail_mean": 0.17565564418221807,
+        "st_qa_exclusive_mean": 0.1756272415464535,
+        "st_cdist_fail_mean": 0.0,
+        "st_cdist_exclusive_mean": 0.0,
+        "positive_bands_fail_mean": 0.0,
+        "positive_bands_exclusive_mean": 0.0,
+        "dominant_gate": "st_qa",
+        "scenes_with_no_exclusive_failure": 0
+      },
+      {
+        "zone": "1_0-500m",
+        "scenes": 27,
+        "valid_fraction_mean": 0.579664051873613,
+        "qa_pixel_fail_mean": 0.0,
+        "qa_pixel_exclusive_mean": 0.0,
+        "qa_radsat_fail_mean": 3.732631598592798e-05,
+        "qa_radsat_exclusive_mean": 1.866315799296399e-05,
+        "st_qa_fail_mean": 0.4203172849683941,
+        "st_qa_exclusive_mean": 0.4202986218104012,
+        "st_cdist_fail_mean": 0.0,
+        "st_cdist_exclusive_mean": 0.0,
+        "positive_bands_fail_mean": 0.0,
+        "positive_bands_exclusive_mean": 0.0,
+        "dominant_gate": "st_qa",
+        "scenes_with_no_exclusive_failure": 0
+      },
+      {
+        "zone": "2_500-1000m",
+        "scenes": 27,
+        "valid_fraction_mean": 0.504078865577672,
+        "qa_pixel_fail_mean": 0.005036274978220524,
+        "qa_pixel_exclusive_mean": 3.9853339709867684e-05,
+        "qa_radsat_fail_mean": 3.985333970986769e-05,
+        "qa_radsat_exclusive_mean": 1.3284446569955897e-05,
+        "st_qa_fail_mean": 0.49586799663604814,
+        "st_qa_exclusive_mean": 0.45846119968736326,
+        "st_cdist_fail_mean": 0.03685622253907666,
+        "st_cdist_exclusive_mean": 0.0,
+        "positive_bands_fail_mean": 0.0,
+        "positive_bands_exclusive_mean": 0.0,
+        "dominant_gate": "st_qa",
+        "scenes_with_no_exclusive_failure": 0
+      },
+      {
+        "zone": "3_1-2km",
+        "scenes": 27,
+        "valid_fraction_mean": 0.5605357942252468,
+        "qa_pixel_fail_mean": 0.016594136249070923,
+        "qa_pixel_exclusive_mean": 0.0004382364427491861,
+        "qa_radsat_fail_mean": 4.089831956022278e-05,
+        "qa_radsat_exclusive_mean": 4.089831956022278e-05,
+        "st_qa_fail_mean": 0.4389850710124438,
+        "st_qa_exclusive_mean": 0.38607822155510796,
+        "st_cdist_fail_mean": 0.047991282120613245,
+        "st_cdist_exclusive_mean": 0.0,
+        "positive_bands_fail_mean": 0.0,
+        "positive_bands_exclusive_mean": 0.0,
+        "dominant_gate": "st_qa",
+        "scenes_with_no_exclusive_failure": 0
+      }
+    ],
+    "note": "Per-scene gate failure and exclusive failure rates. Exclusive means the gate is the only failing condition for that pixel. The annual composite valid_fraction is not a per-scene guarantee; these rates show which gate removes ring pixels."
+  },
+  "dated_scenes": {
+    "2017": {
+      "date": "2017-06-30",
+      "scene_id": "LC08_L2SP_044029_20170630_02_T1",
+      "campus_valid_fraction": 0.7149817295980512,
+      "campus_ndvi": 0.2033388881642781,
+      "campus_ndbi": 0.08242297068901136,
+      "campus_lst_c": 52.517182271413965
+    },
+    "2018": {
+      "date": "2018-07-19",
+      "scene_id": "LC08_L2SP_044029_20180719_02_T1",
+      "campus_valid_fraction": 0.8020706455542022,
+      "campus_ndvi": 0.11814455937460612,
+      "campus_ndbi": 0.05099833626580644,
+      "campus_lst_c": 50.763893031298394
+    },
+    "2021": {
+      "date": "2021-07-11",
+      "scene_id": "LC08_L2SP_044029_20210711_02_T1",
+      "campus_valid_fraction": 0.8495736906211937,
+      "campus_ndvi": 0.08863459430069444,
+      "campus_ndbi": 0.012177802260559872,
+      "campus_lst_c": 53.105657824129025
+    },
+    "2022": {
+      "date": "2022-07-22",
+      "scene_id": "LC09_L2SP_044029_20220722_02_T1",
+      "campus_valid_fraction": 0.8459196102314251,
+      "campus_ndvi": 0.09734032987181553,
+      "campus_ndbi": 0.028694523572409248,
+      "campus_lst_c": 48.39574679460041
+    },
+    "2024": {
+      "date": "2024-06-25",
+      "scene_id": "LC09_L2SP_044029_20240625_02_T1",
+      "campus_valid_fraction": 0.8447015834348356,
+      "campus_ndvi": 0.13401154429030895,
+      "campus_ndbi": 0.015074348293060142,
+      "campus_lst_c": 48.7736891130209
+    }
+  },
+  "figure": "/home/arney1/dev/courses/digital-image-processing/projects/tubes/data/processed/prineville_scene_qa/prineville_chronology_panels.png"
+}

@@ -116,6 +116,36 @@ clean 2022 scenes are absent from the Planetary Computer archive, but all
 available 2020–2024 replicates show the same low-vegetation state. This explains
 the 2021 spectral onset but is not a verified construction or operating date.
 
+### Prineville data audit
+
+The Prineville common export, manifest, legacy series, availability CSV and
+reference pixels are reconciled by:
+
+```bash
+python tools/prineville_data_audit.py
+```
+
+It writes `summary.json` and CSV tables to
+`data/processed/prineville_data_audit/`; interpretation and limits are in
+[`docs/PRINEVILLE_CHRONOLOGY_AUDIT.md`](docs/PRINEVILLE_CHRONOLOGY_AUDIT.md).
+The headline: the campus NDVI/NDBI break is largest in 2018, the change is about
+ten times larger inside the campus than in the rings, and all 42 campus
+zone-years pass the primary coverage rule while 41 of 42 distance-ring rows fail
+it. The legacy series is a near-duplicate of the common export (NDVI *r* = 0.996)
+and the reference pixels all come from one 2025 date, so neither is independent
+confirmation. The availability CSV also differs from the manifest by one clean
+scene in 2021, 2022 and 2026.
+
+A companion pixel check reads public Landsat scenes, recomputes campus coverage,
+attributes ring-pixel loss to specific QA gates, and renders dated panels:
+
+```bash
+python tools/prineville_scene_qa.py
+```
+
+Outputs go to `data/processed/prineville_scene_qa/`. The 2018 spectral break is a
+candidate physical transition, not a verified construction or operating date.
+
 ## Dashboard
 
 ```bash
@@ -139,7 +169,7 @@ The minimum target is a suitable **SINTA 3** journal; SINTA 2 is a stretch targe
 
 - The 500 m grid zones and years are repeated measurements, not independent observations. There are only three sites; do not overstate uncertainty or generalization.
 - Prineville has no qualifying ring rows under the primary threshold. Report all-zone and matched campus-only results together.
-- Quincy roof geometry and the candidate 2016 transition still need dated-image/permit checks; Prineville's scene support needs per-year review. Boardman's exports, per-scene pixel QA, and dated-image check are in [`docs/BOARDMAN_DATA_AUDIT.md`](docs/BOARDMAN_DATA_AUDIT.md): the common NDVI/NDBI change is campus-localised and starts in 2021, the raw imagery shows campus clearing by June 2021, and the clearing predates the March 2022 permit. Do not convert that into a construction date.
+- Quincy roof geometry and the candidate 2016 transition still need dated-image/permit checks. Prineville's per-year scene support, table audit and ring-coverage diagnosis are in [`docs/PRINEVILLE_CHRONOLOGY_AUDIT.md`](docs/PRINEVILLE_CHRONOLOGY_AUDIT.md): the 2018 spectral break is campus-localised, but it is not a verified construction or operating date. Boardman's exports, per-scene pixel QA, and dated-image check are in [`docs/BOARDMAN_DATA_AUDIT.md`](docs/BOARDMAN_DATA_AUDIT.md): the common NDVI/NDBI change is campus-localised and starts in 2021, the raw imagery shows campus clearing by June 2021, and the clearing predates the March 2022 permit. Do not convert that into a construction date.
 - The common and strict exports improve provenance comparability, but do not turn satellite LST into air temperature or evidence of operational heat.
 
 ## Checks

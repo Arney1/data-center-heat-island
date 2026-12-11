@@ -1,0 +1,641 @@
+{
+  "site_id": "meta_prineville",
+  "audit_scope": "Saved CSV tables only: common zonal export, common scene manifest, legacy zonal series and reference pixels. No Earth Engine access, no pixel inspection, no permit or construction record.",
+  "inputs": {
+    "zonal": {
+      "path": "/home/arney1/dev/courses/digital-image-processing/projects/tubes/data/processed/research_common_inputs/meta_prineville_common_lst.csv",
+      "rows": 84,
+      "sha256": "6f4085b4e813702fafed6b523f86c835010c974189ae511433aa4c50b3d59e9d"
+    },
+    "scene_manifest": {
+      "path": "/home/arney1/dev/courses/digital-image-processing/projects/tubes/data/processed/research_common_inputs/meta_prineville_scene_manifest.csv",
+      "rows": 278,
+      "sha256": "d351676dbba743047a3b3ae36be031354ab3de8cff14b02f3f7064ac4909838b"
+    },
+    "legacy": {
+      "path": "/home/arney1/dev/courses/digital-image-processing/projects/tubes/data/processed/meta_prineville_timeseries.csv",
+      "rows": 84,
+      "sha256": "a389305a5f529cbd450a7707dc320a5707f50fc78d52546bc69fb89b86f3e19a"
+    },
+    "reference": {
+      "path": "/home/arney1/dev/courses/digital-image-processing/projects/tubes/data/processed/reference_pixels_meta_prineville.csv",
+      "rows": 164,
+      "sha256": "d0cd91a5ee1ab8bdf6318b8d881e558e4514e5c08ac200faa09ea43766458e2d"
+    },
+    "availability": {
+      "path": "/home/arney1/dev/courses/digital-image-processing/projects/tubes/data/processed/meta_prineville_availability.csv",
+      "rows": 14,
+      "sha256": "68555f27d3e956c6474b7bc3216b0c09dd1ad5367c28e4948d5262736115f6a2"
+    }
+  },
+  "validation": {
+    "status": "pass",
+    "checks": [
+      {
+        "check": "zonal_columns",
+        "passed": true,
+        "detail": "missing=none"
+      },
+      {
+        "check": "zonal_site_id",
+        "passed": true,
+        "detail": "values=['meta_prineville']"
+      },
+      {
+        "check": "zonal_years",
+        "passed": true,
+        "detail": "expected 2013-2026, found [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]"
+      },
+      {
+        "check": "zonal_zone_names",
+        "passed": true,
+        "detail": "found=['0_tapak_penuh', '0a_bangunan', '0b_sisa_tapak', '1_0-500m', '2_500-1000m', '3_1-2km']"
+      },
+      {
+        "check": "zonal_unique_year_zone",
+        "passed": true,
+        "detail": "duplicates=0"
+      },
+      {
+        "check": "zonal_completeness",
+        "passed": true,
+        "detail": "rows=84 of 84"
+      },
+      {
+        "check": "zonal_finite_metrics",
+        "passed": true,
+        "detail": "LST/NDVI/NDBI/EMIS are finite"
+      },
+      {
+        "check": "zonal_valid_fraction_range",
+        "passed": true,
+        "detail": "min=0.48857560027541613, max=0.9477624551133105"
+      },
+      {
+        "check": "manifest_columns",
+        "passed": true,
+        "detail": "missing=none"
+      },
+      {
+        "check": "manifest_unique_scene_ids",
+        "passed": true,
+        "detail": "rows=278, duplicates=0"
+      },
+      {
+        "check": "manifest_dates_in_year_and_season",
+        "passed": true,
+        "detail": "all scene dates fall in June-September of their labelled year"
+      },
+      {
+        "check": "manifest_years_match_zonal",
+        "passed": true,
+        "detail": "every manifest year appears in the zonal table"
+      },
+      {
+        "check": "manifest_fraction_range",
+        "passed": true,
+        "detail": "min=0.0, max=0.9335110190602541"
+      },
+      {
+        "check": "manifest_path_rows",
+        "passed": true,
+        "detail": "path/row values=['044029', '045029']"
+      },
+      {
+        "check": "manifest_landsat_8_9_ids",
+        "passed": true,
+        "detail": "all scene IDs are Landsat 8/9 L2SP products"
+      },
+      {
+        "check": "legacy_columns",
+        "passed": true,
+        "detail": "missing=none"
+      },
+      {
+        "check": "legacy_row_count",
+        "passed": true,
+        "detail": "legacy=84, common=84"
+      },
+      {
+        "check": "legacy_unique_year_zone",
+        "passed": true,
+        "detail": "no duplicate year/zone rows"
+      },
+      {
+        "check": "reference_columns",
+        "passed": true,
+        "detail": "missing=none"
+      },
+      {
+        "check": "reference_site_id",
+        "passed": true,
+        "detail": "values=['meta_prineville']"
+      },
+      {
+        "check": "reference_class_ids",
+        "passed": true,
+        "detail": "classes are 1-4"
+      },
+      {
+        "check": "reference_no_missing_values",
+        "passed": true,
+        "detail": "missing cells=0"
+      },
+      {
+        "check": "availability_columns",
+        "passed": true,
+        "detail": "missing=none"
+      },
+      {
+        "check": "availability_site_id",
+        "passed": true,
+        "detail": "values=['meta_prineville']"
+      },
+      {
+        "check": "availability_years",
+        "passed": true,
+        "detail": "years are 2013-2026"
+      },
+      {
+        "check": "availability_clean_not_above_total",
+        "passed": true,
+        "detail": "clean scene count never exceeds total scene count"
+      }
+    ]
+  },
+  "coverage": {
+    "rows": 84,
+    "campus_rows": 42,
+    "campus_primary_pass": 42,
+    "ring_rows": 42,
+    "ring_primary_pass": 1,
+    "ring_primary_fail": 41,
+    "primary_pass": 43,
+    "primary_fail": 41,
+    "strict_pass": 33,
+    "strict_fail": 51,
+    "all_primary_failures_are_rings": true,
+    "campus_valid_fraction_min": 0.7441361196756882,
+    "ring_valid_fraction_min": 0.48857560027541613,
+    "ring_valid_fraction_max": 0.7019906058202984,
+    "by_zone": [
+      {
+        "zona": "0_tapak_penuh",
+        "rows": 14,
+        "primary_pass": 14,
+        "strict_pass": 12,
+        "valid_min": 0.7850591278287342,
+        "valid_max": 0.9452912486995697
+      },
+      {
+        "zona": "0a_bangunan",
+        "rows": 14,
+        "primary_pass": 14,
+        "strict_pass": 8,
+        "valid_min": 0.7441361196756882,
+        "valid_max": 0.9359598035857031
+      },
+      {
+        "zona": "0b_sisa_tapak",
+        "rows": 14,
+        "primary_pass": 14,
+        "strict_pass": 13,
+        "valid_min": 0.7958689157789917,
+        "valid_max": 0.9477624551133105
+      },
+      {
+        "zona": "1_0-500m",
+        "rows": 14,
+        "primary_pass": 1,
+        "strict_pass": 0,
+        "valid_min": 0.562157237394896,
+        "valid_max": 0.7019906058202984
+      },
+      {
+        "zona": "2_500-1000m",
+        "rows": 14,
+        "primary_pass": 0,
+        "strict_pass": 0,
+        "valid_min": 0.48857560027541613,
+        "valid_max": 0.5932058428969763
+      },
+      {
+        "zona": "3_1-2km",
+        "rows": 14,
+        "primary_pass": 0,
+        "strict_pass": 0,
+        "valid_min": 0.5511921425113628,
+        "valid_max": 0.6565352194925204
+      }
+    ],
+    "failing_rows": [
+      {
+        "tahun": 2013,
+        "zona": "1_0-500m",
+        "valid_fraction": 0.562157237394896,
+        "clean_scenes": 2
+      },
+      {
+        "tahun": 2013,
+        "zona": "2_500-1000m",
+        "valid_fraction": 0.48857560027541613,
+        "clean_scenes": 2
+      },
+      {
+        "tahun": 2013,
+        "zona": "3_1-2km",
+        "valid_fraction": 0.5511921425113628,
+        "clean_scenes": 2
+      },
+      {
+        "tahun": 2014,
+        "zona": "1_0-500m",
+        "valid_fraction": 0.5923931544884068,
+        "clean_scenes": 3
+      },
+      {
+        "tahun": 2014,
+        "zona": "2_500-1000m",
+        "valid_fraction": 0.5223901212933397,
+        "clean_scenes": 3
+      },
+      {
+        "tahun": 2014,
+        "zona": "3_1-2km",
+        "valid_fraction": 0.5861014911279251,
+        "clean_scenes": 3
+      },
+      {
+        "tahun": 2015,
+        "zona": "1_0-500m",
+        "valid_fraction": 0.6546930559026498,
+        "clean_scenes": 4
+      },
+      {
+        "tahun": 2015,
+        "zona": "2_500-1000m",
+        "valid_fraction": 0.542664742194972,
+        "clean_scenes": 4
+      },
+      {
+        "tahun": 2015,
+        "zona": "3_1-2km",
+        "valid_fraction": 0.5920819162210043,
+        "clean_scenes": 4
+      },
+      {
+        "tahun": 2016,
+        "zona": "1_0-500m",
+        "valid_fraction": 0.5763960904155361,
+        "clean_scenes": 3
+      },
+      {
+        "tahun": 2016,
+        "zona": "2_500-1000m",
+        "valid_fraction": 0.49207620405631924,
+        "clean_scenes": 3
+      },
+      {
+        "tahun": 2016,
+        "zona": "3_1-2km",
+        "valid_fraction": 0.5546543806990137,
+        "clean_scenes": 3
+      },
+      {
+        "tahun": 2017,
+        "zona": "1_0-500m",
+        "valid_fraction": 0.6045707584019268,
+        "clean_scenes": 5
+      },
+      {
+        "tahun": 2017,
+        "zona": "2_500-1000m",
+        "valid_fraction": 0.5208651472269679,
+        "clean_scenes": 5
+      },
+      {
+        "tahun": 2017,
+        "zona": "3_1-2km",
+        "valid_fraction": 0.5843679826357644,
+        "clean_scenes": 5
+      },
+      {
+        "tahun": 2018,
+        "zona": "1_0-500m",
+        "valid_fraction": 0.6046976801846564,
+        "clean_scenes": 2
+      },
+      {
+        "tahun": 2018,
+        "zona": "2_500-1000m",
+        "valid_fraction": 0.5183432893816181,
+        "clean_scenes": 2
+      },
+      {
+        "tahun": 2018,
+        "zona": "3_1-2km",
+        "valid_fraction": 0.5807640531268383,
+        "clean_scenes": 2
+      },
+      {
+        "tahun": 2019,
+        "zona": "1_0-500m",
+        "valid_fraction": 0.5672242698061932,
+        "clean_scenes": 2
+      },
+      {
+        "tahun": 2019,
+        "zona": "2_500-1000m",
+        "valid_fraction": 0.5121464254147461,
+        "clean_scenes": 2
+      },
+      {
+        "tahun": 2019,
+        "zona": "3_1-2km",
+        "valid_fraction": 0.5703006388773268,
+        "clean_scenes": 2
+      },
+      {
+        "tahun": 2020,
+        "zona": "1_0-500m",
+        "valid_fraction": 0.5687227339542332,
+        "clean_scenes": 3
+      },
+      {
+        "tahun": 2020,
+        "zona": "2_500-1000m",
+        "valid_fraction": 0.5023205975442754,
+        "clean_scenes": 3
+      },
+      {
+        "tahun": 2020,
+        "zona": "3_1-2km",
+        "valid_fraction": 0.564586392758785,
+        "clean_scenes": 3
+      },
+      {
+        "tahun": 2021,
+        "zona": "1_0-500m",
+        "valid_fraction": 0.6151387186212948,
+        "clean_scenes": 4
+      },
+      {
+        "tahun": 2021,
+        "zona": "2_500-1000m",
+        "valid_fraction": 0.5269301630243318,
+        "clean_scenes": 4
+      },
+      {
+        "tahun": 2021,
+        "zona": "3_1-2km",
+        "valid_fraction": 0.5941537635174237,
+        "clean_scenes": 4
+      },
+      {
+        "tahun": 2022,
+        "zona": "2_500-1000m",
+        "valid_fraction": 0.5932058428969763,
+        "clean_scenes": 11
+      },
+      {
+        "tahun": 2022,
+        "zona": "3_1-2km",
+        "valid_fraction": 0.6565352194925204,
+        "clean_scenes": 11
+      },
+      {
+        "tahun": 2023,
+        "zona": "1_0-500m",
+        "valid_fraction": 0.6661071613402152,
+        "clean_scenes": 9
+      },
+      {
+        "tahun": 2023,
+        "zona": "2_500-1000m",
+        "valid_fraction": 0.5541641349260219,
+        "clean_scenes": 9
+      },
+      {
+        "tahun": 2023,
+        "zona": "3_1-2km",
+        "valid_fraction": 0.6179937464666772,
+        "clean_scenes": 9
+      },
+      {
+        "tahun": 2024,
+        "zona": "1_0-500m",
+        "valid_fraction": 0.6467137097170922,
+        "clean_scenes": 9
+      },
+      {
+        "tahun": 2024,
+        "zona": "2_500-1000m",
+        "valid_fraction": 0.5346422345265011,
+        "clean_scenes": 9
+      },
+      {
+        "tahun": 2024,
+        "zona": "3_1-2km",
+        "valid_fraction": 0.5994309886804643,
+        "clean_scenes": 9
+      },
+      {
+        "tahun": 2025,
+        "zona": "1_0-500m",
+        "valid_fraction": 0.6790020209096258,
+        "clean_scenes": 11
+      },
+      {
+        "tahun": 2025,
+        "zona": "2_500-1000m",
+        "valid_fraction": 0.552810772762819,
+        "clean_scenes": 11
+      },
+      {
+        "tahun": 2025,
+        "zona": "3_1-2km",
+        "valid_fraction": 0.6061463927014394,
+        "clean_scenes": 11
+      },
+      {
+        "tahun": 2026,
+        "zona": "1_0-500m",
+        "valid_fraction": 0.6207419709673799,
+        "clean_scenes": 9
+      },
+      {
+        "tahun": 2026,
+        "zona": "2_500-1000m",
+        "valid_fraction": 0.5267948268080115,
+        "clean_scenes": 9
+      },
+      {
+        "tahun": 2026,
+        "zona": "3_1-2km",
+        "valid_fraction": 0.5945229255602064,
+        "clean_scenes": 9
+      }
+    ],
+    "note": "Primary rule: zonal valid_fraction >= 0.70 and at least one clean campus scene in the year. Strict rule: valid_fraction >= 0.80 and at least two clean campus scenes. The ring loss is a coverage rule consequence, not a missing-row or schema problem."
+  },
+  "shift": {
+    "campus_ndvi_break_year": 2018,
+    "campus_ndvi_break_value": -0.08376386898773198,
+    "campus_ndvi": {
+      "pre_mean": 0.19369519472718527,
+      "post_mean": 0.09490242596249497,
+      "change": -0.0987927687646903
+    },
+    "ring_ndvi": {
+      "pre_mean": 0.27325320641616774,
+      "post_mean": 0.2629901723988475,
+      "change": -0.01026303401732026
+    },
+    "campus_to_ring_change_ratio": 9.626078272561907,
+    "localised": true,
+    "campus_ndbi": {
+      "pre_mean": 0.0961747561045049,
+      "post_mean": 0.016615573386799688,
+      "change": -0.07955918271770522
+    },
+    "campus_lst": {
+      "pre_mean": 50.32287294139131,
+      "post_mean": 47.7031234417487,
+      "change": -2.6197494996426087
+    },
+    "campus_ndvi_ndbi_pearson_r": 0.9316119589911634,
+    "legacy_campus_ndvi": {
+      "pre_mean": 0.2065361390369147,
+      "post_mean": 0.09723979535317576,
+      "change": -0.10929634368373894
+    },
+    "legacy_ring_ndvi": {
+      "pre_mean": 0.27550276207504604,
+      "post_mean": 0.2653357527597705,
+      "change": -0.010167009315275533
+    },
+    "legacy_campus_ndvi_break_year": 2018,
+    "legacy_campus_to_ring_change_ratio": 10.750097722397626
+  },
+  "legacy_reconciliation": {
+    "rows_merged": 84,
+    "metrics": {
+      "LST": {
+        "pearson_r": 0.9939201501297775,
+        "mean_absolute_difference": 0.14085675502237546,
+        "maximum_absolute_difference": 1.0349360222433646,
+        "common_mean": 48.745171769010575,
+        "legacy_mean": 48.83443680334817
+      },
+      "NDVI": {
+        "pearson_r": 0.9963053080758943,
+        "mean_absolute_difference": 0.004464261402190124,
+        "maximum_absolute_difference": 0.03285040901313474,
+        "common_mean": 0.19877526838113888,
+        "legacy_mean": 0.20320149305123736
+      },
+      "NDBI": {
+        "pearson_r": 0.9758199665216504,
+        "mean_absolute_difference": 0.005225943388216424,
+        "maximum_absolute_difference": 0.03817829209703895,
+        "common_mean": 0.05757175397622384,
+        "legacy_mean": 0.06264402735013257
+      },
+      "EMIS": {
+        "pearson_r": 0.9985881454482581,
+        "mean_absolute_difference": 9.654685513324093e-05,
+        "maximum_absolute_difference": 0.0003808057455305658,
+        "common_mean": 0.9691146920847454,
+        "legacy_mean": 0.9690553044768196
+      }
+    },
+    "note": "The legacy Prineville series is numerically almost identical to the common export, so it is a duplicated/derived series rather than an independent second measurement."
+  },
+  "availability_comparison": {
+    "rows": 14,
+    "mismatched_years": [
+      {
+        "tahun": 2021,
+        "n_scenes": 15,
+        "total_scene": 15,
+        "n_clean_scenes": 4,
+        "scene_bersih_70": 5
+      },
+      {
+        "tahun": 2022,
+        "n_scenes": 27,
+        "total_scene": 27,
+        "n_clean_scenes": 11,
+        "scene_bersih_70": 12
+      },
+      {
+        "tahun": 2026,
+        "n_scenes": 28,
+        "total_scene": 28,
+        "n_clean_scenes": 9,
+        "scene_bersih_70": 10
+      }
+    ],
+    "clean_count_difference_total": -3,
+    "total_count_difference_total": 0,
+    "note": "The scene manifest is the authoritative per-scene source. The saved availability CSV differs by one scene in a few years, so any table that quotes it should state which source was used."
+  },
+  "reference_pixels": {
+    "rows": 164,
+    "reference_ids": 24,
+    "reference_dates": [
+      "2025-07-19"
+    ],
+    "reference_date_count": 1,
+    "reference_sources": [
+      "LANDSAT_C02_T1_L2_2025-07-19"
+    ],
+    "label_sources": [
+      "manual_dated_imagery"
+    ],
+    "class_counts": {
+      "vegetation": 49,
+      "built-up": 43,
+      "bare soil": 60,
+      "water": 12
+    },
+    "reference_ids_per_class": {
+      "vegetation": 6,
+      "built-up": 6,
+      "bare soil": 7,
+      "water": 5
+    },
+    "pixels_per_reference_id": {
+      "min": 1,
+      "median": 8.0,
+      "max": 9
+    },
+    "duplicate_coordinates": 0,
+    "longitude_range": [
+      -120.9253216437847,
+      -120.8512819998198
+    ],
+    "latitude_range": [
+      44.27355254990299,
+      44.32439479012877
+    ],
+    "note": "All 164 reference pixels come from one 2025-07-19 Landsat scene. They are a single-date label set, not a historical or independent reference for the 2013-2026 series, and the water class is small."
+  },
+  "findings": [
+    "The common export is complete: 84/84 zone-years, 14 years and 6 zones.",
+    "Campus NDVI drops most sharply in 2018 (-0.084 year over year) and remains low: campus change -0.099 versus ring change -0.010 (ratio 9.6x).",
+    "Campus NDBI also falls while campus NDVI falls, so the two indices are positively correlated (r=0.93). That is the expected signature of a semi-arid site converted to high-albedo roofs, not an index bug.",
+    "All 42 campus zone-years pass the primary coverage rule, but 41 of 42 ring zone-years fail it. The strict rule retains only 33/84 rows.",
+    "The legacy Prineville series is nearly identical to the common export (NDVI MAE 0.004, r=0.996; LST MAE 0.14 C, r=0.994). It is a duplicated/derived series, not independent confirmation.",
+    "The saved availability CSV differs from the scene manifest in 3 year(s); the manifest is the authoritative source (total clean-scene difference -3).",
+    "The reference set has 164 pixels from 24 IDs, but all from 1 date (2025-07-19). Water has only 12 pixels from 5 IDs. It cannot support historical accuracy claims.",
+    "The 2018 spectral break is a candidate physical transition, not a verified construction date. The saved record has no permit, site-plan overlay, or dated high-resolution imagery check."
+  ],
+  "limits": [
+    "Zone-years are repeated measurements, not independent observations.",
+    "valid_fraction is a composite property, not a per-scene guarantee.",
+    "The legacy CSV is a near-duplicate, not an independent dataset.",
+    "No dated image review, permit check, or construction record was performed here.",
+    "A localised spectral change is consistent with development but does not prove a construction or operating date."
+  ]
+}

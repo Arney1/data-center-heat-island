@@ -1,0 +1,335 @@
+{
+  "site_id": "h5_quincy2",
+  "audit_scope": "Saved CSV tables only: common zonal export, common scene manifest, legacy zonal series and legacy built-up trajectory. No Earth Engine access, no pixel inspection, no permit or construction record.",
+  "inputs": {
+    "zonal": {
+      "path": "/home/arney1/dev/courses/digital-image-processing/projects/tubes/data/processed/research_common_inputs/h5_quincy2_common_lst.csv",
+      "rows": 84,
+      "sha256": "bb0cda51b626f8c8bf54fafea779f6109bcd2e90a21be960208d6bc9f7fa3660"
+    },
+    "scene_manifest": {
+      "path": "/home/arney1/dev/courses/digital-image-processing/projects/tubes/data/processed/research_common_inputs/h5_quincy2_scene_manifest.csv",
+      "rows": 278,
+      "sha256": "a4782581b6200dc230214d3c6c89b6d3d883274701ec60e5a9f8162309b948b8"
+    },
+    "legacy": {
+      "path": "/home/arney1/dev/courses/digital-image-processing/projects/tubes/data/processed/h5_quincy2_timeseries.csv",
+      "rows": 84,
+      "sha256": "2ba32738e348b3b19169a31bd1566ba35fd5d59f664da7f27cf46b587ed816b3"
+    },
+    "builtup": {
+      "path": "/home/arney1/dev/courses/digital-image-processing/projects/tubes/data/processed/h5_quincy2_builtup_expansion_trajectory.csv",
+      "rows": 28,
+      "sha256": "bab21b3eb79f317aaeb2aef4da47cd616443c70bf1962b4f1680dc880fa683c8"
+    }
+  },
+  "validation": {
+    "status": "pass",
+    "checks": [
+      {
+        "check": "zonal_columns",
+        "passed": true,
+        "detail": "missing=none"
+      },
+      {
+        "check": "zonal_site_id",
+        "passed": true,
+        "detail": "values=['h5_quincy2']"
+      },
+      {
+        "check": "zonal_years",
+        "passed": true,
+        "detail": "expected 2013-2026, found [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]"
+      },
+      {
+        "check": "zonal_zone_names",
+        "passed": true,
+        "detail": "found=['0_tapak_penuh', '0a_bangunan', '0b_sisa_tapak', '1_0-500m', '2_500-1000m', '3_1-2km']"
+      },
+      {
+        "check": "zonal_unique_year_zone",
+        "passed": true,
+        "detail": "duplicates=0"
+      },
+      {
+        "check": "zonal_completeness",
+        "passed": true,
+        "detail": "rows=84 of 84"
+      },
+      {
+        "check": "zonal_finite_metrics",
+        "passed": true,
+        "detail": "LST/NDVI/NDBI/EMIS are finite"
+      },
+      {
+        "check": "zonal_valid_fraction_range",
+        "passed": true,
+        "detail": "min=1.0, max=1.0"
+      },
+      {
+        "check": "manifest_columns",
+        "passed": true,
+        "detail": "missing=none"
+      },
+      {
+        "check": "manifest_unique_scene_ids",
+        "passed": true,
+        "detail": "rows=278, duplicates=0"
+      },
+      {
+        "check": "manifest_dates_in_year_and_season",
+        "passed": true,
+        "detail": "all scene dates fall in June-September of their labelled year"
+      },
+      {
+        "check": "manifest_years_match_zonal",
+        "passed": true,
+        "detail": "every manifest year appears in the zonal table"
+      },
+      {
+        "check": "manifest_fraction_range",
+        "passed": true,
+        "detail": "min=0.0, max=1.0"
+      },
+      {
+        "check": "manifest_path_rows",
+        "passed": true,
+        "detail": "path/row values=['044027', '045027']"
+      },
+      {
+        "check": "manifest_landsat_8_9_ids",
+        "passed": true,
+        "detail": "all scene IDs are Landsat 8/9 L2SP products"
+      },
+      {
+        "check": "legacy_columns",
+        "passed": true,
+        "detail": "missing=none"
+      },
+      {
+        "check": "legacy_row_count",
+        "passed": true,
+        "detail": "legacy=84, common=84"
+      },
+      {
+        "check": "legacy_unique_year_zone",
+        "passed": true,
+        "detail": "no duplicate year/zone rows"
+      },
+      {
+        "check": "builtup_columns",
+        "passed": true,
+        "detail": "missing=none"
+      },
+      {
+        "check": "builtup_non_negative",
+        "passed": true,
+        "detail": "min=0.0, max=1.391902447414024"
+      }
+    ]
+  },
+  "coverage": {
+    "rows": 84,
+    "campus_rows": 42,
+    "campus_primary_pass": 42,
+    "ring_rows": 42,
+    "ring_primary_pass": 42,
+    "ring_primary_fail": 0,
+    "primary_pass": 84,
+    "primary_fail": 0,
+    "strict_pass": 84,
+    "strict_fail": 0,
+    "all_primary_failures_are_rings": false,
+    "campus_valid_fraction_min": 1.0,
+    "ring_valid_fraction_min": 1.0,
+    "ring_valid_fraction_max": 1.0,
+    "by_zone": [
+      {
+        "zona": "0_tapak_penuh",
+        "rows": 14,
+        "primary_pass": 14,
+        "strict_pass": 14,
+        "valid_min": 1.0,
+        "valid_max": 1.0
+      },
+      {
+        "zona": "0a_bangunan",
+        "rows": 14,
+        "primary_pass": 14,
+        "strict_pass": 14,
+        "valid_min": 1.0,
+        "valid_max": 1.0
+      },
+      {
+        "zona": "0b_sisa_tapak",
+        "rows": 14,
+        "primary_pass": 14,
+        "strict_pass": 14,
+        "valid_min": 1.0,
+        "valid_max": 1.0
+      },
+      {
+        "zona": "1_0-500m",
+        "rows": 14,
+        "primary_pass": 14,
+        "strict_pass": 14,
+        "valid_min": 1.0,
+        "valid_max": 1.0
+      },
+      {
+        "zona": "2_500-1000m",
+        "rows": 14,
+        "primary_pass": 14,
+        "strict_pass": 14,
+        "valid_min": 1.0,
+        "valid_max": 1.0
+      },
+      {
+        "zona": "3_1-2km",
+        "rows": 14,
+        "primary_pass": 14,
+        "strict_pass": 14,
+        "valid_min": 1.0,
+        "valid_max": 1.0
+      }
+    ],
+    "failing_rows": [],
+    "note": "Primary rule: zonal valid_fraction >= 0.70 and at least one clean campus scene in the year. Strict rule: valid_fraction >= 0.80 and at least two clean campus scenes."
+  },
+  "shift": {
+    "campus_ndvi_break_year": 2016,
+    "campus_ndvi_break_value": -0.6934546872643862,
+    "campus_ndvi": {
+      "pre_mean": 0.8152867396365521,
+      "post_mean": 0.061835026499956994,
+      "change": -0.7534517131365951
+    },
+    "ring_ndvi": {
+      "pre_mean": 0.43914334844735065,
+      "post_mean": 0.3734944973171682,
+      "change": -0.06564885113018243
+    },
+    "campus_to_ring_change_ratio": 11.476997695549793,
+    "localised": true,
+    "campus_ndbi": {
+      "pre_mean": -0.4135721139986161,
+      "post_mean": 0.021583293401600534,
+      "change": 0.43515540740021663
+    },
+    "campus_lst": {
+      "pre_mean": 33.793273611965304,
+      "post_mean": 43.668522488838036,
+      "change": 9.875248876872732
+    },
+    "ring_lst": {
+      "pre_mean": 39.357408828201066,
+      "post_mean": 39.727293890024086,
+      "change": 0.3698850618230196
+    },
+    "campus_ndvi_ndbi_pearson_r": -0.9987183936627566,
+    "legacy_campus_ndvi": {
+      "pre_mean": 0.7927932255161876,
+      "post_mean": 0.05350907644305617,
+      "change": -0.7392841490731314
+    },
+    "legacy_ring_ndvi": {
+      "pre_mean": 0.44754192157735856,
+      "post_mean": 0.3806491956045604,
+      "change": -0.06689272597279816
+    },
+    "legacy_campus_ndvi_break_year": 2016,
+    "legacy_campus_to_ring_change_ratio": 11.051786847104427
+  },
+  "legacy_reconciliation": {
+    "rows_merged": 84,
+    "metrics": {
+      "LST": {
+        "pearson_r": 0.9961330417876747,
+        "mean_absolute_difference": 0.31511319516149283,
+        "maximum_absolute_difference": 1.7483690030463386,
+        "common_mean": 40.583702268855404,
+        "legacy_mean": 40.52328446705922
+      },
+      "NDVI": {
+        "pearson_r": 0.9988166943717615,
+        "mean_absolute_difference": 0.009635643843842563,
+        "maximum_absolute_difference": 0.0377542984557534,
+        "common_mean": 0.3076397168490646,
+        "legacy_mean": 0.305690998894354
+      },
+      "NDBI": {
+        "pearson_r": 0.9991195005967529,
+        "mean_absolute_difference": 0.004615984482900815,
+        "maximum_absolute_difference": 0.02531956322224932,
+        "common_mean": -0.11124682847196912,
+        "legacy_mean": -0.10803433036457585
+      },
+      "EMIS": {
+        "pearson_r": 0.9800938418387742,
+        "mean_absolute_difference": 0.0006563786345806536,
+        "maximum_absolute_difference": 0.003296228793713163,
+        "common_mean": 0.9719352251067206,
+        "legacy_mean": 0.9714348635941802
+      }
+    },
+    "note": "The legacy Quincy series is numerically almost identical to the common export, so it is a duplicated/derived series rather than an independent second measurement."
+  },
+  "builtup_trajectory": {
+    "years": [
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "building_ha_first_nonzero_year": 2016,
+    "building_ha_zero_years": [
+      2013,
+      2014,
+      2015
+    ],
+    "building_ha_by_year": {
+      "2013": 0.0,
+      "2014": 0.0,
+      "2015": 0.0,
+      "2016": 1.391902447414024,
+      "2017": 1.391902447414024,
+      "2018": 1.3672045537252986,
+      "2019": 1.391902447414024,
+      "2020": 1.391902447414024,
+      "2021": 1.3777893566894528,
+      "2022": 1.391902447414024,
+      "2023": 1.3358029308124615,
+      "2024": 1.391902447414024,
+      "2025": 1.391902447414024,
+      "2026": 1.391902447414024
+    },
+    "note": "The legacy built-up trajectory is a threshold product derived from imagery, not an independent survey. Its zero-to-1.39 ha step occurs in 2016, which agrees with the spectral break but does not date construction by itself."
+  },
+  "findings": [
+    "The common export is complete: 84/84 zone-years, 14 years and 6 zones.",
+    "Campus NDVI drops most sharply in 2016 (-0.693 year over year): campus change -0.753 versus ring change -0.066 (ratio 11.5x).",
+    "Campus NDBI jumps in the same year and moves with NDVI in the opposite direction (r=-1.00), as expected when irrigated vegetation is replaced by built surfaces.",
+    "Campus LST rises from 33.8 °C (2013-2015) to 43.7 °C (2017-2026), a change of +9.9 °C, while the ring change is +0.4 °C.",
+    "All 84 zone-years pass both the primary and the strict coverage rules; Quincy has no ring exclusions.",
+    "The legacy Quincy series is nearly identical to the common export (NDVI MAE 0.010, r=0.999; LST MAE 0.32 C, r=0.996). It is a duplicated/derived series, not independent confirmation.",
+    "The legacy built-up trajectory steps from 0 ha to 1.39 ha in 2016, consistent with the spectral break, but it is a derived product and not a construction date.",
+    "The 2016 spectral break is a candidate physical transition, not a verified construction or operating date. The saved record has no parcel-level footprint match, permit sequence, or operation date."
+  ],
+  "limits": [
+    "Zone-years are repeated measurements, not independent observations.",
+    "valid_fraction is a composite property, not a per-scene guarantee.",
+    "The legacy CSV and built-up trajectory are derived near-duplicates, not independent datasets.",
+    "No dated image review, parcel match, permit check, or construction record was performed here.",
+    "A localised spectral change is consistent with development but does not prove a construction or operating date."
+  ]
+}

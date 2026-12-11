@@ -413,7 +413,26 @@ def _add_outlines(ax: Any, zones: dict[str, Polygon]) -> None:
         ax.plot(exterior[:, 0], exterior[:, 1], color="#00e5ff", linewidth=0.7)
 
 
-def render_panels(selected: dict[int, dict[str, Any]], output: Path) -> None:
+def stretch_true_colour(rgb: np.ndarray, valid: np.ndarray, gamma: float = 0.9) -> np.ndarray:
+    """Stretch an RGB reflectance stack with one range shared by all bands.
+
+    Per-band stretching can amplify band differences and produce a strong
+    colour cast. A single 2nd-98th percentile range across the three visible
+    bands preserves the relative colour balance of soil, vegetation and roofs.
+    """
+    shown = np.where(valid[..., None], rgb, np.nan)
+    if not np.isfinite(shown).any():
+        return shown
+    low = float(np.nanpercentile(shown, 2))
+    high = float(np.nanpercentile(shown, 98))
+    return np.clip((shown - low) / max(high - low, 1e-3), 0, 1) ** gamma
+
+
+def render_panels(
+    selected: dict[int, dict[str, Any]],
+    output: Path,
+    title: str = "Boardman campus: dated Landsat true colour, NDVI and NDBI",
+) -> None:
     years = sorted(selected)
     if not years:
         return
@@ -448,11 +467,7 @@ def render_panels(selected: dict[int, dict[str, Any]], output: Path) -> None:
         rgb = np.dstack(
             [layers["red"][display], layers["green"][display], layers["blue"][display]]
         )
-        rgb = np.where(valid[..., None], rgb, np.nan)
-        if np.isfinite(rgb).any():
-            low = np.nanpercentile(rgb, 2, axis=(0, 1))
-            high = np.nanpercentile(rgb, 98, axis=(0, 1))
-            rgb = np.clip((rgb - low) / np.maximum(high - low, 1e-3), 0, 1) ** 0.8
+        rgb = stretch_true_colour(rgb, valid)
         for column, (array, title, cmap, limits) in enumerate(
             [
                 (rgb, "True colour", None, (0, 1)),
@@ -478,7 +493,7 @@ def render_panels(selected: dict[int, dict[str, Any]], output: Path) -> None:
             if column == 0:
                 date = str(chosen["item"]["properties"]["datetime"])[:10]
                 ax.set_ylabel(f"{date}\nvalid {chosen['fraction']:.2f}", fontsize=9)
-    figure.suptitle("Boardman campus: dated Landsat true colour, NDVI and NDBI", fontsize=12)
+    figure.suptitle(title, fontsize=12)
     output.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(output, dpi=170, bbox_inches="tight")
     plt.close(figure)
@@ -517,11 +532,7 @@ def render_paper_imagery(
         rgb = np.dstack(
             [layers["red"][display], layers["green"][display], layers["blue"][display]]
         )
-        rgb = np.where(valid[..., None], rgb, np.nan)
-        if np.isfinite(rgb).any():
-            low = np.nanpercentile(rgb, 2, axis=(0, 1))
-            high = np.nanpercentile(rgb, 98, axis=(0, 1))
-            rgb = np.clip((rgb - low) / np.maximum(high - low, 1e-3), 0, 1) ** 0.8
+        rgb = stretch_true_colour(rgb, valid)
         panels = [
             (rgb, None, None),
             (layers["ndvi"][display], "RdYlGn", (-0.2, 0.8)),
