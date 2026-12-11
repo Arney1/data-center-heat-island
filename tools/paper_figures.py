@@ -367,10 +367,10 @@ def figure_workflow() -> Path:
     top_x = [0.10, 2.10, 4.10, 6.10, 8.10]
     top_boxes = [
         ("Landsat 8/9", "C2 L2, 2013–2026"),
-        ("QA masking", "cloud, shadow, termal"),
-        ("Komposit", "median Jun–Sep"),
-        ("Zonal stats", "enam zona"),
-        ("Ekspor umum", "LST, NDVI, NDBI"),
+        ("QA masking", "cloud, shadow, thermal"),
+        ("Composite", "median Jun–Sep"),
+        ("Zonal stats", "six zones"),
+        ("Common export", "LST, NDVI, NDBI"),
     ]
     for x, (title, subtitle) in zip(top_x, top_boxes):
         box(x, top, width, height, title, subtitle, "#D9E8F5")
@@ -380,9 +380,9 @@ def figure_workflow() -> Path:
     bottom = 0.45
     bottom_x = [0.10, 2.10, 4.10, 6.10]
     bottom_boxes = [
-        ("Site holdout", "2 lokasi → 1 lokasi"),
+        ("Site holdout", "2 sites → 1 site"),
         ("Year holdout", "2013–22 → 2023–26"),
-        ("Joint holdout", "lokasi + tahun"),
+        ("Joint holdout", "site + year"),
         ("Metrik", "MAE, RMSE, bias"),
     ]
     for x, (title, subtitle) in zip(bottom_x, bottom_boxes):
@@ -404,7 +404,7 @@ def figure_workflow() -> Path:
     ax.text(
         source_x - 0.08,
         bus_y + 0.07,
-        "data uji",
+        "test data",
         fontsize=6.2,
         color="#555555",
         ha="right",
@@ -417,7 +417,7 @@ def figure_workflow() -> Path:
     ax.text(
         0.10,
         3.95,
-        "Protokol citra",
+        "Image protocol",
         fontsize=8.0,
         fontweight="bold",
         color="#33506E",
@@ -427,7 +427,7 @@ def figure_workflow() -> Path:
     ax.text(
         0.10,
         2.05,
-        "Evaluasi transfer",
+        "Transfer evaluation",
         fontsize=8.0,
         fontweight="bold",
         color="#8A4B1E",
@@ -442,8 +442,8 @@ def figure_model_mae() -> Path:
     scores = scores.loc[scores.split.eq("site")]
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.3), sharey=True)
     panels = [
-        ("all_zones", "Semua zona"),
-        ("campus_only", "Hanya zona kampus"),
+        ("all_zones", "All zones"),
+        ("campus_only", "Campus only"),
     ]
     colors = [COLORS["grey"], COLORS["sky"], COLORS["blue"]]
     x = np.arange(len(SITE_ORDER))
@@ -493,7 +493,7 @@ def figure_predictions() -> Path:
         frame = predictions.loc[predictions.site_id.eq(site_id)]
         campus = frame.zona.str.startswith("0")
         for mask, label, color, marker in (
-            (campus, "Kampus", COLORS["vermillion"], "o"),
+            (campus, "Campus", COLORS["vermillion"], "o"),
             (~campus, "Ring", COLORS["blue"], "s"),
         ):
             ax.scatter(
@@ -551,7 +551,7 @@ def figure_boardman_timeseries() -> Path:
             markersize=4,
             linewidth=1.7,
             color=color,
-            label="Kampus",
+            label="Campus",
         )
         ax.plot(
             yearly.tahun,
@@ -578,7 +578,7 @@ def figure_boardman_timeseries() -> Path:
         if index == 0:
             ax.legend(loc="lower left", frameon=False, ncol=2)
             ax.annotate(
-                "izin zonasi\nMaret 2022",
+                "zoning permit\nMarch 2022",
                 xy=(2022.25, ax.get_ylim()[0]),
                 xytext=(2022.55, ax.get_ylim()[0] + 0.18 * (ax.get_ylim()[1] - ax.get_ylim()[0])),
                 fontsize=7,
@@ -586,7 +586,7 @@ def figure_boardman_timeseries() -> Path:
                 ha="left",
                 va="bottom",
             )
-    axes[-1].set_xlabel("Tahun")
+    axes[-1].set_xlabel("Year")
     axes[-1].set_xlim(2012.5, 2026.5)
     axes[-1].set_xticks(range(2013, 2027, 2))
     fig.tight_layout()
@@ -628,7 +628,7 @@ def figure_residuals() -> Path:
                 )
     ax.set_xticks(range(pivot.shape[1]), [int(year) for year in pivot.columns])
     ax.set_yticks(range(pivot.shape[0]), [SITE_LABELS[site] for site in SITE_ORDER])
-    ax.set_xlabel("Tahun uji")
+    ax.set_xlabel("Test year")
     ax.tick_params(length=0)
     for spine in ax.spines.values():
         spine.set_visible(False)

@@ -1,0 +1,426 @@
+{
+  "site_id": "h5_quincy2",
+  "scope": "Exact path/row Landsat QA plus USDA NAIP windows over the campus. No Earth Engine login; small windows only.",
+  "mask_rule": "QA_PIXEL bits 0-5 clear, QA_RADSAT==0, ST_QA<3 K, ST_CDIST>0.2 km",
+  "landsat": {
+    "years": [
+      2015,
+      2016,
+      2017
+    ],
+    "manifest_comparison": {
+      "manifest_rows": 26,
+      "matched_rows": 26,
+      "not_found_rows": 0,
+      "ambiguous_rows": 0,
+      "read_error_rows": 0,
+      "max_absolute_difference": 0.0,
+      "mean_absolute_difference": 0.0,
+      "pearson_r": null,
+      "note": "Exact path/row matching, not date+sensor only. The independent mask uses QA_PIXEL bits 0-5, QA_RADSAT==0, ST_QA<3 K and ST_CDIST>0.2 km over the same campus polygon and UTM grid as the GEE export."
+    },
+    "scenes": [
+      {
+        "date": "2015-06-09",
+        "scene_id": "LC08_L2SP_044027_20150609_20200909_02_T1",
+        "pc_id": "LC08_L2SP_044027_20150609_02_T1",
+        "manifest_fraction": 1.0,
+        "computed_fraction": 1.0,
+        "difference": 0.0,
+        "campus_ndvi": 0.8217155147901083,
+        "campus_ndbi": -0.3949446298496669,
+        "campus_lst_c": 37.56076925931034
+      },
+      {
+        "date": "2015-06-16",
+        "scene_id": "LC08_L2SP_045027_20150616_20200909_02_T1",
+        "pc_id": "LC08_L2SP_045027_20150616_02_T1",
+        "manifest_fraction": 1.0,
+        "computed_fraction": 1.0,
+        "difference": 0.0,
+        "campus_ndvi": 0.8331652181956075,
+        "campus_ndbi": -0.4536822390029544,
+        "campus_lst_c": 36.29604863096773
+      },
+      {
+        "date": "2015-06-25",
+        "scene_id": "LC08_L2SP_044027_20150625_20200909_02_T1",
+        "pc_id": "LC08_L2SP_044027_20150625_02_T1",
+        "manifest_fraction": 1.0,
+        "computed_fraction": 1.0,
+        "difference": 0.0,
+        "campus_ndvi": 0.45599337143505264,
+        "campus_ndbi": -0.049438317369686666,
+        "campus_lst_c": 46.829968048275845
+      },
+      {
+        "date": "2015-07-02",
+        "scene_id": "LC08_L2SP_045027_20150702_20200909_02_T1",
+        "pc_id": "LC08_L2SP_045027_20150702_02_T1",
+        "manifest_fraction": 1.0,
+        "computed_fraction": 1.0,
+        "difference": 0.0,
+        "campus_ndvi": 0.6595954365580912,
+        "campus_ndbi": -0.2547816936322488,
+        "campus_lst_c": 45.24288136903225
+      },
+      {
+        "date": "2015-08-12",
+        "scene_id": "LC08_L2SP_044027_20150812_20200908_02_T1",
+        "pc_id": "LC08_L2SP_044027_20150812_02_T1",
+        "manifest_fraction": 1.0,
+        "computed_fraction": 1.0,
+        "difference": 0.0,
+        "campus_ndvi": 0.8037347902274313,
+        "campus_ndbi": -0.4131339333077145,
+        "campus_lst_c": 35.443246937931015
+      },
+      {
+        "date": "2015-08-19",
+        "scene_id": "LC08_L2SP_045027_20150819_20200908_02_T1",
+        "pc_id": "LC08_L2SP_045027_20150819_02_T1",
+        "manifest_fraction": 1.0,
+        "computed_fraction": 1.0,
+        "difference": 0.0,
+        "campus_ndvi": 0.7827297189044021,
+        "campus_ndbi": -0.43168538811828416,
+        "campus_lst_c": 33.8763109883871
+      },
+      {
+        "date": "2015-09-20",
+        "scene_id": "LC08_L2SP_045027_20150920_20200908_02_T1",
+        "pc_id": "LC08_L2SP_045027_20150920_02_T1",
+        "manifest_fraction": 1.0,
+        "computed_fraction": 1.0,
+        "difference": 0.0,
+        "campus_ndvi": 0.5911101222236822,
+        "campus_ndbi": -0.14260080434312797,
+        "campus_lst_c": 33.448727712258055
+      },
+      {
+        "date": "2015-09-29",
+        "scene_id": "LC08_L2SP_044027_20150929_20200908_02_T1",
+        "pc_id": "LC08_L2SP_044027_20150929_02_T1",
+        "manifest_fraction": 1.0,
+        "computed_fraction": 1.0,
+        "difference": 0.0,
+        "campus_ndvi": 0.749945478482955,
+        "campus_ndbi": -0.31300580372675646,
+        "campus_lst_c": 28.018718184137924
+      },
+      {
+        "date": "2016-06-27",
+        "scene_id": "LC08_L2SP_044027_20160627_20200906_02_T1",
+        "pc_id": "LC08_L2SP_044027_20160627_02_T1",
+        "manifest_fraction": 1.0,
+        "computed_fraction": 1.0,
+        "difference": 0.0,
+        "campus_ndvi": 0.05496804034425929,
+        "campus_ndbi": 0.033765979114101015,
+        "campus_lst_c": 43.367985239310336
+      },
+      {
+        "date": "2016-07-13",
+        "scene_id": "LC08_L2SP_044027_20160713_20200906_02_T1",
+        "pc_id": "LC08_L2SP_044027_20160713_02_T1",
+        "manifest_fraction": 1.0,
+        "computed_fraction": 1.0,
+        "difference": 0.0,
+        "campus_ndvi": 0.05418956777370533,
+        "campus_ndbi": 0.03455420369657302,
+        "campus_lst_c": 40.12734869103447
+      },
+      {
+        "date": "2016-07-20",
+        "scene_id": "LC08_L2SP_045027_20160720_20200906_02_T1",
+        "pc_id": "LC08_L2SP_045027_20160720_02_T1",
+        "manifest_fraction": 1.0,
+        "computed_fraction": 1.0,
+        "difference": 0.0,
+        "campus_ndvi": 0.05556300175635286,
+        "campus_ndbi": 0.03750225942811312,
+        "campus_lst_c": 39.253738518064516
+      },
+      {
+        "date": "2016-07-29",
+        "scene_id": "LC08_L2SP_044027_20160729_20200906_02_T1",
+        "pc_id": "LC08_L2SP_044027_20160729_02_T1",
+        "manifest_fraction": 1.0,
+        "computed_fraction": 1.0,
+        "difference": 0.0,
+        "campus_ndvi": 0.0582210180481856,
+        "campus_ndbi": 0.03148708306782566,
+        "campus_lst_c": 47.9997559275862
+      },
+      {
+        "date": "2016-08-05",
+        "scene_id": "LC08_L2SP_045027_20160805_20200906_02_T1",
+        "pc_id": "LC08_L2SP_045027_20160805_02_T1",
+        "manifest_fraction": 1.0,
+        "computed_fraction": 1.0,
+        "difference": 0.0,
+        "campus_ndvi": 0.06733976111659444,
+        "campus_ndbi": 0.03425542535482854,
+        "campus_lst_c": 42.850928921290304
+      },
+      {
+        "date": "2016-08-14",
+        "scene_id": "LC08_L2SP_044027_20160814_20200906_02_T1",
+        "pc_id": "LC08_L2SP_044027_20160814_02_T1",
+        "manifest_fraction": 1.0,
+        "computed_fraction": 1.0,
+        "difference": 0.0,
+        "campus_ndvi": 0.05116889574805885,
+        "campus_ndbi": 0.03365328471272891,
+        "campus_lst_c": 45.65051542275862
+      },
+      {
+        "date": "2016-08-21",
+        "scene_id": "LC08_L2SP_045027_20160821_20200906_02_T1",
+        "pc_id": "LC08_L2SP_045027_20160821_02_T1",
+        "manifest_fraction": 1.0,
+        "computed_fraction": 1.0,
+        "difference": 0.0,
+        "campus_ndvi": 0.07033001626621072,
+        "campus_ndbi": 0.028386112415699175,
+        "campus_lst_c": 43.35646510516128
+      },
+      {
+        "date": "2017-06-05",
+        "scene_id": "LC08_L2SP_045027_20170605_20200903_02_T1",
+        "pc_id": "LC08_L2SP_045027_20170605_02_T1",
+        "manifest_fraction": 1.0,
+        "computed_fraction": 1.0,
+        "difference": 0.0,
+        "campus_ndvi": 0.05813817716719297,
+        "campus_ndbi": 0.030740567784382396,
+        "campus_lst_c": 40.676186131612894
+      },
+      {
+        "date": "2017-06-21",
+        "scene_id": "LC08_L2SP_045027_20170621_20200903_02_T1",
+        "pc_id": "LC08_L2SP_045027_20170621_02_T1",
+        "manifest_fraction": 1.0,
+        "computed_fraction": 1.0,
+        "difference": 0.0,
+        "campus_ndvi": 0.0479542895961855,
+        "campus_ndbi": 0.04599352006870691,
+        "campus_lst_c": 41.69332272838708
+      },
+      {
+        "date": "2017-06-30",
+        "scene_id": "LC08_L2SP_044027_20170630_20201016_02_T1",
+        "pc_id": "LC08_L2SP_044027_20170630_02_T1",
+        "manifest_fraction": 1.0,
+        "computed_fraction": 1.0,
+        "difference": 0.0,
+        "campus_ndvi": 0.03658335695526928,
+        "campus_ndbi": 0.017397980303415737,
+        "campus_lst_c": 44.3846693951724
+      },
+      {
+        "date": "2017-07-07",
+        "scene_id": "LC08_L2SP_045027_20170707_20201015_02_T1",
+        "pc_id": "LC08_L2SP_045027_20170707_02_T1",
+        "manifest_fraction": 1.0,
+        "computed_fraction": 1.0,
+        "difference": 0.0,
+        "campus_ndvi": 0.07496269968755784,
+        "campus_ndbi": 0.027538960034437402,
+        "campus_lst_c": 51.61881177354839
+      },
+      {
+        "date": "2017-07-16",
+        "scene_id": "LC08_L2SP_044027_20170716_20200903_02_T1",
+        "pc_id": "LC08_L2SP_044027_20170716_02_T1",
+        "manifest_fraction": 1.0,
+        "computed_fraction": 1.0,
+        "difference": 0.0,
+        "campus_ndvi": 0.03725711838783299,
+        "campus_ndbi": 0.021967138840866426,
+        "campus_lst_c": 39.93358231586206
+      },
+      {
+        "date": "2017-07-23",
+        "scene_id": "LC08_L2SP_045027_20170723_20201015_02_T1",
+        "pc_id": "LC08_L2SP_045027_20170723_02_T1",
+        "manifest_fraction": 1.0,
+        "computed_fraction": 1.0,
+        "difference": 0.0,
+        "campus_ndvi": 0.04575679758770626,
+        "campus_ndbi": 0.02661720274897617,
+        "campus_lst_c": 52.2998798232258
+      },
+      {
+        "date": "2017-08-01",
+        "scene_id": "LC08_L2SP_044027_20170801_20201016_02_T1",
+        "pc_id": "LC08_L2SP_044027_20170801_02_T1",
+        "manifest_fraction": 1.0,
+        "computed_fraction": 1.0,
+        "difference": 0.0,
+        "campus_ndvi": 0.14717225582684612,
+        "campus_ndbi": -0.002612774915036424,
+        "campus_lst_c": 45.80291196965516
+      },
+      {
+        "date": "2017-08-08",
+        "scene_id": "LC08_L2SP_045027_20170808_20200903_02_T1",
+        "pc_id": "LC08_L2SP_045027_20170808_02_T1",
+        "manifest_fraction": 1.0,
+        "computed_fraction": 1.0,
+        "difference": 0.0,
+        "campus_ndvi": 0.20923403360706258,
+        "campus_ndbi": -0.005590488908211522,
+        "campus_lst_c": 45.06955467741934
+      },
+      {
+        "date": "2017-08-17",
+        "scene_id": "LC08_L2SP_044027_20170817_20200903_02_T1",
+        "pc_id": "LC08_L2SP_044027_20170817_02_T1",
+        "manifest_fraction": 1.0,
+        "computed_fraction": 1.0,
+        "difference": 0.0,
+        "campus_ndvi": 0.03832861091521627,
+        "campus_ndbi": 0.022562298617654564,
+        "campus_lst_c": 42.690510102758616
+      },
+      {
+        "date": "2017-08-24",
+        "scene_id": "LC08_L2SP_045027_20170824_20200903_02_T1",
+        "pc_id": "LC08_L2SP_045027_20170824_02_T1",
+        "manifest_fraction": 1.0,
+        "computed_fraction": 1.0,
+        "difference": 0.0,
+        "campus_ndvi": 0.06702806572843953,
+        "campus_ndbi": 0.025300808980755107,
+        "campus_lst_c": 38.85768923290321
+      },
+      {
+        "date": "2017-09-02",
+        "scene_id": "LC08_L2SP_044027_20170902_20200903_02_T1",
+        "pc_id": "LC08_L2SP_044027_20170902_02_T1",
+        "manifest_fraction": 1.0,
+        "computed_fraction": 1.0,
+        "difference": 0.0,
+        "campus_ndvi": 0.05500252516051885,
+        "campus_ndbi": 0.017067870669684557,
+        "campus_lst_c": 41.87383904827586
+      }
+    ],
+    "per_year": {
+      "2015": {
+        "scenes": 8,
+        "ndvi_min": 0.45599337143505264,
+        "ndvi_max": 0.8331652181956075,
+        "ndvi_mean": 0.7122487063521663,
+        "ndbi_mean": -0.306659101168805,
+        "lst_mean_c": 37.08958389128753
+      },
+      "2016": {
+        "scenes": 7,
+        "ndvi_min": 0.05116889574805885,
+        "ndvi_max": 0.07033001626621072,
+        "ndvi_mean": 0.05882575729333816,
+        "ndbi_mean": 0.03337204968426706,
+        "lst_mean_c": 43.22953397502939
+      },
+      "2017": {
+        "scenes": 11,
+        "ndvi_min": 0.03658335695526928,
+        "ndvi_max": 0.20923403360706258,
+        "ndvi_mean": 0.07431072096543892,
+        "ndbi_mean": 0.02063482583869376,
+        "lst_mean_c": 44.081905199892795
+      }
+    }
+  },
+  "naip": {
+    "years": [
+      2011,
+      2013,
+      2015,
+      2017,
+      2019,
+      2021,
+      2023
+    ],
+    "zonal": [
+      {
+        "year": 2011,
+        "date": "2011-07-02",
+        "item_id": "wa_m_4711950_nw_11_1_20110702_20111004",
+        "gsd_m": 1.0,
+        "campus_ndvi": 0.026888090980924356,
+        "roof_ndvi": 0.04900822190172246,
+        "campus_valid_fraction": 1.0,
+        "roof_valid_fraction": 1.0
+      },
+      {
+        "year": 2013,
+        "date": "2013-07-02",
+        "item_id": "wa_m_4711950_nw_11_1_20130702_20131022",
+        "gsd_m": 1.0,
+        "campus_ndvi": 0.6280526850618815,
+        "roof_ndvi": 0.7297355258968485,
+        "campus_valid_fraction": 1.0,
+        "roof_valid_fraction": 1.0
+      },
+      {
+        "year": 2015,
+        "date": "2015-06-23",
+        "item_id": "wa_m_4711950_nw_11_1_20150623_20160104",
+        "gsd_m": 1.0,
+        "campus_ndvi": 0.07099050007274359,
+        "roof_ndvi": 0.10860411117487978,
+        "campus_valid_fraction": 1.0,
+        "roof_valid_fraction": 1.0
+      },
+      {
+        "year": 2017,
+        "date": "2017-07-18",
+        "item_id": "wa_m_4711950_nw_11_1_20170718_20171128",
+        "gsd_m": 1.0,
+        "campus_ndvi": -0.15412584912583924,
+        "roof_ndvi": -0.09764180717932042,
+        "campus_valid_fraction": 1.0,
+        "roof_valid_fraction": 1.0
+      },
+      {
+        "year": 2019,
+        "date": "2019-07-31",
+        "item_id": "wa_m_4711950_nw_11_060_20190731_20191217",
+        "gsd_m": 0.6,
+        "campus_ndvi": -0.1817357062545598,
+        "roof_ndvi": -0.05305064017542072,
+        "campus_valid_fraction": 1.0,
+        "roof_valid_fraction": 1.0
+      },
+      {
+        "year": 2021,
+        "date": "2021-07-06",
+        "item_id": "wa_m_4711950_nw_11_060_20210706",
+        "gsd_m": 0.6,
+        "campus_ndvi": -0.08199000269582894,
+        "roof_ndvi": -0.029344640751029546,
+        "campus_valid_fraction": 1.0,
+        "roof_valid_fraction": 1.0
+      },
+      {
+        "year": 2023,
+        "date": "2023-06-25",
+        "item_id": "wa_m_4711950_nw_11_060_20230625_20230912",
+        "gsd_m": 0.6,
+        "campus_ndvi": -0.06131925895500568,
+        "roof_ndvi": -0.03038738582165105,
+        "campus_valid_fraction": 1.0,
+        "roof_valid_fraction": 1.0
+      }
+    ],
+    "note": "NAIP NDVI is a supporting visual check, not a calibrated time series: acquisition dates differ in crop phenology, and the 2019-2023 tiles have a finer ground sample distance."
+  },
+  "figures": {
+    "naip_sequence": "/home/arney1/dev/courses/digital-image-processing/projects/tubes/data/processed/quincy_scene_qa/quincy_naip_sequence.png",
+    "landsat_transition": "/home/arney1/dev/courses/digital-image-processing/projects/tubes/data/processed/quincy_scene_qa/quincy_landsat_transition.png"
+  },
+  "interpretation": "The 2015 NAIP tile still shows crop rows inside the campus polygon and the 2017 tile shows the roof complex. The change therefore lies between 23 June 2015 and 18 July 2017; the 2016 Landsat break is inside that interval. This is not a verified construction or operating date."
+}

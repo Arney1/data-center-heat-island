@@ -131,6 +131,7 @@ def scene_metrics(
     zones: dict[str, Polygon],
     bounds: tuple[float, float, float, float],
 ) -> tuple[dict[str, dict[str, float]], float]:
+    qa.refresh_token()
     data, transform, crs = qa.read_assets(item, bounds, qa.ASSETS)
     scene_zones = qa.zones_for_crs(zones, crs)
     layers = qa.masks_and_indices(data)
@@ -214,6 +215,11 @@ def match_manifest(
         rows.append(entry)
     frame = pd.DataFrame(rows)
     matched = frame.loc[frame.status.eq("matched")]
+    pearson = (
+        float(matched.manifest_fraction.corr(matched.computed_fraction))
+        if len(matched) > 1
+        else float("nan")
+    )
     summary = {
         "manifest_rows": int(len(frame)),
         "matched_rows": int(len(matched)),
@@ -222,9 +228,7 @@ def match_manifest(
         "read_error_rows": int(frame.status.eq("read_error").sum()),
         "max_absolute_difference": float(matched.difference.abs().max()) if len(matched) else None,
         "mean_absolute_difference": float(matched.difference.abs().mean()) if len(matched) else None,
-        "pearson_r": float(matched.manifest_fraction.corr(matched.computed_fraction))
-        if len(matched) > 1
-        else None,
+        "pearson_r": pearson if np.isfinite(pearson) else None,
         "note": (
             "Exact path/row matching, not date+sensor only. The independent mask "
             "uses QA_PIXEL bits 0-5, QA_RADSAT==0, ST_QA<3 K and ST_CDIST>0.2 km "

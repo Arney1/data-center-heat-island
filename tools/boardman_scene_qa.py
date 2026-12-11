@@ -100,6 +100,16 @@ def token() -> str:
     return _token
 
 
+def refresh_token() -> None:
+    """Force a new SAS token.
+
+    Microsoft Planetary Computer tokens are short-lived; long QA loops that
+    read many scenes can outlive one token and start receiving HTTP 403.
+    """
+    global _token
+    _token = None
+
+
 def signed(href: str) -> str:
     separator = "&" if "?" in href else "?"
     return f"{href}{separator}{token()}"
