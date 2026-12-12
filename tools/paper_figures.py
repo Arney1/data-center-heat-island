@@ -137,7 +137,8 @@ def load_geo():
 
 def figure_study_area() -> Path:
     state_shapes, county_shapes = load_geo()
-    fig, ax = plt.subplots(figsize=(7.2, 4.9))
+    fig, ax = plt.subplots(figsize=(5.4, 5.6))
+    fig.subplots_adjust(left=0.01, right=0.99, bottom=0.01, top=0.99)
 
     for _, geometry in county_shapes:
         fill_geometry(
@@ -273,7 +274,7 @@ def figure_study_area() -> Path:
     )
 
     # Locator inset: conterminous United States with Oregon/Washington marked.
-    inset = fig.add_axes([0.735, 0.14, 0.235, 0.22])
+    inset = fig.add_axes([0.60, 0.035, 0.37, 0.25], facecolor="white", zorder=10)
     conus_names = [
         name
         for name in state_shapes
@@ -295,7 +296,10 @@ def figure_study_area() -> Path:
     inset.set_aspect("equal")
     inset.set_xticks([])
     inset.set_yticks([])
-    inset.spines[["top", "right", "bottom", "left"]].set_visible(False)
+    for spine in inset.spines.values():
+        spine.set_visible(True)
+        spine.set_color("#CCCCCC")
+        spine.set_linewidth(0.6)
     inset.add_patch(
         Rectangle(
             (xmin, ymin),
@@ -383,7 +387,7 @@ def figure_workflow() -> Path:
         ("Site holdout", "2 sites → 1 site"),
         ("Year holdout", "2013–22 → 2023–26"),
         ("Joint holdout", "site + year"),
-        ("Metrik", "MAE, RMSE, bias"),
+        ("Metrics", "MAE, RMSE, bias"),
     ]
     for x, (title, subtitle) in zip(bottom_x, bottom_boxes):
         box(x, bottom, width, height, title, subtitle, "#FCE8D5")
@@ -487,7 +491,7 @@ def figure_predictions() -> Path:
         & predictions.scope.eq("all_zones")
         & predictions.model.eq("rf_indices")
     ]
-    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.7), sharex=True, sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(7.2, 3.0), sharex=True, sharey=True)
     limits = (15, 56)
     for ax, site_id in zip(axes, SITE_ORDER):
         frame = predictions.loc[predictions.site_id.eq(site_id)]
@@ -523,12 +527,12 @@ def figure_predictions() -> Path:
             fontsize=7.2,
             bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="#DDDDDD"),
         )
-    axes[0].set_ylabel("Estimasi LST (°C)")
+    axes[0].set_ylabel("Estimated LST (°C)")
     for ax in axes:
-        ax.set_xlabel("LST observasi (°C)")
+        ax.set_xlabel("Observed LST (°C)")
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=2, frameon=False, bbox_to_anchor=(0.5, 1.02))
-    fig.tight_layout(rect=(0, 0, 1, 0.92))
+    fig.legend(handles, labels, loc="upper center", ncol=2, frameon=False, bbox_to_anchor=(0.5, 1.06))
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
     return save(fig, "fig04_predictions.png")
 
 

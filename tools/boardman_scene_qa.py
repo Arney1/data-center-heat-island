@@ -478,7 +478,7 @@ def render_panels(
             [layers["red"][display], layers["green"][display], layers["blue"][display]]
         )
         rgb = stretch_true_colour(rgb, valid)
-        for column, (array, title, cmap, limits) in enumerate(
+        for column, (array, label, cmap, limits) in enumerate(
             [
                 (rgb, "True colour", None, (0, 1)),
                 (layers["ndvi"][display], "NDVI", "RdYlGn", (-0.2, 0.8)),
@@ -494,16 +494,16 @@ def render_panels(
                     shown, extent=display_extent, cmap=cmap, vmin=limits[0], vmax=limits[1]
                 )
                 if column == 2:
-                    figure.colorbar(image, ax=ax, fraction=0.046, pad=0.02)
+                    bar = figure.colorbar(image, ax=ax, fraction=0.046, pad=0.02)
+                    bar.ax.tick_params(labelsize=11)
             _add_outlines(ax, scene_zones)
             ax.set_xticks([])
             ax.set_yticks([])
             if row == 0:
-                ax.set_title(title)
+                ax.set_title(label, fontsize=16)
             if column == 0:
                 date = str(chosen["item"]["properties"]["datetime"])[:10]
-                ax.set_ylabel(f"{date}\nvalid {chosen['fraction']:.2f}", fontsize=9)
-    figure.suptitle(title, fontsize=12)
+                ax.set_ylabel(f"{date}\nvalid {chosen['fraction']:.2f}", fontsize=12)
     output.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(output, dpi=170, bbox_inches="tight")
     plt.close(figure)

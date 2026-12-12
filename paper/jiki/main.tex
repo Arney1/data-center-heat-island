@@ -11,7 +11,14 @@
 \usepackage{hyperref}
 \usepackage{balance}
 
-\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\hypersetup{
+  colorlinks=false,
+  pdfborder={0 0 0},
+  pdftitle={Cross-Site Evaluation of Landsat-Derived Land Surface Temperature Estimation Around Three Data Center Sites},
+  pdfauthor={},
+  pdfsubject={Landsat land surface temperature; NDVI; NDBI; cross-site validation},
+  pdfkeywords={Landsat, land surface temperature, NDVI, NDBI, cross-site validation}
+}
 
 % JIKI running headers. Author names are omitted for double-blind review.
 \setlength{\headheight}{22pt}
@@ -26,10 +33,10 @@
 }
 \renewcommand{\headrulewidth}{0pt}
 \fancyhead[LE]{\thepage \textbf{\space \textit{Jurnal Ilmu Komputer dan Informasi,}} \textit{volume xx,} \\ \textit{issue x, 2026}}
-\fancyhead[LO]{\textit{Anonymous submission, One Line Article Title}}
+\fancyhead[LO]{\textit{Anonymous submission, Cross-Site Landsat LST Evaluation}}
 \fancyhead[RO]{\thepage}
 
-\renewcommand{\UrlBreaks}{\do\-}
+\renewcommand{\UrlBreaks}{\do\-\do\/}
 \def\figurename{Fig.}
 \def\tablename{Table}
 
@@ -43,7 +50,7 @@
 \maketitle
 \begin{abstract}
 \noindent\normalfont
-Satellite land surface temperature (LST) is widely used to describe surface urban heat islands, but models fitted in one city are rarely tested on a site excluded entirely from training. This study examines whether NDVI and NDBI from seasonal Landsat composites improve zonal LST estimation when one data center site is held out. The unit of analysis is one zone in one June--September season; the target is LST in $^{\circ}$C. Landsat 8/9 Collection 2 Level-2 data were processed with one quality-masking, median-compositing, zonal-statistics, and scene-manifest protocol at Boardman, Quincy, and Prineville. We compare a training-zone mean, a Random Forest (RF) with zone information, and the same RF with NDVI and NDBI under site, year, and joint site-and-year holdouts. Under the primary coverage rule, 211 of 252 zone-years are retained. For all-zone site holdout, adding the indices lowers RF mean absolute error from 6.96 to 2.73 $^{\circ}$C at Boardman, 3.80 to 2.75 $^{\circ}$C at Quincy, and 9.83 to 4.69 $^{\circ}$C at Prineville. Campus-only Quincy, however, worsens from 3.18 to 3.91 $^{\circ}$C. The contribution is therefore site- and zone-dependent, not universal. Three sites, repeated zone-years, and incomplete site-date documentation limit generalization.
+Satellite land surface temperature (LST) is widely used to describe surface urban heat islands, but models fitted in one city are rarely tested on a site excluded entirely from training. This study examines whether NDVI and NDBI from seasonal Landsat composites improve zonal LST estimation when one data center site is held out. The unit of analysis is one zone-season; the target is LST in $^{\circ}$C. Landsat 8/9 Collection 2 Level-2 data were processed with one quality-masking, median-compositing, zonal-statistics, and scene-manifest protocol at Boardman, Quincy, and Prineville. We compare a training-zone mean, a Random Forest (RF) with zone information, and the same RF with NDVI and NDBI under site, year, and joint site-and-year holdouts. Under the primary coverage rule, 211 of 252 zone-years are retained. For all-zone site holdout, adding the indices lowers RF mean absolute error from 6.96 to 2.73 $^{\circ}$C at Boardman, 3.80 to 2.75 $^{\circ}$C at Quincy, and 9.83 to 4.69 $^{\circ}$C at Prineville. Campus-only Quincy, however, worsens from 3.18 to 3.91 $^{\circ}$C. The contribution is therefore site- and zone-dependent, not universal. Three sites, repeated zone-years, and incomplete site-date documentation limit generalization.
 \\[2pt]
 \noindent\textbf{Keywords}: \textit{Landsat; land surface temperature; NDVI; NDBI; cross-site validation}
 \end{abstract}
@@ -66,7 +73,7 @@ This study asks a narrow transfer question: do same-season NDVI and NDBI improve
 
 \subsection{LST Retrieval and Spectral Indicators}
 
-Thermal remote sensing of urban climates has advanced from qualitative descriptions of thermal patterns toward physically based retrieval and quantitative surface characterization \cite{voogt2003}. Retrieval itself is ill-posed: the at-sensor radiance depends on surface emissivity, atmospheric transmission, and the surface temperature, and different algorithms make different assumptions \cite{li2013}. For Landsat TM band 6, single-channel methods can reach errors below 1 K when emissivity and atmospheric water vapour are specified \cite{sobrino2004,jimenez2003}. For Landsat 8 TIRS, a comparison at Surface Radiation Budget Network sites found that a radiative transfer equation method applied to band 10 had the highest accuracy, with RMSE below 1 K, whereas split-window and single-channel implementations were less accurate \cite{yu2014}. An automated band-10 mapping algorithm has also been proposed, but its validation against near-surface air temperature is weaker than validation against in situ surface temperature \cite{avdan2016}. These results support the use of an atmospherically corrected surface-temperature product rather than re-implementing a retrieval in this study, while they also caution that LST remains a modelled quantity with retrieval uncertainty.
+Thermal remote sensing of urban climates has advanced from qualitative descriptions of thermal patterns toward physically based retrieval and quantitative surface characterization \cite{voogt2003}. Retrieval itself is ill-posed: the at-sensor radiance depends on surface emissivity, atmospheric transmission, and the surface temperature, and different algorithms make different assumptions \cite{li2013}. For Landsat TM band 6, single-channel methods can reach errors below 1 K when emissivity and atmospheric water vapour are specified \cite{sobrino2004,jimenez2003}. For Landsat 8 TIRS, a comparison at Surface Radiation Budget Network sites found that a radiative transfer equation method applied to band 10 had the highest accuracy, with RMSE below 1 K, whereas split-window and single-channel implementations were less accurate \cite{yu2014}. An automated band-10 mapping algorithm has also been proposed, but its validation against near-surface air temperature is weaker than validation against in situ surface temperature \cite{avdan2016}. Ensemble learning has more recently been used to estimate LST from top-of-atmosphere brightness temperature without external atmospheric parameters \cite{ye2023}. These results support the use of an atmospherically corrected surface-temperature product rather than re-implementing a retrieval in this study, while they also caution that LST remains a modelled quantity with retrieval uncertainty.
 
 NDVI and NDBI condense different parts of the spectrum into single values. NDVI is sensitive to green vegetation but saturates in dense canopies, while NDBI responds to short-wave infrared reflectance and can confuse impervious surfaces with bare soil \cite{rouse1974,zha2003}. Alternative indices have been proposed to reduce this confusion. The index-based built-up index combines vegetation, water, and built-up indices \cite{xu2008}, and the biophysical composition index was reported to track impervious surface abundance more closely than NDVI, NDBI, or the normalized difference impervious surface index \cite{deng2012}. The choice of NDBI here is therefore a deliberate, simple baseline, not a claim that it is the best available built-up indicator.
 
@@ -74,7 +81,7 @@ The LST--vegetation relation is also scale- and cover-dependent. In Indianapolis
 
 \subsection{Machine Learning and Validation Under Dependence}
 
-Random forests model nonlinear relations by averaging many randomized decision trees \cite{breiman2001}. They are widely used in remote sensing because they handle correlated predictors and interactions without a specified functional form. The flexibility does not remove the need for a validation design that matches the intended prediction task. When observations are spatially or temporally dependent, random cross-validation can underestimate predictive error, and block cross-validation is often more appropriate \cite{roberts2017}. In a large tropical forest biomass mapping study, a non-spatial validation suggested that a model explained more than half of the variation, whereas spatial validation revealed quasi-null predictive power \cite{ploton2020}. The area-of-applicability framework formalizes a related idea by flagging predictions that fall outside the predictor space represented in training \cite{meyer2021}. These results imply that a low random-validation error is not evidence that a model can be transferred to a new location.
+Random forests model nonlinear relations by averaging many randomized decision trees \cite{breiman2001}. They are widely used in remote sensing because they handle correlated predictors and interactions without a specified functional form. The flexibility does not remove the need for a validation design that matches the intended prediction task. When observations are spatially or temporally dependent, random cross-validation can underestimate predictive error, and block cross-validation is often more appropriate \cite{roberts2017}. In a large tropical forest biomass mapping study, a non-spatial validation suggested that a model explained more than half of the variation, whereas spatial validation revealed quasi-null predictive power \cite{ploton2020}. The area-of-applicability framework formalizes a related idea by flagging predictions that fall outside the predictor space represented in training \cite{meyer2021}. Machine-learning comparisons for LST prediction likewise link urban configuration metrics to surface temperature, but they remain within-city designs \cite{tanoori2024}. These results imply that a low random-validation error is not evidence that a model can be transferred to a new location.
 
 Recent work makes the same point for LST specifically. A single RF model applied to 16 cities on five continents achieved within-city RMSE between 1.07 and 3.93 $^{\circ}$C, but the leave-one-city-out penalty had a median of 1.76 $^{\circ}$C and a mean of 2.56 $^{\circ}$C; four cities exceeded 4 $^{\circ}$C and required local retraining \cite{zaki2026}. Within-city accuracy did not predict the transfer penalty, and predictor-space distance identified only some of the failures. That study differs from the present one in target resolution, predictors, unit of analysis, and number of cities, but it supports the same conclusion: local validation remains necessary even when a model appears accurate in the cities where it was fitted.
 
@@ -90,7 +97,7 @@ The three study sites are the AWS PDX Boardman site in Oregon, the H5 Quincy II 
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/fig01_study_area.png}
+\includegraphics[width=0.60\textwidth]{figures/fig01_study_area.png}
 \caption{The three study sites: Boardman (Oregon), Quincy (Washington), and Prineville (Oregon). State and county boundaries are drawn from U.S. Census Bureau data; points mark the centers of the project campus polygons. The inset shows the position within the continental United States.}
 \label{fig-map}
 \end{figure*}
@@ -99,33 +106,33 @@ The unit of analysis is the zonal mean for one site, year, and season, not an in
 
 \subsection{Digital Image Processing and Coverage Rules}
 
-The processing chain is implemented in a single Google Earth Engine script. It filters Landsat 8/9 Collection 2 Level-2 scenes, applies pixel and thermal quality masking, builds a June--September median composite, and extracts LST, NDVI, NDBI, the valid-pixel fraction, and the scene list for the same zones (Fig.~\ref{fig-workflow}). Landsat thermal data have a coarser native resolution than the 30 m output grid; resampling to 30 m does not create thermal detail. Scene identifiers, dates, and valid fractions are retained for audit.
+The processing chain is implemented in a single Google Earth Engine script \cite{gorelick2017}. It filters Landsat 8/9 Collection 2 Level-2 scenes, applies pixel and thermal quality masking following the Collection 2 quality bands \cite{foga2017}, builds a June--September median composite, and extracts LST, NDVI, NDBI, the valid-pixel fraction, and the scene list for the same zones (Fig.~\ref{fig-workflow}). Landsat thermal data have a coarser native resolution than the 30 m output grid; resampling to 30 m does not create thermal detail. Scene identifiers, dates, and valid fractions are retained for audit.
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/fig02_workflow.png}
+\includegraphics[width=0.88\textwidth]{figures/fig02_workflow.png}
 \caption{Research workflow: one common image protocol at three sites, followed by three holdout designs and a common set of error metrics.}
 \label{fig-workflow}
 \end{figure*}
 
 The primary coverage rule requires finite LST, NDVI, and NDBI, a zonal composite valid fraction of at least 70\%, and at least one scene in the season with a campus valid fraction of at least 70\%. These thresholds are an a priori study decision, not a tuned parameter. A sensitivity rule requires an 80\% zonal valid fraction and at least two scenes meeting the campus threshold. Excluded rows and years are reported, and every model in a given comparison uses the same rows.
 
-\begin{table*}[!t]
+\begin{table}[!t]
 \centering
-\caption{Zone-years before and after the coverage rules.}
+\caption{Zone-years before and after the coverage rules. The strict rule requires 80\% zonal validity and at least two clean scenes. The primary rule excludes 41 of 42 Prineville ring rows.}
 \label{tab-coverage}
 \footnotesize
-\begin{tabular}{lcccc}
+\begin{tabular}{lccc}
 \hline
-Site & Initial & Primary & Strict & Main note\\
+Site & Initial & Primary & Strict\\
 \hline
-Boardman & 84 & 84 & 84 & Localized campus change; onset 2021\\
-Quincy & 84 & 84 & 84 & Roof boundary and 2016 candidate transition\\
-Prineville & 84 & 43 & 33 & 41 of 42 ring rows excluded\\
-Total & 252 & 211 & 201 & Strict: 80\% zone validity, $\geq$2 clean scenes\\
+Boardman & 84 & 84 & 84\\
+Quincy & 84 & 84 & 84\\
+Prineville & 84 & 43 & 33\\
+Total & 252 & 211 & 201\\
 \hline
 \end{tabular}
-\end{table*}
+\end{table}
 
 Under the primary rule, all 41 excluded rows belong to Prineville rings: 13 in the 0--500 m ring, 14 in the 500 m--1 km ring, and 14 in the 1--2 km ring. A per-scene pixel diagnosis of 27 Prineville scenes identified the dominant gate as \texttt{ST\_QA} $<$ 3 K in all zones, whereas \texttt{QA\_PIXEL}, \texttt{QA\_RADSAT}, and \texttt{ST\_CDIST} removed almost no pixels. The ring exclusions are therefore a consequence of the LST uncertainty threshold, not cloud contamination. Under the strict rule, 201 rows remain. The near absence of Prineville rings limits the all-zone comparison and is reported alongside campus-only results.
 
@@ -145,7 +152,7 @@ The RF uses 150 trees, \texttt{min\_samples\_leaf} = 3, and random seed 42. Cate
 
 Three splits answer different questions. Site holdout, the primary design, trains on two sites and tests all coverage-eligible years at the third site, repeated for each site. Year holdout trains on 2013--2022 and tests 2023--2026 at each known site. Joint site-and-year holdout trains on 2013--2022 at the other two sites and tests 2023--2026 at the held-out site. Metrics are MAE, RMSE, and signed bias, defined as the estimate minus observed LST. Positive bias means overestimation and negative bias means underestimation. No confidence intervals are constructed by treating zone-years as independent observations. Zones and years repeat within sites, and there are only three sites; this dependence structure limits statistical inference.
 
-\section{Results and Discussion}
+\section{Results and Analysis}
 
 \subsection{Site Holdout: All Zones}
 
@@ -245,7 +252,7 @@ The Boardman chronology is best read as site context, not as a construction labe
 \label{fig-boardman-ts}
 \end{figure}
 
-Independent pixel reads from the public Landsat archive show low campus vegetation on 9 June 2021, more than nine months before the zoning permit, while the rings remain green. The full image panels for 2019--2024 appear in the Appendix (Fig.~\ref{fig-boardman-imagery}). This supports a real land-cover change in 2021, but the cause could be agriculture, land preparation, or early works; it is not a construction date. The same caution applies to the Quincy 2016 candidate transition and the Prineville 2018 candidate transition. Neither is used as a verified construction or operating date.
+Independent pixel reads from the public Landsat archive show low campus vegetation on 9 June 2021, more than nine months before the zoning permit, while the rings remain green. The image panels for 2019--2021, 2023, and 2024 appear in the Appendix (Fig.~\ref{fig-boardman-imagery}); 2022 had no clean public scene. This supports a real land-cover change in 2021, but the cause could be agriculture, land preparation, or early works; it is not a construction date. The same caution applies to the Quincy 2016 candidate transition and the Prineville 2018 candidate transition. Neither is used as a verified construction or operating date.
 
 Residuals in Fig.~\ref{fig-residuals} show that transfer leaves a site-specific offset. In all-zone site holdout with RF + indices, the model tends to overestimate at Boardman and Quincy and underestimate at Prineville. Lower MAE is not the same as unbiased calibration. With three sites, this pattern is not enough to generalize to other climates, landscapes, or facilities.
 
@@ -272,26 +279,23 @@ Prineville loses 41 of 42 ring observations under the primary rule, mainly becau
 
 The chronology audits are also bounded. Table audits, per-scene pixel QA, and dated-image checks are complete for Boardman, Prineville, and Quincy. The imagery shows land clearing before the 2022 permit at Boardman and building-scale change in 2022--2024, but not a construction or operation date. Matching the campus polygon to the Z-2956-22 site plan is optional and not yet available. Quincy still requires roof-geometry and permit-document matching; 2016 remains a candidate transition. Prineville shows a localized 2018 spectral change, with rings failing on \texttt{ST\_QA}; the legacy series and a single-date reference pixel are not independent confirmation, so 2018 remains a candidate transition. Finally, Landsat LST is a surface skin temperature at overpass time. The results do not establish air temperature, server heat, AI load, or a causal relation with data center operation.
 
-Before submission, all tables should be reproduced from the six original exports, final maps and residual plots should be added, and script, geometry, and export dates should be documented. The literature comparison should also be extended with target-journal articles that report transfer designs, baselines, and comparable error metrics.
+All tables in this paper are reproduced from the six original site exports, and the script revision, geometry, and export dates are archived with the outputs. The literature comparison is limited to studies that report transfer designs, baselines, or comparable error metrics.
 
-\section{Conclusion and Future Works}
+\section{Conclusion}
 
 Cross-site experiments on common Landsat composites show that adding NDVI and NDBI to an RF lowers all-zone site-holdout MAE at Boardman, Quincy, and Prineville. The improvement is not universal across analysis units: on the Quincy campus alone, MAE increases under both the primary and strict coverage rules. Year and joint holdouts produce different errors and biases, and Prineville coverage removes almost all rings under the primary rule. The supported conclusion is therefore that the contribution of NDVI/NDBI is site- and zone-dependent in these data, not that the indices are generally sufficient for LST transfer.
 
 Future work should add sites in other biomes, use spatially blocked and leave-one-site-out validation as the default, and report bias alongside MAE. It should also test alternative built-up indices, quantify retrieval uncertainty explicitly, and complete geometry and permit matching before any site chronology is used for operational inference. A larger set of sites would allow resampling at the site level and a more credible estimate of transfer uncertainty.
 
 \section*{Data and Code Availability}
-\begin{sloppypar}
-Zonal tables and scene manifests for the three sites are stored in \path{data/processed/research_common_inputs/}. Table-audit and pixel-QA outputs are stored in \path{data/processed/boardman_data_audit/}, \path{boardman_scene_qa/}, \path{prineville_data_audit/}, \path{prineville_scene_qa/}, \path{quincy_data_audit/}, and \path{quincy_scene_qa/}. The common export script is \path{gee_scripts/03_common_lst_export.js}; audit scripts are in \path{tools/}. Landsat 8/9 Collection 2 Level-2 data are from the U.S. Geological Survey and were accessed through Google Earth Engine; independent pixel QA used Microsoft Planetary Computer. NAIP imagery is from the U.S. Department of Agriculture. No personal or facility-operational data were used.
-\end{sloppypar}
+
+\begingroup\raggedright
+Zonal tables and scene manifests are stored in \path{data/processed/research_common_inputs/}. Table-audit and pixel-QA outputs are stored in \path{data/processed/boardman_data_audit/}, \path{boardman_scene_qa/}, \path{prineville_data_audit/}, \path{prineville_scene_qa/}, \path{quincy_data_audit/}, and \path{quincy_scene_qa/}. The common export script is \path{gee_scripts/03_common_lst_export.js}; audit scripts are in \path{tools/}. Landsat 8/9 Collection 2 Level-2 data are from the U.S. Geological Survey and were accessed through Google Earth Engine; independent pixel QA used Microsoft Planetary Computer. NAIP imagery is from the U.S. Department of Agriculture. No personal or facility-operational data were used.\par
+\endgroup
 
 \section*{Competing Interests and Funding}
 
 The authors declare no competing interests. This research received no external funding.
-
-\section*{Acknowledgement}
-
-The authors thank the Digital Image Processing course staff for feedback on the research design. This acknowledgement is intended for the camera-ready version only.
 
 \balance
 
@@ -303,8 +307,8 @@ The authors thank the Digital Image Processing course staff for feedback on the 
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.82\textwidth]{figures/fig07_boardman_imagery.png}
-\caption{True-colour, NDVI, and NDBI panels for the cleanest Landsat 8/9 scene at Boardman in each year, 2019--2024. Black lines are the campus and ring boundaries; the light blue polygon is the roof annotation. All panels use the same colour scale.}
+\includegraphics[width=\textwidth]{figures/fig07_boardman_imagery.png}
+\caption{True-colour, NDVI, and NDBI panels for the cleanest Landsat 8/9 scene at Boardman in 2019--2021, 2023, and 2024. The 2022 season had no clean public scene. Black lines are the campus and ring boundaries; the light blue polygon is the roof annotation. NDVI and NDBI use fixed colour scales across years.}
 \label{fig-boardman-imagery}
 \end{figure*}
 

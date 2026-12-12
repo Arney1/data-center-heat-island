@@ -19,6 +19,36 @@
 
 Manifest memuat 278 scene; 159 di antaranya lolos cakupan kampus ≥0,70. Seri legacy dan lintasan bangunan hampir identik dengan ekspor umum, sehingga keduanya merupakan duplikat/derivat, bukan konfirmasi independen. Lompatan 0 → 1,39 ha pada 2016 konsisten dengan break spektral, tetapi tetap produk turunan ambang, bukan tanggal konstruksi. Dengan demikian 2016 tetap **transisi fisik kandidat**, bukan tanggal pembangunan atau operasi terverifikasi.
 
+## Audit scene per-scene dan NAIP, 12 Desember 2026
+
+`tools/quincy_scene_qa.py` membaca ulang 26 scene bersih (2015–2017) langsung dari arsip publik Microsoft Planetary Computer dan menghitung ulang fraksi valid kampus dengan aturan yang sama seperti ekspor umum: `QA_PIXEL` bit 0–5 bersih, `QA_RADSAT` = 0, `ST_QA` < 3 K, dan `ST_CDIST` > 0,2 km. Pencocokan memakai path/row dan tanggal, bukan hanya tanggal dan sensor.
+
+| Pemeriksaan | Hasil |
+|---|---|
+| Scene manifest bersih | 26 scene pada 2015–2017 |
+| Kecocokan manifest | 26/26 `matched`; 0 `not_found`, 0 `ambiguous`, 0 `read_error` |
+| Selisih fraksi valid kampus | Maksimum 0,000 (identik dengan manifest) |
+| NDVI kampus 2015 | 8 scene, 0,456–0,833; rerata 0,712 |
+| NDVI kampus 2016 | 7 scene, 0,051–0,070; rerata 0,059 |
+| NDVI kampus 2017 | 11 scene, 0,037–0,209; rerata 0,074 |
+| LST kampus rerata | 37,09 °C (2015), 43,23 °C (2016), 44,08 °C (2017) |
+
+Rentang NDVI 2015 dan 2016 tidak beririsan, dan seluruh tujuh scene 2016 berada di bawah 0,071. Karena itu break 2016 bukan artefak satu scene atau satu komposit median. Nilai ini tetap deskriptif: ia menunjukkan perubahan permukaan pada tanggal akuisisi Landsat, bukan tanggal konstruksi.
+
+Urutan NAIP pada poligon kampus yang sama:
+
+| Tahun | Tanggal | NDVI kampus | NDVI atap | Interpretasi visual |
+|---|---|---|---|---|
+| 2011 | 2011-07-02 | 0,027 | 0,049 | Lahan terbuka/pertanian |
+| 2013 | 2013-07-02 | 0,628 | 0,730 | Vegetasi rapat |
+| 2015 | 2015-06-23 | 0,071 | 0,109 | Baris tanaman/bare soil; belum ada atap baru |
+| 2017 | 2017-07-18 | −0,154 | −0,098 | Kompleks beratap terlihat |
+| 2019 | 2019-07-31 | −0,182 | −0,053 | Atap bertahan |
+| 2021 | 2021-07-06 | −0,082 | −0,029 | Atap bertahan |
+| 2023 | 2023-06-25 | −0,061 | −0,030 | Atap bertahan |
+
+Perubahan berada di antara 23 Juni 2015 dan 18 Juli 2017, dan break Landsat 2016 berada di dalam interval tersebut. NAIP 2015 yang masih memperlihatkan baris tanaman mencegah klaim bahwa atap sudah ada sebelum 2015. Kesimpulan tetap: 2016 adalah **transisi fisik kandidat**, bukan tanggal pembangunan atau operasi terverifikasi.
+
 ## Pemeriksaan citra udara dan hasil model, 10 Desember 2026
 
 ![Perbandingan USDA NAIP pada batas tampilan yang sama](quincy-naip-comparison.jpg)

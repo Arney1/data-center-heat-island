@@ -56,17 +56,17 @@ J.~W. Rouse, R.~H. Haas, J.~A. Schell, and D.~W. Deering, ``Monitoring
 
 \bibitem{zha2003}
 Y.~Zha, J.~Gao, and S.~Ni, ``Use of normalized difference built-up index in
-  automatically mapping urban areas from tm imagery,'' \emph{International
+  automatically mapping urban areas from {TM} imagery,'' \emph{International
   Journal of Remote Sensing}, vol.~24, no.~3, pp. 583--594, 2003.
 
 \bibitem{pisyam2024}
 A.~N.~M. Pisyam, ``Analysis of changes in distribution of urban heat island in
-  medan city and its relationship with land change using remote sensing data,''
-  \emph{Jurnal Geografi Gea}, vol.~24, no.~1, pp. 67--74, 2024.
+  {Medan City} and its relationship with land change using remote sensing
+  data,'' \emph{Jurnal Geografi Gea}, vol.~24, no.~1, pp. 67--74, 2024.
 
 \bibitem{dama2025}
 S.~S. Dama, F.~Lihawa, and M.~Masruroh, ``Analysis of changes in vegetation
-  density and its effect on surface temperature in kotamobagu city,''
+  density and its effect on surface temperature in {Kotamobagu City},''
   \emph{Jurnal Geografi Gea}, vol.~25, no.~1, pp. 39--52, 2025.
 
 \bibitem{roberts2017}
@@ -85,7 +85,7 @@ P.~Ploton, F.~Mortier, M.~Réjou-Méchain, N.~Barbier, N.~Picard, V.~Rossi,
 
 \bibitem{sobrino2004}
 J.~A. Sobrino, J.~C. Jiménez-Muñoz, and L.~Paolini, ``Land surface
-  temperature retrieval from landsat tm 5,'' \emph{Remote Sensing of
+  temperature retrieval from {Landsat} {TM} 5,'' \emph{Remote Sensing of
   Environment}, vol.~90, no.~4, pp. 434--440, 2004.
 
 \bibitem{jimenez2003}
@@ -94,15 +94,21 @@ J.~C. Jiménez-Muñoz and J.~A. Sobrino, ``A generalized single-channel method
   \emph{Journal of Geophysical Research: Atmospheres}, vol. 108, no. D22, 2003.
 
 \bibitem{yu2014}
-X.~Yu, X.~Guo, and Z.~Wu, ``Land surface temperature retrieval from landsat 8
-  tirs—comparison between radiative transfer equation-based method, split
+X.~Yu, X.~Guo, and Z.~Wu, ``Land surface temperature retrieval from {Landsat} 8
+  {TIRS}—comparison between radiative transfer equation-based method, split
   window algorithm and single channel method,'' \emph{Remote Sensing}, vol.~6,
   no.~10, pp. 9829--9852, 2014.
 
 \bibitem{avdan2016}
 U.~Avdan and G.~Jovanovska, ``Algorithm for automated mapping of land surface
-  temperature using landsat 8 satellite data,'' \emph{Journal of Sensors}, vol.
-  2016, pp. 1--8, 2016.
+  temperature using {Landsat} 8 satellite data,'' \emph{Journal of Sensors},
+  vol. 2016, pp. 1--8, 2016.
+
+\bibitem{ye2023}
+X.~Ye, R.~Liu, J.~Hui, and J.~Zhu, ``Land surface temperature estimation from
+  {Landsat-9} thermal infrared data using ensemble learning method considering
+  the physical radiance transfer process,'' \emph{Land}, vol.~12, no.~7, p.
+  1287, 2023.
 
 \bibitem{xu2008}
 H.~Xu, ``A new index for delineating built-up land features in satellite
@@ -123,13 +129,13 @@ Q.~Weng, D.~Lu, and J.~Schubring, ``Estimation of land surface
 \bibitem{yuan2007}
 F.~Yuan and M.~E. Bauer, ``Comparison of impervious surface area and normalized
   difference vegetation index as indicators of surface urban heat island
-  effects in landsat imagery,'' \emph{Remote Sensing of Environment}, vol. 106,
-  no.~3, pp. 375--386, 2007.
+  effects in {Landsat} imagery,'' \emph{Remote Sensing of Environment}, vol.
+  106, no.~3, pp. 375--386, 2007.
 
 \bibitem{imhoff2010}
 M.~L. Imhoff, P.~Zhang, R.~E. Wolfe, and L.~Bounoua, ``Remote sensing of the
-  urban heat island effect across biomes in the continental usa,'' \emph{Remote
-  Sensing of Environment}, vol. 114, no.~3, pp. 504--513, 2010.
+  urban heat island effect across biomes in the continental {USA},''
+  \emph{Remote Sensing of Environment}, vol. 114, no.~3, pp. 504--513, 2010.
 
 \bibitem{zhou2014}
 D.~Zhou, S.~Zhao, S.~Liu, L.~Zhang, and C.~Zhu, ``Surface urban heat island in
@@ -158,6 +164,11 @@ H.~Meyer and E.~Pebesma, ``Predicting into unknown space? estimating the area
   of applicability of spatial prediction models,'' \emph{Methods in Ecology and
   Evolution}, vol.~12, no.~9, pp. 1620--1633, 2021.
 
+\bibitem{tanoori2024}
+G.~Tanoori, A.~Soltani, and A.~Modiri, ``Machine learning for urban heat island
+  ({UHI}) analysis: Predicting land surface temperature ({LST}) in urban
+  environments,'' \emph{Urban Climate}, vol.~55, p. 101962, 2024.
+
 \bibitem{zaki2026}
 A.~Zaki, D.~D. Dewa, M.~Witkowski, P.~Przewoźna, P.~Matczak, D.~Zhao,
   Z.~Kurowska, I.~C. Ogbodo, R.~Routh, A.~B. Abayo, A.~Pramitasari, P.~D. Nusa,
@@ -168,7 +179,7 @@ A.~Zaki, D.~D. Dewa, M.~Witkowski, P.~Przewoźna, P.~Matczak, D.~Zhao,
 
 \bibitem{siddik2021}
 M.~A.~B. Siddik, A.~Shehabi, and L.~Marston, ``The environmental footprint of
-  data centers in the united states,'' \emph{Environmental Research Letters},
+  data centers in the {United States},'' \emph{Environmental Research Letters},
   vol.~16, no.~6, p. 064017, 2021.
 
 \bibitem{masanet2020}
@@ -179,5 +190,17 @@ E.~Masanet, A.~Shehabi, N.~Lei, S.~Smith, and J.~Koomey, ``Recalibrating global
 \bibitem{jones2018}
 N.~Jones, ``How to stop data centres from gobbling up the world’s
   electricity,'' \emph{Nature}, vol. 561, no. 7722, pp. 163--166, 2018.
+
+\bibitem{gorelick2017}
+N.~Gorelick, M.~Hancher, M.~Dixon, S.~Ilyushchenko, D.~Thau, and R.~Moore,
+  ``{Google Earth Engine}: Planetary-scale geospatial analysis for everyone,''
+  \emph{Remote Sensing of Environment}, vol. 202, pp. 18--27, 2017.
+
+\bibitem{foga2017}
+S.~Foga, P.~L. Scaramuzza, S.~Guo, Z.~Zhu, R.~D. Dilley, T.~Beckmann, G.~L.
+  Schmidt, J.~L. Dwyer, M.~Joseph~Hughes, and B.~Laue, ``Cloud detection
+  algorithm comparison and validation for operational {Landsat} data
+  products,'' \emph{Remote Sensing of Environment}, vol. 194, pp. 379--390,
+  2017.
 
 \end{thebibliography}
