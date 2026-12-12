@@ -1,5 +1,13 @@
 # Audit Kronologi dan Identitas Footprint Quincy
 
+## Perluasan batas timur, 12 Desember 2026
+
+Poligon analisis diperluas sekitar 127 m ke timur hingga bujur −119,82249°, mengikuti tepi area beraspal sebelum area peralatan. Fungsi parkir dan batas persil masih berupa asumsi. Luas geodesik WGS84 berubah dari 2,7847 menjadi 4,7632 ha. Gabungan anotasi atap seluas 1,5097 ha kini mencakup 31,70% area studi.
+
+![Tujuh citra NAIP dengan batas timur baru](../data/processed/quincy_scene_qa/quincy_naip_east.png)
+
+[NDVI baru](../data/processed/quincy_scene_qa/naip_east.csv) dihitung dari empat band pada tujuh ID citra NAIP yang sama dengan audit awal, menggunakan fungsi pembacaan, masking dan penggambaran di `tools/quincy_scene_qa.py`. Semua hasil Landsat, manifest, skor model dan audit di bawah ini memakai batas lama (bujur timur −119,82416667429618°). Untuk memperbaruinya, ekspor kedua tabel Quincy dengan `gee_scripts/03_common_lst_export.js`, lalu ulangi pemeriksaan cakupan dan semua evaluasi lintas lokasi dengan masukan baru.
+
 ## Audit tabel ekspor umum, 11 Desember 2026
 
 `tools/quincy_data_audit.py` memeriksa empat tabel tersimpan: ekspor zonal umum, manifest scene, seri legacy `h5_quincy2_timeseries.csv`, dan lintasan bangunan legacy. Dua puluh pemeriksaan struktur lolos. Audit ini hanya membaca tabel; ia tidak membaca citra, tidak mencocokkan persil atau izin, dan tidak menetapkan tanggal operasi.

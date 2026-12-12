@@ -1,5 +1,5 @@
 // Common Landsat protocol. Select one site and run both named Drive tasks.
-var SITE_ID = 'aws_pdx';
+var SITE_ID = 'h5_quincy2';
 var FIRST_YEAR = 2013;
 var LAST_YEAR = 2026;
 // The campus coordinate table below comes from dip_pipeline/config.py.
@@ -14,7 +14,7 @@ var SITE_GEOMETRIES = {
     ]
   },
   h5_quincy2: {
-    campus_bounds: [[-119.82651628939323, 47.24827861001804], [-119.82653774706534, 47.246902109174705], [-119.82416667429618, 47.24692395867382], [-119.82416667429618, 47.24835143975411], [-119.82651628939323, 47.24827861001804]],
+    campus_bounds: [[-119.82651628939323, 47.24827861001804], [-119.82653774706534, 47.246902109174705], [-119.82249, 47.24692395867382], [-119.82249, 47.24835143975411], [-119.82651628939323, 47.24827861001804]],
     buildings_multipolygon: [
       [[-119.82643067612527, 47.24811203106517], [-119.82642531170724, 47.24723806367303], [-119.82614636196969, 47.24725262991442], [-119.82617318405984, 47.24813388006522], [-119.82643067612527, 47.24811203106517]],
       [[-119.82614636196969, 47.24813023856584], [-119.8261302687156, 47.24725262991442], [-119.82581913246987, 47.24725262991442], [-119.8258244968879, 47.248126597066204], [-119.82614636196969, 47.24813023856584]],
@@ -124,8 +124,14 @@ Export.table.toDrive({collection: ee.FeatureCollection(manifests).flatten(),
   description: SITE_ID + '_scene_manifest', fileFormat: 'CSV',
   selectors: ['site_id', 'tahun', 'scene_id', 'date', 'campus_valid_fraction']});
 
-Map.centerObject(campus, 14);
-Map.addLayer(campus, {color: 'cyan'}, 'Digitized campus');
+Map.centerObject(campus, SITE_ID === 'h5_quincy2' ? 17 : 14);
+Map.setOptions('SATELLITE');
+function outline(region, color, label) {
+  var features = ee.FeatureCollection([ee.Feature(region)]);
+  Map.addLayer(features.style({color: color, fillColor: '00000000', width: 2}), {}, label);
+}
+outline(campus, '00e5ff', 'Digitized campus');
+outline(roofs, 'ff3b30', 'Roof annotations');
 if (SITE_ID === 'h5_quincy2') {
   var naip = ee.ImageCollection('USDA/NAIP/DOQQ').filterBounds(campus);
   [2015, 2016, 2017, 2019].forEach(function(year) {

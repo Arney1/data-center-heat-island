@@ -75,8 +75,8 @@ BUILDINGS_MULTIPOLYGON = [
 CAMPUS_H5_COORDS = [
     [-119.82651628939323, 47.24827861001804],
     [-119.82653774706534, 47.246902109174705],
-    [-119.82416667429618, 47.24692395867382],
-    [-119.82416667429618, 47.24835143975411],
+    [-119.82249, 47.24692395867382],
+    [-119.82249, 47.24835143975411],
     [-119.82651628939323, 47.24827861001804]
 ]
 
@@ -269,13 +269,13 @@ SITES = {
         "site_id": "h5_quincy2",
         "campus_name": "H5 Quincy II",
         "location": "Quincy, Grant County, Washington",
-        "campus_centroid": [-119.8253, 47.2476],
+        "campus_centroid": [-119.82449622, 47.24761354],
         "control_pair_centroid": [-119.8550, 47.2340],
         "campus_bounds": CAMPUS_H5_COORDS,
         "buildings_multipolygon": GEDUNG_H5_POLYGONS,
-        "campus_ha": 2.93,
-        "buildings_ha": 1.35,
-        "building_ratio_pct": 46.08,
+        "campus_ha": 4.7632,
+        "buildings_ha": 1.5097,
+        "building_ratio_pct": 31.70,
         "buffer_zones_m": {
             "zone_campus": 0,
             "zone_1": 500,

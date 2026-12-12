@@ -419,8 +419,8 @@
     "note": "NAIP NDVI is a supporting visual check, not a calibrated time series: acquisition dates differ in crop phenology, and the 2019-2023 tiles have a finer ground sample distance."
   },
   "figures": {
-    "naip_sequence": "/home/arney1/dev/courses/digital-image-processing/projects/tubes/data/processed/quincy_scene_qa/quincy_naip_sequence.png",
-    "landsat_transition": "/home/arney1/dev/courses/digital-image-processing/projects/tubes/data/processed/quincy_scene_qa/quincy_landsat_transition.png"
+    "naip_sequence": "data/processed/quincy_scene_qa/quincy_naip_sequence.png",
+    "landsat_transition": "data/processed/quincy_scene_qa/quincy_landsat_transition.png"
   },
   "interpretation": "The 2015 NAIP tile still shows crop rows inside the campus polygon and the 2017 tile shows the roof complex. The change therefore lies between 23 June 2015 and 18 July 2017; the 2016 Landsat break is inside that interval. This is not a verified construction or operating date."
 }

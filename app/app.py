@@ -252,6 +252,10 @@ def show_overview():
     st.caption("Canonical design: docs/RESEARCH_BLUEPRINT.md · Manuscript source: paper/main.typ")
 
 
+if site_id == "h5_quincy2" or page == "Research results":
+    st.info("Quincy: the study map includes the eastern paved area (4.76 ha total). "
+            "Saved Landsat series and model results use the earlier 2.78 ha boundary.")
+
 if page == "Research results":
     show_research_results()
 
