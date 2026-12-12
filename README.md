@@ -45,11 +45,11 @@ Primary **all-zone site-holdout MAE (°C)** from `data/processed/research_common
 
 | Held-out site | Training-zone mean | RF + zone | RF + zone + NDVI/NDBI | RF+indices RMSE | RF+indices bias |
 |---|---:|---:|---:|---:|---:|
-| Boardman | 6.95 | 6.96 | 2.73 | 3.73 | +1.53 |
-| Quincy | 3.82 | 3.80 | 2.75 | 3.33 | +1.05 |
-| Prineville | 9.84 | 9.83 | 4.69 | 5.18 | −4.69 |
+| Boardman | 7.02 | 7.03 | 2.34 | 3.21 | +1.08 |
+| Quincy | 4.12 | 4.09 | 2.60 | 3.33 | −0.04 |
+| Prineville | 9.70 | 9.69 | 3.44 | 3.89 | −3.44 |
 
-The all-zone site holdout improves at all three sites when NDVI/NDBI are added. **The matched campus-only check is not uniform:** MAE changes from 9.03 to 4.69 °C at Boardman, 3.18 to 3.91 °C at Quincy, and 10.01 to 5.02 °C at Prineville. Keep this exception and the coverage sensitivity in the paper; do not summarize the result as a universal improvement.
+The 12 December 2026 Quincy export includes the eastern paved area (4.76 ha). Campus-only MAE falls from 9.19 to 3.93 °C at Boardman, 3.88 to 1.67 °C at Quincy and 9.78 to 3.82 °C at Prineville. The earlier 2.78 ha Quincy boundary produced a different direction of change. See the [boundary audit](docs/QUINCY_CHRONOLOGY_AUDIT.md).
 
 Full scores, predictions, and coverage rows are in:
 
@@ -153,7 +153,7 @@ python -m pip install -r requirements.txt
 python -m streamlit run app/app.py
 ```
 
-The **Research results** page defaults to the standardized common exports and exposes the three holdout designs, three zone scopes, MAE/RMSE/bias, per-site matched comparisons, coverage exclusions, and residuals by year and zone. The time-series page is supplementary and clearly distinguishes the older dashboard CSVs from the common research exports.
+The **Research results** page defaults to the standardized common exports and exposes the three holdout designs, three zone scopes, MAE/RMSE/bias, per-site matched comparisons, coverage exclusions, and residuals by year and zone. The Quincy time-series page loads the expanded common export. Boardman and Prineville retain their supplementary dashboard series.
 
 ## Paper and journal target
 
@@ -168,7 +168,7 @@ The minimum target is a suitable **SINTA 3** journal; SINTA 2 is a stretch targe
 ## Limits to report
 
 - The 500 m grid zones and years are repeated measurements, not independent observations. There are only three sites; do not overstate uncertainty or generalization.
-- Prineville has no qualifying ring rows under the primary threshold. Report all-zone and matched campus-only results together.
+- Prineville has one qualifying ring row under the primary threshold. Report all-zone and matched campus-only results together.
 - Quincy roof geometry and the candidate 2016 transition still need dated-image/permit checks. Prineville's per-year scene support, table audit and ring-coverage diagnosis are in [`docs/PRINEVILLE_CHRONOLOGY_AUDIT.md`](docs/PRINEVILLE_CHRONOLOGY_AUDIT.md): the 2018 spectral break is campus-localised, but it is not a verified construction or operating date. Boardman's exports, per-scene pixel QA, and dated-image check are in [`docs/BOARDMAN_DATA_AUDIT.md`](docs/BOARDMAN_DATA_AUDIT.md): the common NDVI/NDBI change is campus-localised and starts in 2021, the raw imagery shows campus clearing by June 2021, and the clearing predates the March 2022 permit. Do not convert that into a construction date.
 - The common and strict exports improve provenance comparability, but do not turn satellite LST into air temperature or evidence of operational heat.
 

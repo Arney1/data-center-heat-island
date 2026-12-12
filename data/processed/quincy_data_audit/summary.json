@@ -3,22 +3,22 @@
   "audit_scope": "Saved CSV tables only: common zonal export, common scene manifest, legacy zonal series and legacy built-up trajectory. No Earth Engine access, no pixel inspection, no permit or construction record.",
   "inputs": {
     "zonal": {
-      "path": "/home/arney1/dev/courses/digital-image-processing/projects/tubes/data/processed/research_common_inputs/h5_quincy2_common_lst.csv",
+      "path": "data/processed/research_common_inputs/h5_quincy2_common_lst.csv",
       "rows": 84,
-      "sha256": "bb0cda51b626f8c8bf54fafea779f6109bcd2e90a21be960208d6bc9f7fa3660"
+      "sha256": "874bc0fa975061931c0ad4ddfa8ef40a702b9287bcaec6b0a39c17cd87fb4eae"
     },
     "scene_manifest": {
-      "path": "/home/arney1/dev/courses/digital-image-processing/projects/tubes/data/processed/research_common_inputs/h5_quincy2_scene_manifest.csv",
+      "path": "data/processed/research_common_inputs/h5_quincy2_scene_manifest.csv",
       "rows": 278,
-      "sha256": "a4782581b6200dc230214d3c6c89b6d3d883274701ec60e5a9f8162309b948b8"
+      "sha256": "8d5757e90626d04df30a4aa7fe4bc2d6e43552bd4507004a6f93d6279f67b526"
     },
     "legacy": {
-      "path": "/home/arney1/dev/courses/digital-image-processing/projects/tubes/data/processed/h5_quincy2_timeseries.csv",
+      "path": "data/processed/h5_quincy2_timeseries.csv",
       "rows": 84,
       "sha256": "2ba32738e348b3b19169a31bd1566ba35fd5d59f664da7f27cf46b587ed816b3"
     },
     "builtup": {
-      "path": "/home/arney1/dev/courses/digital-image-processing/projects/tubes/data/processed/h5_quincy2_builtup_expansion_trajectory.csv",
+      "path": "data/processed/h5_quincy2_builtup_expansion_trajectory.csv",
       "rows": 28,
       "sha256": "bab21b3eb79f317aaeb2aef4da47cd616443c70bf1962b4f1680dc880fa683c8"
     }
@@ -198,35 +198,35 @@
   },
   "shift": {
     "campus_ndvi_break_year": 2016,
-    "campus_ndvi_break_value": -0.6934546872643862,
+    "campus_ndvi_break_value": -0.7061542826015976,
     "campus_ndvi": {
-      "pre_mean": 0.8152867396365521,
-      "post_mean": 0.061835026499956994,
-      "change": -0.7534517131365951
+      "pre_mean": 0.8290037246330387,
+      "post_mean": 0.054667037798484606,
+      "change": -0.7743366868345541
     },
     "ring_ndvi": {
-      "pre_mean": 0.43914334844735065,
-      "post_mean": 0.3734944973171682,
-      "change": -0.06564885113018243
+      "pre_mean": 0.4371036146724368,
+      "post_mean": 0.37763814991772027,
+      "change": -0.059465464754716535
     },
-    "campus_to_ring_change_ratio": 11.476997695549793,
+    "campus_to_ring_change_ratio": 13.021620028171682,
     "localised": true,
     "campus_ndbi": {
-      "pre_mean": -0.4135721139986161,
-      "post_mean": 0.021583293401600534,
-      "change": 0.43515540740021663
+      "pre_mean": -0.42206386812131275,
+      "post_mean": 0.002562130396495542,
+      "change": 0.4246259985178083
     },
     "campus_lst": {
-      "pre_mean": 33.793273611965304,
-      "post_mean": 43.668522488838036,
-      "change": 9.875248876872732
+      "pre_mean": 32.75861303471831,
+      "post_mean": 44.32066954985364,
+      "change": 11.562056515135332
     },
     "ring_lst": {
-      "pre_mean": 39.357408828201066,
-      "post_mean": 39.727293890024086,
-      "change": 0.3698850618230196
+      "pre_mean": 39.38942084672967,
+      "post_mean": 39.5827980839375,
+      "change": 0.19337723720782662
     },
-    "campus_ndvi_ndbi_pearson_r": -0.9987183936627566,
+    "campus_ndvi_ndbi_pearson_r": -0.998127103857285,
     "legacy_campus_ndvi": {
       "pre_mean": 0.7927932255161876,
       "post_mean": 0.05350907644305617,
@@ -244,35 +244,35 @@
     "rows_merged": 84,
     "metrics": {
       "LST": {
-        "pearson_r": 0.9961330417876747,
-        "mean_absolute_difference": 0.31511319516149283,
-        "maximum_absolute_difference": 1.7483690030463386,
-        "common_mean": 40.583702268855404,
+        "pearson_r": 0.9860319547387626,
+        "mean_absolute_difference": 0.7863689803024854,
+        "maximum_absolute_difference": 3.5874362345080577,
+        "common_mean": 40.66865397607097,
         "legacy_mean": 40.52328446705922
       },
       "NDVI": {
-        "pearson_r": 0.9988166943717615,
-        "mean_absolute_difference": 0.009635643843842563,
-        "maximum_absolute_difference": 0.0377542984557534,
-        "common_mean": 0.3076397168490646,
+        "pearson_r": 0.9981133647901821,
+        "mean_absolute_difference": 0.010740141830804609,
+        "maximum_absolute_difference": 0.0708706831294551,
+        "common_mean": 0.3081115586059012,
         "legacy_mean": 0.305690998894354
       },
       "NDBI": {
-        "pearson_r": 0.9991195005967529,
-        "mean_absolute_difference": 0.004615984482900815,
-        "maximum_absolute_difference": 0.02531956322224932,
-        "common_mean": -0.11124682847196912,
+        "pearson_r": 0.9932252506266692,
+        "mean_absolute_difference": 0.015152839888664423,
+        "maximum_absolute_difference": 0.04728873568580716,
+        "common_mean": -0.11998523307522976,
         "legacy_mean": -0.10803433036457585
       },
       "EMIS": {
-        "pearson_r": 0.9800938418387742,
-        "mean_absolute_difference": 0.0006563786345806536,
-        "maximum_absolute_difference": 0.003296228793713163,
-        "common_mean": 0.9719352251067206,
+        "pearson_r": 0.9441933656610704,
+        "mean_absolute_difference": 0.0012692729330602798,
+        "maximum_absolute_difference": 0.005995772047248438,
+        "common_mean": 0.9726511482025848,
         "legacy_mean": 0.9714348635941802
       }
     },
-    "note": "The legacy Quincy series is numerically almost identical to the common export, so it is a duplicated/derived series rather than an independent second measurement."
+    "note": "The legacy series uses the smaller campus. Differences include boundary changes."
   },
   "builtup_trajectory": {
     "years": [
@@ -317,18 +317,18 @@
   },
   "findings": [
     "The common export is complete: 84/84 zone-years, 14 years and 6 zones.",
-    "Campus NDVI drops most sharply in 2016 (-0.693 year over year): campus change -0.753 versus ring change -0.066 (ratio 11.5x).",
+    "Campus NDVI drops most sharply in 2016 (-0.706 year over year): campus change -0.774 versus ring change -0.059 (ratio 13.0x).",
     "Campus NDBI jumps in the same year and moves with NDVI in the opposite direction (r=-1.00), as expected when irrigated vegetation is replaced by built surfaces.",
-    "Campus LST rises from 33.8 °C (2013-2015) to 43.7 °C (2017-2026), a change of +9.9 °C, while the ring change is +0.4 °C.",
+    "Campus LST rises from 32.8 °C (2013-2015) to 44.3 °C (2017-2026), a change of +11.6 °C, while the ring change is +0.2 °C.",
     "All 84 zone-years pass both the primary and the strict coverage rules; Quincy has no ring exclusions.",
-    "The legacy Quincy series is nearly identical to the common export (NDVI MAE 0.010, r=0.999; LST MAE 0.32 C, r=0.996). It is a duplicated/derived series, not independent confirmation.",
+    "The legacy and expanded campus exports differ (NDVI MAE 0.011, r=0.998; LST MAE 0.79 C, r=0.986). Both use Landsat observations.",
     "The legacy built-up trajectory steps from 0 ha to 1.39 ha in 2016, consistent with the spectral break, but it is a derived product and not a construction date.",
     "The 2016 spectral break is a candidate physical transition, not a verified construction or operating date. The saved record has no parcel-level footprint match, permit sequence, or operation date."
   ],
   "limits": [
     "Zone-years are repeated measurements, not independent observations.",
     "valid_fraction is a composite property, not a per-scene guarantee.",
-    "The legacy CSV and built-up trajectory are derived near-duplicates, not independent datasets.",
+    "Legacy summaries refer to the earlier study boundary.",
     "No dated image review, parcel match, permit check, or construction record was performed here.",
     "A localised spectral change is consistent with development but does not prove a construction or operating date."
   ]

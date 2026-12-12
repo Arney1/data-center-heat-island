@@ -304,9 +304,7 @@ def reconciliation(zonal: pd.DataFrame, legacy: pd.DataFrame) -> dict[str, Any]:
         "rows_merged": int(len(merged)),
         "metrics": metrics,
         "note": (
-            "The legacy Quincy series is numerically almost identical to the "
-            "common export, so it is a duplicated/derived series rather than an "
-            "independent second measurement."
+            "The legacy series uses the smaller campus. Differences include boundary changes."
         ),
     }
 
@@ -378,10 +376,10 @@ def build_report(
             "strict coverage rules; Quincy has no ring exclusions."
         ),
         (
-            f"The legacy Quincy series is nearly identical to the common export "
+            f"The legacy and expanded campus exports differ "
             f"(NDVI MAE {ndvi['mean_absolute_difference']:.3f}, r={ndvi['pearson_r']:.3f}; "
             f"LST MAE {lst['mean_absolute_difference']:.2f} C, r={lst['pearson_r']:.3f}). "
-            "It is a duplicated/derived series, not independent confirmation."
+            "Both use Landsat observations."
         ),
         (
             f"The legacy built-up trajectory steps from 0 ha to "
@@ -422,7 +420,7 @@ def build_report(
         "limits": [
             "Zone-years are repeated measurements, not independent observations.",
             "valid_fraction is a composite property, not a per-scene guarantee.",
-            "The legacy CSV and built-up trajectory are derived near-duplicates, not independent datasets.",
+            "Legacy summaries refer to the earlier study boundary.",
             "No dated image review, parcel match, permit check, or construction record was performed here.",
             "A localised spectral change is consistent with development but does not prove a construction or operating date.",
         ],

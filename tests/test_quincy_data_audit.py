@@ -45,11 +45,11 @@ class QuincyAuditTests(unittest.TestCase):
         self.assertEqual(coverage["ring_valid_fraction_min"], 1.0)
         self.assertEqual(coverage["failing_rows"], [])
 
-    def test_legacy_is_a_duplicate_not_an_independent_series(self):
+    def test_legacy_differs_from_expanded_boundary(self):
         metrics = self.report["legacy_reconciliation"]["metrics"]
         self.assertGreater(metrics["NDVI"]["pearson_r"], 0.99)
-        self.assertLess(metrics["NDVI"]["mean_absolute_difference"], 0.01)
-        self.assertLess(metrics["LST"]["mean_absolute_difference"], 0.5)
+        self.assertAlmostEqual(metrics["NDVI"]["mean_absolute_difference"], 0.011, places=3)
+        self.assertAlmostEqual(metrics["LST"]["mean_absolute_difference"], 0.79, places=2)
 
     def test_builtup_trajectory_steps_in_2016(self):
         builtup = self.report["builtup_trajectory"]
@@ -62,7 +62,7 @@ class QuincyAuditTests(unittest.TestCase):
         self.assertEqual(len(yearly), 14)
         self.assertEqual(len(support), 14)
         self.assertEqual(int(support.n_scenes.sum()), 278)
-        self.assertEqual(int(support.n_clean_scenes.sum()), 159)
+        self.assertEqual(int(support.n_clean_scenes.sum()), 160)
 
     def test_campus_lst_rise_is_anomalous_vs_rings(self):
         shift = self.report["shift"]

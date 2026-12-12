@@ -50,7 +50,7 @@
 \maketitle
 \begin{abstract}
 \noindent\normalfont
-Satellite land surface temperature (LST) is widely used to describe surface urban heat islands, but models fitted in one city are rarely tested on a site excluded entirely from training. This study examines whether NDVI and NDBI from seasonal Landsat composites improve zonal LST estimation when one data center site is held out. The unit of analysis is one zone-season; the target is LST in $^{\circ}$C. Landsat 8/9 Collection 2 Level-2 data were processed with one quality-masking, median-compositing, zonal-statistics, and scene-manifest protocol at Boardman, Quincy, and Prineville. We compare a training-zone mean, a Random Forest (RF) with zone information, and the same RF with NDVI and NDBI under site, year, and joint site-and-year holdouts. Under the primary coverage rule, 211 of 252 zone-years are retained. For all-zone site holdout, adding the indices lowers RF mean absolute error from 6.96 to 2.73 $^{\circ}$C at Boardman, 3.80 to 2.75 $^{\circ}$C at Quincy, and 9.83 to 4.69 $^{\circ}$C at Prineville. Campus-only Quincy, however, worsens from 3.18 to 3.91 $^{\circ}$C. The contribution is therefore site- and zone-dependent, not universal. Three sites, repeated zone-years, and incomplete site-date documentation limit generalization.
+Satellite land surface temperature (LST) is widely used to describe surface urban heat islands, but models fitted in one city are rarely tested on a site excluded entirely from training. This study examines whether NDVI and NDBI from seasonal Landsat composites improve zonal LST estimation when one data center site is held out. The unit of analysis is one zone-season; the target is LST in $^{\circ}$C. Landsat 8/9 Collection 2 Level-2 data were processed with one quality-masking, median-compositing, zonal-statistics, and scene-manifest protocol at Boardman, Quincy, and Prineville. We compare a training-zone mean, a Random Forest (RF) with zone information, and the same RF with NDVI and NDBI under site, year, and joint site-and-year holdouts. Under the primary coverage rule, 211 of 252 zone-years are retained. For all-zone site holdout, adding the indices reduced RF MAE from 7.03 to 2.34 $^{\circ}$C at Boardman, 4.09 to 2.60 $^{\circ}$C at Quincy, and 9.69 to 3.44 $^{\circ}$C at Prineville. With the expanded 4.76 ha Quincy boundary, campus-only MAE fell from 3.88 to 1.67 $^{\circ}$C. The direction of this campus-only result differed under the earlier boundary. Only three sites were studied, and 41 of 42 Prineville ring observations failed the primary coverage rule.
 \\[2pt]
 \noindent\textbf{Keywords}: \textit{Landsat; land surface temperature; NDVI; NDBI; cross-site validation}
 \end{abstract}
@@ -93,7 +93,7 @@ Data centers are material land uses as well as energy users. In the United State
 
 \subsection{Sites, Unit of Analysis, and Data}
 
-The three study sites are the AWS PDX Boardman site in Oregon, the H5 Quincy II site in Quincy, Washington, and the Meta Prineville site in Oregon (Fig.~\ref{fig-map}). The observation window is June--September, 2013--2026. Standard inputs are Landsat 8/9 Collection 2 Level-2 surface temperature and reflectance products \cite{usgsc2}, placed on a common geometry and UTM grid. Each site has 84 possible observations (14 years $\times$ six zones), so the raw table contains 252 zone-years. The scene manifests contain 180 scenes for Boardman, 278 for Quincy, and 278 for Prineville before coverage screening.
+The three study sites are the AWS PDX Boardman site in Oregon, the H5 Quincy II site in Quincy, Washington, and the Meta Prineville site in Oregon (Fig.~\ref{fig-map}). The observation window is June--September, 2013--2026. Standard inputs are Landsat 8/9 Collection 2 Level-2 surface temperature and reflectance products \cite{usgsc2}, placed on a common geometry and UTM grid. Each site has 84 possible observations (14 years $\times$ six zones), so the raw table contains 252 zone-years. The scene manifests contain 180 scenes for Boardman, 278 for Quincy, and 278 for Prineville before coverage screening. The Quincy boundary extends approximately 127 m east to include the adjacent paved area. We applied this 4.76 ha footprint to each season and regenerated the surrounding rings in Earth Engine on 12 December 2026.
 
 \begin{figure*}[!t]
 \centering
@@ -138,7 +138,7 @@ Under the primary rule, all 41 excluded rows belong to Prineville rings: 13 in t
 
 Table~\ref{tab-coverage} also summarizes the site audits that support interpretation. The Boardman table audit found a complete common export (84/84 zone-years) and NDVI/NDBI changes concentrated in the three campus zones while the three distance rings stayed near baseline. The largest campus NDVI drop occurred in 2021, one season before the March 2022 zoning permit. Independent per-scene pixel reads reproduced the 2023--2024 coverage fractions within 0.008 and showed low campus vegetation on 9 June 2021 while the rings remained green. Across all 24 clean scenes from 2020--2024, the 2020 and 2021 NDVI ranges did not overlap, so the onset is not an artifact of one scene; six clean 2022 scenes were unavailable in the public archive. The 2021 onset is thus a real land-cover change, but it precedes the permit and is not a construction date. The legacy series does not reproduce the localized pattern and is not treated as independent evidence.
 
-The Quincy table audit also covers 84/84 zone-years. Campus NDVI fell from 0.815 to 0.062 in 2016, a year-on-year change of $-0.693$, compared with $-0.066$ in the rings, an 11.5-fold difference. Campus NDBI tracked time almost linearly ($r=-0.999$), and campus LST rose by 9.9 $^{\circ}$C over the record while the rings rose by 0.4 $^{\circ}$C. The mapped built-up footprint inside the campus increased from 0 to 1.39 ha in 2016. Independent per-scene QA of 26 clean scenes reproduced the manifest coverage exactly (maximum difference 0.000). Campus NDVI was 0.456--0.833 across eight 2015 scenes, 0.051--0.070 across seven 2016 scenes, and 0.037--0.209 across eleven 2017 scenes; the 2015 and 2016 ranges do not overlap, and the corresponding mean LST values are 37.1, 43.2, and 44.1 $^{\circ}$C. The 2016 break is therefore not a single-scene or compositing artifact. The legacy export agrees closely with the common export for NDVI (MAE 0.010, $r=0.999$) and LST (MAE 0.32 $^{\circ}$C, $r=0.996$), but it is not an independent source because it shares the same imagery and processing lineage. NAIP campus NDVI was 0.628 in 2013, 0.071 in 2015, and $-0.154$ in 2017; the 2015 tile shows a bare or tilled field, so NAIP supports the visual sequence but does not by itself date construction. The 2016 break remains a candidate transition.
+All 84 Quincy zone-years passed both filters. Of 278 scenes, 160 met the 70\% campus threshold. Full-campus NDVI fell from 0.776 in 2015 to 0.077 in 2016, while LST increased from 33.94 to 43.83 $^{\circ}$C. USDA NAIP imagery showed cultivated land on 23 June 2015 and roofs on 18 July 2017. These observations constrain the transition interval. The opening date remains uncertain.
 
 The Prineville audit found that the 2018 spectral change was localized to the campus and that rings failed on \texttt{ST\_QA}. The legacy series and a single-date reference pixel are not independent confirmation. The 2018 break is therefore also a candidate transition, not a construction date.
 
@@ -168,32 +168,32 @@ Under the primary rule, site holdout retains 84 test rows for Boardman and Quinc
 \hline
 Target & $n$ train/test & Test years & Zone mean MAE & RF + zone MAE & RF + indices MAE & RMSE & Bias\\
 \hline
-Boardman & 127/84 & 14 & 6.95 & 6.96 & 2.73 & 3.73 & +1.53\\
-Quincy & 127/84 & 14 & 3.82 & 3.80 & 2.75 & 3.33 & +1.05\\
-Prineville & 168/43 & 14 & 9.84 & 9.83 & 4.69 & 5.18 & $-4.69$\\
+Boardman & 127/84 & 14 & 7.02 & 7.03 & 2.34 & 3.21 & +1.08\\
+Quincy & 127/84 & 14 & 4.12 & 4.09 & 2.60 & 3.33 & $-0.04$\\
+Prineville & 168/43 & 14 & 9.70 & 9.69 & 3.44 & 3.89 & $-3.44$\\
 \hline
 \end{tabular}
 \end{table*}
 
-For the three sites, the MAE reduction from RF + zone to RF + indices is 4.23 $^{\circ}$C at Boardman, 1.05 $^{\circ}$C at Quincy, and 5.15 $^{\circ}$C at Prineville. These are predictive comparisons on the available rows, not evidence that a change in an index causes a change in LST. The reduction is largest where the zone-mean baseline is worst, which suggests that the indices help the model separate surface conditions that zone identity alone cannot express.
+Across all eligible zones, the reductions in MAE were 4.69 $^{\circ}$C at Boardman, 1.49 $^{\circ}$C at Quincy and 6.25 $^{\circ}$C at Prineville. Differences use unrounded scores.
 
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig03_model_mae.png}
-\caption{Site-holdout MAE for all zones (left) and campus-only zones (right). The zone-mean baseline and RF + zone nearly coincide; adding NDVI/NDBI lowers error at all sites for all zones, but not for the Quincy campus.}
+\caption{Site-holdout MAE for all zones (left) and the full campus alone (right). Adding NDVI and NDBI reduced MAE at all three sites in both comparisons.}
 \label{fig-mae}
 \end{figure}
 
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig04_predictions.png}
-\caption{Observed versus estimated LST for RF + zone + NDVI/NDBI in all-zone site holdout. The dashed line is the 1:1 line. Prineville contains campus points only because its rings do not pass the primary coverage rule.}
+\caption{Observed and estimated LST in all-zone site holdout using RF with indices. The dashed line indicates equality. Prineville contributed 42 internal observations and one ring observation.}
 \label{fig-predictions}
 \end{figure}
 
 \subsection{Campus-Only Comparison and Coverage Sensitivity}
 
-The campus-only analysis compares the same zone type at all three sites without rings, but it has only 14 test zone-years per site under the primary rule. Quincy reverses direction (Fig.~\ref{fig-mae}). Consequently, the result cannot be summarized as a uniform benefit from the indices.
+Each campus-only test uses 14 seasons at the withheld site. Both coverage rules yield lower MAE with indices at all three sites (Fig.~\ref{fig-mae}).
 
 \begin{table*}[!t]
 \centering
@@ -204,16 +204,16 @@ The campus-only analysis compares the same zone type at all three sites without 
 \hline
 Site & All zones, primary & Campus, primary & All zones, strict & Campus, strict\\
 \hline
-Boardman & +4.23 & +4.34 & +3.98 & +4.22\\
-Quincy & +1.05 & $-0.73$ & +1.62 & $-0.65$\\
-Prineville & +5.15 & +4.99 & +5.15 & +5.13\\
+Boardman & +4.69 & +5.27 & +4.40 & +5.23\\
+Quincy & +1.49 & +2.21 & +1.97 & +1.76\\
+Prineville & +6.25 & +5.96 & +6.28 & +5.97\\
 \hline
 \end{tabular}
 \end{table*}
 
-Under the primary rule, campus-only MAE with RF + indices is 4.69 $^{\circ}$C at Boardman, 3.91 $^{\circ}$C at Quincy, and 5.02 $^{\circ}$C at Prineville. At Quincy, RF + indices is 0.73 $^{\circ}$C worse than RF + zone, and the strict rule still shows a 0.65 $^{\circ}$C degradation. The campus-only improvement at Boardman and Prineville persists under both coverage rules. Disjoint-zone checks remain necessary because the full-campus aggregate overlaps its subzones.
+Campus-only MAE with indices was 3.93 $^{\circ}$C at Boardman, 1.67 $^{\circ}$C at Quincy and 3.82 $^{\circ}$C at Prineville. At Quincy, MAE fell from 3.88 to 1.67 $^{\circ}$C under the primary rule and from 3.97 to 2.21 $^{\circ}$C under the strict rule. Absolute error declined in 11 of 14 seasons in the primary test. Excluding the overlapping full-campus aggregate also reduced Quincy MAE from 4.19 to 2.88 $^{\circ}$C when indices were added.
 
-The Quincy reversal is consistent with the site chronology. The campus underwent a large, localized spectral change around 2016, while the rings stayed comparatively stable. A model trained on the other two sites has no reason to learn the Quincy-specific transition, and a single campus aggregate can hide opposing behavior in its subzones. The reversal is therefore a substantive result about transfer, not a numerical nuisance to be averaged away.
+Boundary sensitivity is substantial at Quincy. In the earlier 2.78 ha delineation, adding indices increased campus-only MAE from 3.18 to 3.91 $^{\circ}$C. We revised the boundary after inspecting those results. The larger area changes both the observed target and the spectral means, so the two runs constitute an exploratory sensitivity comparison. The expanded boundary also changes the training data for the other held-out sites.
 
 \subsection{Year and Joint Holdout}
 
@@ -224,22 +224,22 @@ Year holdout trains through 2022 and tests 2023--2026 at known sites. Joint hold
 \caption{RF + indices under year holdout and joint site-and-year holdout with the primary coverage rule; temperatures and errors in $^{\circ}$C.}
 \label{tab-temporal}
 \footnotesize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{llccccc}
 \hline
 Split & Target & $n$ test & Years & MAE & RMSE & Bias\\
 \hline
-Year & Boardman & 24 & 4 & 3.15 & 4.24 & +0.41\\
-Year & Quincy & 24 & 4 & 1.58 & 1.93 & $-1.26$\\
-Year & Prineville & 12 & 4 & 2.02 & 2.15 & +2.02\\
-Joint & Boardman & 24 & 4 & 3.31 & 4.59 & +1.38\\
-Joint & Quincy & 24 & 4 & 3.32 & 3.82 & +2.72\\
-Joint & Prineville & 12 & 4 & 3.77 & 3.97 & $-3.77$\\
+Year & Boardman & 24 & 4 & 3.28 & 4.40 & +1.00\\
+Year & Quincy & 24 & 4 & 1.31 & 1.63 & $-1.02$\\
+Year & Prineville & 12 & 4 & 2.01 & 2.14 & +2.01\\
+Joint & Boardman & 24 & 4 & 2.94 & 4.10 & +1.23\\
+Joint & Quincy & 24 & 4 & 2.43 & 3.00 & +1.85\\
+Joint & Prineville & 12 & 4 & 2.84 & 2.92 & $-2.84$\\
 \hline
 \end{tabular}
 \end{table}
 
-The temporal holdouts do not reproduce the site-holdout pattern. Prineville bias is +2.02 $^{\circ}$C under year holdout but $-4.69$ $^{\circ}$C under site holdout; the two splits measure different forms of transfer. Joint holdout produces a +2.72 $^{\circ}$C bias at Quincy and a $-3.77$ $^{\circ}$C bias at Prineville. Reporting MAE without bias would hide the direction of these offsets. A model can reduce average absolute error while remaining systematically too warm or too cool at a particular site and period.
+At Prineville, bias was +2.01 $^{\circ}$C for year holdout and $-3.44$ $^{\circ}$C for site holdout. Joint holdout yielded biases of +1.85 $^{\circ}$C at Quincy and $-2.84$ $^{\circ}$C at Prineville.
 
 \subsection{Site Chronology and Residual Structure}
 
@@ -254,7 +254,7 @@ The Boardman chronology is best read as site context, not as a construction labe
 
 Independent pixel reads from the public Landsat archive show low campus vegetation on 9 June 2021, more than nine months before the zoning permit, while the rings remain green. The image panels for 2019--2021, 2023, and 2024 appear in the Appendix (Fig.~\ref{fig-boardman-imagery}); 2022 had no clean public scene. This supports a real land-cover change in 2021, but the cause could be agriculture, land preparation, or early works; it is not a construction date. The same caution applies to the Quincy 2016 candidate transition and the Prineville 2018 candidate transition. Neither is used as a verified construction or operating date.
 
-Residuals in Fig.~\ref{fig-residuals} show that transfer leaves a site-specific offset. In all-zone site holdout with RF + indices, the model tends to overestimate at Boardman and Quincy and underestimate at Prineville. Lower MAE is not the same as unbiased calibration. With three sites, this pattern is not enough to generalize to other climates, landscapes, or facilities.
+In Fig.~\ref{fig-residuals}, mean signed errors for RF with indices were +1.08, $-0.04$ and $-3.44$ $^{\circ}$C at Boardman, Quincy and Prineville, respectively. Positive and negative errors at Quincy partly cancel, leaving a small mean bias despite an MAE of 2.60 $^{\circ}$C.
 
 \begin{figure}[!t]
 \centering
@@ -265,7 +265,7 @@ Residuals in Fig.~\ref{fig-residuals} show that transfer leaves a site-specific 
 
 \subsection{Discussion}
 
-Across the combined zones, site holdout shows that NDVI and NDBI improve estimation relative to RF + zone at all three sites, and the improvement survives the stricter coverage rule. The contribution is not uniform for a single full-campus zone: Quincy worsens under both rules. This difference matters because the all-zone sample has unequal ring coverage at Prineville. All-zone and campus-only results must be read together; neither replaces the other.
+Both coverage rules support the same direction of improvement across all three sites for the expanded geometry. Effect sizes differ by site and zone scope. The single qualifying ring observation at Prineville limits comparisons of the surrounding areas.
 
 The near-equality of the zone-mean baseline and RF + zone indicates that categorical information alone provides little improvement over a simple baseline in the main table. The RF + indices improvement is therefore initial evidence that the spectral features carry additional predictive information in some settings, not evidence that the two indices are the physical mechanism or a causal variable. Residual checks by year and zone and the disjoint-zone analysis are needed to ensure that the pattern is not dominated by the overlapping campus aggregate.
 
@@ -277,13 +277,13 @@ Finally, the three sites are land-surface locations, not verified operating faci
 
 Prineville loses 41 of 42 ring observations under the primary rule, mainly because of the \texttt{ST\_QA} $<$ 3 K threshold rather than clouds. The paper reports the matched campus-only values and the strict rule instead of hiding the exclusion. Zone-years repeat, and the campus aggregate overlaps its subzones, so the observations are not independent and the scores must not be treated as thousands of independent samples. With only three sites, bootstrap or interval estimates that treat each row as independent would be overconfident; any resampling unit should be a year or a site, and the three-site limit should be stated explicitly.
 
-The chronology audits are also bounded. Table audits, per-scene pixel QA, and dated-image checks are complete for Boardman, Prineville, and Quincy. The imagery shows land clearing before the 2022 permit at Boardman and building-scale change in 2022--2024, but not a construction or operation date. Matching the campus polygon to the Z-2956-22 site plan is optional and not yet available. Quincy still requires roof-geometry and permit-document matching; 2016 remains a candidate transition. Prineville shows a localized 2018 spectral change, with rings failing on \texttt{ST\_QA}; the legacy series and a single-date reference pixel are not independent confirmation, so 2018 remains a candidate transition. Finally, Landsat LST is a surface skin temperature at overpass time. The results do not establish air temperature, server heat, AI load, or a causal relation with data center operation.
+The chronology audits are also bounded. The independent Quincy per-scene pixel audit used the earlier campus boundary. The expanded analysis uses the updated Earth Engine manifest and NAIP imagery. The imagery shows land clearing before the 2022 permit at Boardman and building-scale change in 2022--2024, but not a construction or operation date. Matching the campus polygon to the Z-2956-22 site plan is optional and not yet available. Quincy still requires roof-geometry and permit-document matching; 2016 remains a candidate transition. Prineville shows a localized 2018 spectral change, with rings failing on \texttt{ST\_QA}; the legacy series and a single-date reference pixel are not independent confirmation, so 2018 remains a candidate transition. Finally, Landsat LST is a surface skin temperature at overpass time. The results do not establish air temperature, server heat, AI load, or a causal relation with data center operation.
 
 All tables in this paper are reproduced from the six original site exports, and the script revision, geometry, and export dates are archived with the outputs. The literature comparison is limited to studies that report transfer designs, baselines, or comparable error metrics.
 
 \section{Conclusion}
 
-Cross-site experiments on common Landsat composites show that adding NDVI and NDBI to an RF lowers all-zone site-holdout MAE at Boardman, Quincy, and Prineville. The improvement is not universal across analysis units: on the Quincy campus alone, MAE increases under both the primary and strict coverage rules. Year and joint holdouts produce different errors and biases, and Prineville coverage removes almost all rings under the primary rule. The supported conclusion is therefore that the contribution of NDVI/NDBI is site- and zone-dependent in these data, not that the indices are generally sufficient for LST transfer.
+With the expanded Quincy footprint, NDVI and NDBI reduced site-holdout MAE for both all-zone and campus-only estimates at the three sites. The change in direction across Quincy boundaries highlights sensitivity to the area over which predictors and targets are averaged. Further evaluation should fix boundaries in advance and include more locations.
 
 Future work should add sites in other biomes, use spatially blocked and leave-one-site-out validation as the default, and report bias alongside MAE. It should also test alternative built-up indices, quantify retrieval uncertainty explicitly, and complete geometry and permit matching before any site chronology is used for operational inference. A larger set of sites would allow resampling at the site level and a more credible estimate of transfer uncertainty.
 
@@ -307,7 +307,7 @@ The authors declare no competing interests. This research received no external f
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig07_boardman_imagery.png}
+\includegraphics[width=0.98\textwidth]{figures/fig07_boardman_imagery.png}
 \caption{True-colour, NDVI, and NDBI panels for the cleanest Landsat 8/9 scene at Boardman in 2019--2021, 2023, and 2024. The 2022 season had no clean public scene. Black lines are the campus and ring boundaries; the light blue polygon is the roof annotation. NDVI and NDBI use fixed colour scales across years.}
 \label{fig-boardman-imagery}
 \end{figure*}

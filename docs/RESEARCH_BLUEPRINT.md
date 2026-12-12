@@ -52,11 +52,11 @@ On 4 December 2026, two Earth Engine Drive jobs exported the common zonal table 
 
 | Site held out | Zone-years retained | Site-only MAE, RF without indices → RF with indices | Campus-only site holdout MAE, same comparison |
 |---|---:|---:|---:|
-| Boardman | 84/84 | 6.96 → 2.73 °C | 9.03 → 4.69 °C |
-| Quincy | 84/84 | 3.80 → 2.75 °C | 3.18 → 3.91 °C |
-| Prineville | 43/84 | 9.83 → 4.69 °C | 10.01 → 5.02 °C |
+| Boardman | 84/84 | 7.03 → 2.34 °C | 9.19 → 3.93 °C |
+| Quincy | 84/84 | 4.09 → 2.60 °C | 3.88 → 1.67 °C |
+| Prineville | 43/84 | 9.69 → 3.44 °C | 9.78 → 3.82 °C |
 
-The main and stricter runs retain 211 and 201 of 252 zone-years, respectively. The all-zone site holdout improves at all three sites under either coverage rule. Boardman and Prineville also improve with the campus-only comparison. Quincy reverses in the campus-only comparison under both rules. At Prineville, all 41 primary exclusions are distance-ring observations. The 500 m–1 km and 1–2 km rings have no qualifying year at the primary threshold, so report the all-zone and campus-only figures together. The result supports a site- and zone-dependent interpretation of transfer.
+On 12 December 2026 we replaced both Quincy exports using the 4.76 ha geometry from commit d442a5c and reran all splits for all sites. Primary and strict filters retained 211 and 201 rows. All three sites improved under both rules for all-zone and campus-only transfer. Quincy campus-only MAE had increased with indices on the earlier 2.78 ha footprint. Treat this post hoc boundary comparison as exploratory. All 41 primary exclusions were Prineville ring observations.
 
 The input-level coverage, full score tables and held-out estimates are in `data/processed/research_common_run/` and `data/processed/research_common_strict/`. Keep the all-zone results and the matched-zone check together when comparing this experiment with prior studies.
 

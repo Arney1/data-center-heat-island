@@ -9,6 +9,8 @@ METRICS = ("LST", "LSTanom", "NDVI", "NDBI", "EMIS")
 
 def load_zonal_timeseries(source, expected_site_id):
     frame = pd.read_csv(source)
+    if "valid_fraction" in frame and "LSTanom" not in frame:
+        frame["LSTanom"] = np.nan
     missing = {"tahun", "zona", *METRICS} - set(frame.columns)
     if missing:
         raise ValueError("Kolom belum lengkap: " + ", ".join(sorted(missing)))

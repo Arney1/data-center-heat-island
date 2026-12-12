@@ -6,7 +6,11 @@ Poligon analisis diperluas sekitar 127 m ke timur hingga bujur −119,82249°, m
 
 ![Tujuh citra NAIP dengan batas timur baru](../data/processed/quincy_scene_qa/quincy_naip_east.png)
 
-[NDVI baru](../data/processed/quincy_scene_qa/naip_east.csv) dihitung dari empat band pada tujuh ID citra NAIP yang sama dengan audit awal, menggunakan fungsi pembacaan, masking dan penggambaran di `tools/quincy_scene_qa.py`. Semua hasil Landsat, manifest, skor model dan audit di bawah ini memakai batas lama (bujur timur −119,82416667429618°). Untuk memperbaruinya, ekspor kedua tabel Quincy dengan `gee_scripts/03_common_lst_export.js`, lalu ulangi pemeriksaan cakupan dan semua evaluasi lintas lokasi dengan masukan baru.
+Ekspor GEE pada 12 Desember 2026 memakai skrip quincy-east-common-lst.js (versi lokal d442a5c). Sebanyak 160 dari 278 citra memenuhi ambang kampus dan seluruh 84 zona-tahun lolos kedua aturan. NDVI kampus penuh turun dari 0,776 pada 2015 menjadi 0,077 pada 2016. [NDVI NAIP](../data/processed/quincy_scene_qa/naip_east.csv) dihitung terpisah.
+
+Pada pengujian lintas lokasi, MAE turun dari 4,09 ke 2,60 °C untuk semua zona dan dari 3,88 ke 1,67 °C untuk kampus penuh. Pada aturan ketat, MAE kampus turun dari 3,97 ke 2,21 °C. [Kesalahan absolut tahunan](quincy_campus_errors.csv) meningkat pada 2016, 2018 dan 2020 serta turun pada 11 tahun lainnya. Perubahan batas memengaruhi target dan fitur sekaligus. Perbandingan dengan poligon awal bersifat eksploratif.
+
+**Arsip** — angka dan pemeriksaan piksel di bagian berikut memakai batas 2,78 ha sebelum ekspor ulang. Berkas data aktif dan tabel kesalahan kini menggunakan batas 4,76 ha.
 
 ## Audit tabel ekspor umum, 11 Desember 2026
 

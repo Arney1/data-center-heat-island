@@ -57,6 +57,8 @@ def read_timeseries():
     filename = ("zonal_lst_timeseries_2013_2026.csv" if site_id == "aws_pdx"
                 else f"{site_id}_timeseries.csv")
     saved = DATA_DIR / filename
+    if site_id == "h5_quincy2":
+        saved = DATA_DIR / "research_common_inputs" / "h5_quincy2_common_lst.csv"
     if saved.is_file():
         with st.sidebar.expander("Review another zonal time-series CSV"):
             uploaded = st.file_uploader("Upload a CSV", type="csv", key=f"ts_{site_id}")
@@ -76,6 +78,12 @@ def read_timeseries():
 
 
 def read_availability():
+    if site_id == "h5_quincy2":
+        coverage = pd.read_csv(DATA_DIR / "research_common_run" / "coverage.csv")
+        rows = coverage.loc[coverage.site_id.eq(site_id), ["tahun", "n_scenes", "n_clean_scenes"]]
+        return rows.drop_duplicates().rename(columns={
+            "n_scenes": "total_scene", "n_clean_scenes": "scene_bersih_70"
+        }).sort_values("tahun")
     path = DATA_DIR / f"{site_id}_availability.csv"
     if not path.is_file():
         return None
@@ -248,13 +256,13 @@ def show_overview():
     st.markdown("**DIP:** Landsat QA and thermal/optical masking → calibrated seasonal median composites → zonal LST, NDVI, NDBI, valid-pixel and scene-manifest exports.")
     st.markdown("**ML:** training-zone mean baseline → Random Forest with zone information → the same RF with NDVI and NDBI added.")
     st.markdown("**Evaluation:** site holdout, year holdout (2013–2022 → 2023–2026), and joint site-and-year holdout. The strict coverage run checks sensitivity to 80% zonal coverage and at least two qualifying scenes.")
-    st.info("The primary transfer result is zone-dependent: adding NDVI/NDBI reduces all-zone site-holdout MAE at all three sites, but the campus-only comparison reverses at Quincy. Prineville loses all distance-ring rows under the primary coverage rule.")
+    st.info("Adding NDVI and NDBI lowers site-holdout MAE at all three sites across eligible zones and on the full campus alone. Prineville retains one distance-ring observation under the primary rule.")
     st.caption("Canonical design: docs/RESEARCH_BLUEPRINT.md · Manuscript source: paper/main.typ")
 
 
 if site_id == "h5_quincy2" or page == "Research results":
-    st.info("Quincy: the study map includes the eastern paved area (4.76 ha total). "
-            "Saved Landsat series and model results use the earlier 2.78 ha boundary.")
+    st.info("Quincy · 12 December 2026 export · 4.76 ha including the eastern paved area. "
+            "Primary site holdout: MAE fell from 4.09 to 2.60 °C across zones and from 3.88 to 1.67 °C for the campus alone.")
 
 if page == "Research results":
     show_research_results()
@@ -270,7 +278,7 @@ elif page == "LST, NDVI/NDBI & image coverage":
         if site_id == "aws_pdx":
             st.warning("Boardman's dashboard CSV is the legacy series. The common-export audit found a campus-localised NDVI/NDBI change starting in 2021, and the independent dated-image check shows campus clearing by June 2021 while the rings stay green. That clearing predates the March 2022 permit, so it is not a construction date. The legacy shift affects all zones and can recover in the rings; do not read it as construction evidence. See docs/BOARDMAN_DATA_AUDIT.md.")
         elif site_id == "h5_quincy2":
-            st.warning("The roof outline and candidate 2016 transition need checks against dated imagery and the permit map; this is not an operating-date claim.")
+            st.warning("NAIP imagery shows fields in June 2015 and roofs by July 2017. The 2016 spectral change is a candidate transition. The opening date remains unverified.")
         else:
             st.warning("Prineville has years with few qualifying scenes and incomplete distance-ring coverage. Keep its scene manifest with any trend interpretation.")
 

@@ -62,7 +62,7 @@ SVM and pixel land-cover classification are **not** used in this paper. Existing
 
 - Verify the corresponding-author e-mail and ORCID fields, then compile `jiki/title_page.tex`.
 - All three splits and zone scopes are reproduced from the six common GEE exports; script revision, geometry, export date, and output fingerprints still need archiving.
-- Boardman, Prineville, and Quincy table, per-scene, and NAIP audits are complete and documented in `docs/`. Quincy roof geometry and the official site plan still need matching; 2016 remains a candidate transition.
-- Keep the all-zone and campus-only results together and retain the Quincy campus-only reversal in the abstract and discussion.
+- The 12 December 2026 rerun uses the expanded 4.76 ha Quincy footprint. The earlier pixel-level QA used the smaller footprint. Verify permit boundaries separately.
+- Report the sensitivity of the Quincy campus-only comparison to the chosen study boundary.
 - Re-check the JIKI author guidelines, APC status, and template immediately before submission; the current files follow the December 2026 template in `/tmp/opencode/jiki/mainTemplate_JIKI.tex`.
 - Target **JIKI** (SINTA 2, no APC). `Jurnal Geografi Gea` (SINTA 3) is a fallback. Verify accreditation, scope, fees, and review schedule through official sources before submission. This is a target, not a guarantee of acceptance.

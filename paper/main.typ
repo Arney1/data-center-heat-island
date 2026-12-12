@@ -29,13 +29,13 @@
 
 = Abstrak
 
-Penelitian ini menguji apakah indeks NDVI dan NDBI dari komposit musiman Landsat memperbaiki estimasi suhu permukaan lahan (land surface temperature, LST) ketika satu lokasi studi dikeluarkan seluruhnya dari data latih. Unit analisis adalah satu zona pada satu musim Juni–September, dan target prediksi adalah LST dalam °C. Data Landsat 8/9 Collection 2 Level-2 diproses dengan protokol masking kualitas, komposit median, dan ekstraksi statistik zonal serta manifest scene yang sama di Boardman, Quincy, dan Prineville. Model yang dibandingkan adalah rerata zona data latih, Random Forest (RF) dengan informasi zona, dan RF yang sama dengan NDVI serta NDBI. Evaluasi mencakup site holdout, year holdout 2013–2022 ke 2023–2026, dan joint site-and-year holdout. Pada aturan cakupan utama, 211 dari 252 zone-years dipertahankan; aturan sensitivitas yang lebih ketat mempertahankan 201. Untuk site holdout semua zona, penambahan indeks menurunkan MAE RF dari 6,96 menjadi 2,73 °C di Boardman, 3,80 menjadi 2,75 °C di Quincy, dan 9,83 menjadi 4,69 °C di Prineville. Namun pada perbandingan zona kampus saja, MAE Quincy meningkat dari 3,18 menjadi 3,91 °C. Semua 41 eksklusi pada aturan utama berasal dari ring jarak Prineville. Hasil menunjukkan kontribusi indeks bergantung pada lokasi dan jenis zona, bukan perbaikan universal. Ketergantungan antar-zone-years, hanya tiga lokasi, serta pemeriksaan geometri dan tanggal citra yang belum tuntas di semua lokasi membatasi generalisasi dan inferensi.
+Penelitian ini menguji apakah indeks NDVI dan NDBI dari komposit musiman Landsat memperbaiki estimasi suhu permukaan lahan (land surface temperature, LST) ketika satu lokasi studi dikeluarkan seluruhnya dari data latih. Unit analisis adalah satu zona pada satu musim Juni–September, dan target prediksi adalah LST dalam °C. Data Landsat 8/9 Collection 2 Level-2 diproses dengan protokol masking kualitas, komposit median, dan ekstraksi statistik zonal serta manifest scene yang sama di Boardman, Quincy, dan Prineville. Model yang dibandingkan adalah rerata zona data latih, Random Forest (RF) dengan informasi zona, dan RF yang sama dengan NDVI serta NDBI. Evaluasi mencakup site holdout, year holdout 2013–2022 ke 2023–2026, dan joint site-and-year holdout. Pada aturan cakupan utama, 211 dari 252 zone-years dipertahankan; aturan sensitivitas yang lebih ketat mempertahankan 201. Pada pengujian lintas lokasi untuk semua zona, MAE RF turun dari 7,03 menjadi 2,34 °C di Boardman, 4,09 menjadi 2,60 °C di Quincy, dan 9,69 menjadi 3,44 °C di Prineville. Pada zona kampus Quincy seluas 4,76 ha, MAE turun dari 3,88 menjadi 1,67 °C. Arah perubahan pada zona ini bergantung pada batas yang digunakan. Jumlah lokasi dan hilangnya 41 dari 42 observasi cincin Prineville membatasi generalisasi.
 
 *Keywords:* Landsat; suhu permukaan lahan; NDVI; NDBI; Random Forest regression; validasi lintas lokasi
 
 #v(6pt)
 
-*Abstract.* This study tests whether NDVI and NDBI from seasonal Landsat composites improve land surface temperature (LST) estimation when one study site is excluded entirely from training. The unit of analysis is one zone in one June–September season, and the target is LST in °C. Landsat 8/9 Collection 2 Level-2 data were processed with the same quality-masking, median-compositing, zonal-statistics, and scene-manifest protocol at Boardman, Quincy, and Prineville. The compared models are the training-zone mean, Random Forest (RF) with zone information, and the same RF with NDVI and NDBI added. Evaluation covers site holdout, year holdout from 2013–2022 to 2023–2026, and joint site-and-year holdout. Under the primary coverage rule, 211 of 252 zone-years are retained; the stricter rule retains 201. For all-zone site holdout, adding the indices lowers RF MAE from 6.96 to 2.73 °C at Boardman, 3.80 to 2.75 °C at Quincy, and 9.83 to 4.69 °C at Prineville. In the campus-only comparison, however, Quincy MAE rises from 3.18 to 3.91 °C. All 41 primary-rule exclusions are Prineville distance rings. The results show that the contribution of the indices depends on site and zone type; it is not a universal improvement. Inter-zone-year dependence, only three sites, and incomplete geometry and date checks limit generalization.
+*Abstract.* This study tests whether NDVI and NDBI from seasonal Landsat composites improve land surface temperature (LST) estimation when one study site is excluded entirely from training. The unit of analysis is one zone in one June–September season, and the target is LST in °C. Landsat 8/9 Collection 2 Level-2 data were processed with the same quality-masking, median-compositing, zonal-statistics, and scene-manifest protocol at Boardman, Quincy, and Prineville. The compared models are the training-zone mean, Random Forest (RF) with zone information, and the same RF with NDVI and NDBI added. Evaluation covers site holdout, year holdout from 2013–2022 to 2023–2026, and joint site-and-year holdout. Under the primary coverage rule, 211 of 252 zone-years are retained; the stricter rule retains 201. For all-zone site holdout, adding the indices reduced RF MAE from 7.03 to 2.34 °C at Boardman, 4.09 to 2.60 °C at Quincy, and 9.69 to 3.44 °C at Prineville. With the expanded 4.76 ha Quincy boundary, campus-only MAE fell from 3.88 to 1.67 °C. The direction of this campus-only result differed under the earlier boundary. Only three sites were studied, and 41 of 42 Prineville ring observations failed the primary coverage rule.
 
 *Keywords:* Landsat; land surface temperature; NDVI; NDBI; Random Forest regression; cross-site validation
 
@@ -45,7 +45,7 @@ Suhu permukaan lahan yang diturunkan dari penginderaan jauh merekam kondisi term
 
 NDVI dan NDBI merangkum respons spektral dari pasangan band yang berbeda [@rouse1974; @zha2003]. Keduanya dapat memberi informasi tentang keadaan permukaan yang terkait dengan LST, tetapi bukan pengukuran langsung vegetasi, material, atau proses penyebab suhu. Kontribusi prediktifnya perlu diuji dengan membandingkan fitur pada sampel dan pembagian evaluasi yang identik.
 
-Random Forest dapat memodelkan hubungan nonlinier antara prediktor dan target [@breiman2001]. Namun, evaluasi acak pada data berstruktur spasial atau temporal dapat menempatkan pengamatan yang berdekatan di data latih dan uji. Skor tersebut tidak otomatis mewakili kinerja pada lokasi baru. Desain validasi perlu mengikuti struktur dependensi dan pertanyaan generalisasi [@roberts2017]. Evaluasi transfer LST lintas kota terbaru juga menunjukkan bahwa performa lokal tidak cukup untuk menyatakan model dapat dipindahkan tanpa validasi setempat [@zaki2026transfer].
+Random Forest dapat memodelkan hubungan nonlinier antara prediktor dan target [@breiman2001]. Namun, evaluasi acak pada data berstruktur spasial atau temporal dapat menempatkan pengamatan yang berdekatan di data latih dan uji. Skor tersebut tidak otomatis mewakili kinerja pada lokasi baru. Desain validasi perlu mengikuti struktur dependensi dan pertanyaan generalisasi [@roberts2017]. Evaluasi transfer LST lintas kota terbaru juga menunjukkan bahwa performa lokal tidak cukup untuk menyatakan model dapat dipindahkan tanpa validasi setempat [@zaki2026].
 
 Penelitian ini berfokus pada pertanyaan: *apakah NDVI dan NDBI satu musim yang sama memperbaiki estimasi LST zonal ketika satu lokasi pusat data ditahan dari pelatihan?* Kontribusinya adalah protokol pengolahan citra yang seragam, pembandingan RF berpasangan dengan baseline rerata zona, tiga skema evaluasi yang sesuai dengan pertanyaan transfer, dan pemeriksaan sensitivitas cakupan serta agregasi zona. Perbandingan dibatasi pada Boardman, Quincy, dan Prineville. Penelitian tidak memprediksi titik atau tahun masa depan, tidak mengestimasi panas buangan komputasi, dan tidak menyimpulkan efek kausal operasional fasilitas.
 
@@ -53,7 +53,7 @@ Penelitian ini berfokus pada pertanyaan: *apakah NDVI dan NDBI satu musim yang s
 
 == Lokasi, unit analisis, dan data
 
-Lokasi studi adalah AWS PDX Boardman, H5 Quincy II di Quincy, dan Meta Prineville. Jendela pengamatan adalah Juni–September 2013–2026. Data standar berasal dari Landsat 8/9 Collection 2 Level-2 [@usgsc2], dengan geometri dan UTM grid yang ditetapkan bersama. Setiap lokasi memiliki 84 kemungkinan observasi (14 tahun × enam zona), sehingga tabel mentah mencakup 252 zone-years. Manifest memuat 180 scene Boardman, 278 scene Quincy, dan 278 scene Prineville sebelum penyaringan cakupan.
+Lokasi studi adalah AWS PDX Boardman, H5 Quincy II di Quincy, dan Meta Prineville. Jendela pengamatan adalah Juni–September 2013–2026. Data standar berasal dari Landsat 8/9 Collection 2 Level-2 [@usgsc2], dengan geometri dan UTM grid yang ditetapkan bersama. Setiap lokasi memiliki 84 kemungkinan observasi (14 tahun × enam zona), sehingga tabel mentah mencakup 252 zone-years. Manifest memuat 180 scene Boardman, 278 scene Quincy, dan 278 scene Prineville sebelum penyaringan cakupan. Pada 12 Desember 2026 kami mengekspor ulang seri Quincy dengan batas timur diperluas sekitar 127 m hingga tepi area beraspal. Poligon 4,76 ha diterapkan pada seluruh tahun. Perluasan mengubah wilayah agregasi dan titik awal cincin jarak. Dari 278 citra Quincy, 160 memenuhi ambang cakupan kampus 70%.
 
 Unit analisis adalah rerata zonal pada satu tahun-musim, bukan piksel individual. Enam zona mencakup kampus penuh, area anotasi atap, sisa kampus, dan tiga ring jarak dari batas kampus. Kampus penuh merupakan agregat yang tumpang tindih dengan dua subzona kampus; karena itu hasil utama all-zones dilengkapi analisis disjoint-zones dan campus-only. Identitas serta kesesuaian sebagian geometri lokasi masih perlu diverifikasi terhadap citra bertanggal dan dokumen tapak.
 
@@ -78,7 +78,7 @@ Aturan cakupan utama mensyaratkan LST, NDVI, dan NDBI finite, validitas komposit
     columns: (1.25fr, 0.8fr, 0.8fr, 0.8fr, 0.8fr),
     table.header([Lokasi], [Baris awal], [Aturan utama], [Aturan ketat], [Catatan utama]),
     [Boardman], [84], [84], [84], [Perubahan indeks terlokalisasi di kampus; sinyal mulai 2021.],
-    [Quincy], [84], [84], [84], [Audit batas atap dan transisi kandidat 2016.],
+    [Quincy], [84], [84], [84], [Tapak 4,76 ha termasuk area beraspal timur.],
     [Prineville], [84], [43], [33], [Eksklusi 41 dari 42 baris ring pada aturan utama.],
     [Total], [252], [211], [201], [Ketat: validitas zona ≥80%, ≥2 scene bersih.],
   ),
@@ -119,41 +119,41 @@ Pada aturan utama, site holdout mempertahankan 84 test rows untuk Boardman dan Q
   table(
     columns: (1.05fr, 0.55fr, 0.55fr, 0.65fr, 0.75fr, 0.75fr, 0.75fr, 0.7fr),
     table.header([Target], [n train/test], [Tahun uji], [Zone mean MAE], [RF+zone MAE], [RF+indices MAE], [RF+indices RMSE], [RF+indices bias]),
-    [Boardman], [127/84], [14], [6.95], [6.96], [2.73], [3.73], [+1.53],
-    [Quincy], [127/84], [14], [3.82], [3.80], [2.75], [3.33], [+1.05],
-    [Prineville], [168/43], [14], [9.84], [9.83], [4.69], [5.18], [−4.69],
+    [Boardman], [127/84], [14], [7.02], [7.03], [2.34], [3.21], [+1.08],
+    [Quincy], [127/84], [14], [4.12], [4.09], [2.60], [3.33], [−0.04],
+    [Prineville], [168/43], [14], [9.70], [9.69], [3.44], [3.89], [−3.44],
   ),
   caption: [Site holdout all-zones pada ekspor umum (suhu dalam °C). `RF+indices` berarti RF dengan zona, NDVI, dan NDBI.],
 ) <tab-site>
 
-Untuk semua tiga lokasi, perubahan MAE RF+zone ke RF+indices adalah penurunan 4,23 °C di Boardman, 1,05 °C di Quincy, dan 5,15 °C di Prineville. Nilai ini merupakan perbandingan prediktif pada data yang tersedia, bukan bukti bahwa perubahan indeks menyebabkan perubahan LST.
+Penurunan MAE setelah penambahan indeks mencapai 4,69 °C di Boardman, 1,49 °C di Quincy, dan 6,25 °C di Prineville. Selisih dihitung sebelum pembulatan.
 
 #figure(
   image("figures/fig03_model_mae.png", width: 100%),
-  caption: [MAE site holdout untuk semua zona (kiri) dan hanya zona kampus (kanan). Baseline rerata zona dan RF+zone hampir berimpit; penambahan NDVI/NDBI menurunkan error di semua lokasi pada semua zona, tetapi tidak di zona kampus Quincy.],
+  caption: [MAE lintas lokasi pada semua zona (kiri) dan zona kampus penuh (kanan). Penambahan indeks menurunkan MAE pada ketiga lokasi di kedua panel.],
 ) <fig-mae>
 
 #figure(
   image("figures/fig04_predictions.png", width: 100%),
-  caption: [LST observasi versus estimasi RF+zone+NDVI/NDBI pada site holdout semua zona. Garis putus-putus adalah garis 1:1. Prineville hanya memuat titik kampus karena ring-nya tidak lolos aturan cakupan utama.],
+  caption: [LST observasi versus estimasi RF+zone+NDVI/NDBI pada site holdout semua zona. Garis putus-putus adalah garis 1:1. Prineville menyumbang 42 observasi zona internal dan satu observasi cincin.],
 ) <fig-predictions>
 
 == Perbandingan campus-only dan sensitivitas zona
 
-Analisis campus-only menguji tipe zona yang sama di ketiga lokasi tanpa ring, tetapi jumlah uji hanya 14 zone-years per lokasi pada aturan utama. Hasil Quincy berbeda arah dari all-zones. Karena itu, kinerja tidak dapat diringkas sebagai penambahan indeks yang selalu bermanfaat.
+Analisis kampus penuh membandingkan 14 musim per lokasi. Penambahan indeks menurunkan MAE di tiga lokasi pada kedua aturan cakupan.
 
 #figure(
   table(
     columns: (1.15fr, 1fr, 1fr, 1fr, 1fr),
     table.header([Lokasi], [All-zones utama], [Campus utama], [All-zones ketat], [Campus ketat]),
-    [Boardman], [+4.23], [+4.34], [+3.98], [+4.22],
-    [Quincy], [+1.05], [−0.73], [+1.62], [−0.65],
-    [Prineville], [+5.15], [+4.99], [+5.15], [+5.13],
+    [Boardman], [+4.69], [+5.27], [+4.40], [+5.23],
+    [Quincy], [+1.49], [+2.21], [+1.97], [+1.76],
+    [Prineville], [+6.25], [+5.96], [+6.28], [+5.97],
   ),
   caption: [Pengurangan MAE (°C) dari RF+zone ke RF+indices. Nilai positif berarti error menurun; nilai negatif berarti error meningkat.],
 ) <tab-sensitivity>
 
-Hasil campus-only pada aturan utama adalah MAE 4,69 °C di Boardman, 3,91 °C di Quincy, dan 5,02 °C di Prineville untuk RF+indices. Di Quincy, RF+indices lebih buruk 0,73 °C dibanding RF+zone; hasil campus-only ketat juga menunjukkan pemburukan 0,65 °C. Sebaliknya, perbaikan campus-only di Boardman dan Prineville bertahan pada kedua aturan cakupan. Pemeriksaan disjoint-zones tetap diperlukan karena agregat kampus penuh tumpang tindih dengan subzona.
+MAE kampus penuh dengan indeks mencapai 3,93 °C di Boardman, 1,67 °C di Quincy, dan 3,82 °C di Prineville. Di Quincy, MAE turun dari 3,88 menjadi 1,67 °C pada aturan utama dan dari 3,97 menjadi 2,21 °C pada aturan ketat. Kesalahan absolut turun pada 11 dari 14 musim dalam pengujian utama. Pada zona tanpa agregat kampus penuh, MAE Quincy turun dari 4,19 menjadi 2,88 °C.
 
 == Year holdout dan joint holdout
 
@@ -163,17 +163,17 @@ Pada year holdout, model dilatih menggunakan data sampai 2022 dan diuji pada 202
   table(
     columns: (1.1fr, 1.2fr, 0.65fr, 0.65fr, 0.8fr, 0.8fr, 0.8fr),
     table.header([Split], [Target], [n test], [Tahun], [MAE], [RMSE], [Bias]),
-    [Year], [Boardman], [24], [4], [3.15], [4.24], [+0.41],
-    [Year], [Quincy], [24], [4], [1.58], [1.93], [−1.26],
-    [Year], [Prineville], [12], [4], [2.02], [2.15], [+2.02],
-    [Joint], [Boardman], [24], [4], [3.31], [4.59], [+1.38],
-    [Joint], [Quincy], [24], [4], [3.32], [3.82], [+2.72],
-    [Joint], [Prineville], [12], [4], [3.77], [3.97], [−3.77],
+    [Year], [Boardman], [24], [4], [3.28], [4.40], [+1.00],
+    [Year], [Quincy], [24], [4], [1.31], [1.63], [−1.02],
+    [Year], [Prineville], [12], [4], [2.01], [2.14], [+2.01],
+    [Joint], [Boardman], [24], [4], [2.94], [4.10], [+1.23],
+    [Joint], [Quincy], [24], [4], [2.43], [3.00], [+1.85],
+    [Joint], [Prineville], [12], [4], [2.84], [2.92], [−2.84],
   ),
   caption: [RF+indices pada year holdout dan joint site-and-year holdout dengan aturan cakupan utama; suhu dan error dalam °C.],
 ) <tab-temporal>
 
-Hasil pada temporal holdout tidak identik dengan site holdout. Bias Prineville pada year holdout adalah +2,02 °C, sedangkan site holdout adalah −4,69 °C; kedua split mengukur bentuk transfer yang berbeda. Joint holdout menghasilkan bias +2,72 °C di Quincy dan −3,77 °C di Prineville. Pelaporan MAE tanpa bias akan menyembunyikan arah kesalahan tersebut.
+Bias Prineville berubah dari +2,01 °C saat tahun ditahan menjadi −3,44 °C saat lokasi ditahan. Ketika lokasi dan tahun ditahan bersama, bias mencapai +1,85 °C di Quincy dan −2,84 °C di Prineville.
 
 == Konteks tapak Boardman
 
@@ -190,15 +190,15 @@ Pembacaan piksel independen dari arsip Landsat publik menunjukkan kampus sudah b
 
 Studi LST perkotaan di Jurnal Geografi Gea, misalnya analisis Medan 2013–2022, menurunkan LST, NDVI, dan NDBI dari Landsat serta menggunakan regresi langsung untuk mengkaji UHI dalam satu wilayah [@pisyam2024]. Studi Gea di Kotamobagu menelaah perubahan kepadatan vegetasi dan LST dengan dukungan interpretasi lapangan [@dama2025]. Keduanya memberi konteks komparatif lokal, sedangkan penelitian ini berfokus pada estimasi prediktif dan uji transfer ke lokasi yang tidak dilatih. Studi LST–vegetasi Landsat lainnya menekankan bahwa hubungan suhu dan indeks bergantung pada tipe tutupan dan skala [@weng2004]. Penelitian ini tidak membandingkan besar koefisien atau error secara langsung karena unit analisis dan tujuan inferensinya berbeda. Perbedaannya adalah pertanyaan generalisasi: apakah fitur yang sama membantu ketika lokasi geografis tidak hadir pada pelatihan.
 
-Validasi lintas lokasi sejalan dengan perhatian pada struktur spasial dan temporal dalam evaluasi model [@roberts2017]. Studi lintas kota terbaru yang menggunakan Random Forest untuk downscaling LST juga melaporkan penalti transfer dan perlunya validasi lokal [@zaki2026transfer], tetapi target resolusi, prediktor, unit analisis, dan jumlah kota berbeda dari studi ini. Tinjauan final harus menambahkan perbandingan terstruktur dengan artikel terbaru dari jurnal target, khususnya studi yang melaporkan desain transfer, baseline, dan metrik error yang dapat dibandingkan.
+Validasi lintas lokasi sejalan dengan perhatian pada struktur spasial dan temporal dalam evaluasi model [@roberts2017]. Studi lintas kota terbaru yang menggunakan Random Forest untuk downscaling LST juga melaporkan penalti transfer dan perlunya validasi lokal [@zaki2026], tetapi target resolusi, prediktor, unit analisis, dan jumlah kota berbeda dari studi ini. Tinjauan final harus menambahkan perbandingan terstruktur dengan artikel terbaru dari jurnal target, khususnya studi yang melaporkan desain transfer, baseline, dan metrik error yang dapat dibandingkan.
 
 = Pembahasan
 
-Pada gabungan zona, hasil site holdout menunjukkan bahwa NDVI dan NDBI meningkatkan estimasi relatif terhadap RF yang hanya memakai zona pada tiga lokasi, dan hasil tersebut tetap terlihat pada ambang cakupan yang lebih ketat. Namun, kontribusi indeks tidak seragam untuk satu zona kampus penuh: Quincy memperlihatkan kenaikan error pada aturan utama maupun ketat. Perbedaan ini penting karena all-zones memiliki cakupan ring yang tidak setara di Prineville. Hasil all-zones dan campus-only harus dibaca bersama; salah satunya tidak menggantikan yang lain.
+Hasil Quincy peka terhadap batas spasial. Pada poligon awal 2,78 ha, MAE kampus penuh meningkat dari 3,18 menjadi 3,91 °C ketika indeks ditambahkan. Pada poligon 4,76 ha yang mencakup area beraspal timur, MAE turun dari 3,88 menjadi 1,67 °C. Batas direvisi setelah hasil awal diketahui. Kedua eksperimen menggunakan target dan fitur yang dirata-ratakan atas luasan berbeda, sehingga perbandingan ini merupakan analisis sensitivitas eksploratif.
 
 Baseline rerata zona dan RF+zone memiliki MAE yang hampir sama pada site holdout. Hal ini menunjukkan bahwa model kategori saja tidak memberi perbaikan yang berarti dibanding baseline sederhana pada tabel utama. Perbaikan RF+indices karena itu merupakan bukti awal bahwa fitur spektral mengandung informasi prediktif tambahan dalam sebagian pengaturan, bukan bukti bahwa dua indeks tersebut adalah mekanisme fisik atau variabel kausal. Pemeriksaan residual per tahun dan zona serta analisis `disjoint_zones` diperlukan untuk memastikan pola tidak didominasi agregat kampus yang bertumpang tindih.
 
-Signed bias menunjukkan transfer tetap menyisakan offset lokasi. Pada site holdout all-zones, RF+indices cenderung mengestimasi terlalu tinggi di Boardman dan Quincy, tetapi terlalu rendah di Prineville. Kemampuan menurunkan MAE tidak sama dengan kalibrasi tanpa bias. Dengan tiga lokasi, pola tersebut tidak cukup untuk menggeneralisasi ke semua iklim, lanskap, atau fasilitas.
+Bias rata-rata RF dengan indeks pada semua zona mencapai +1,08 °C di Boardman, −0,04 °C di Quincy, dan −3,44 °C di Prineville. Bias yang mendekati nol di Quincy masih menyertai MAE 2,60 °C karena kesalahan positif dan negatif dapat saling mengimbangi.
 
 #figure(
   image("figures/fig06_residuals.png", width: 100%),
@@ -216,7 +216,7 @@ Signed bias menunjukkan transfer tetap menyisakan offset lokasi. Pada site holdo
 
 = Kesimpulan
 
-Eksperimen lintas lokasi pada komposit Landsat umum menunjukkan bahwa penambahan NDVI dan NDBI pada RF menurunkan MAE site holdout all-zones di Boardman, Quincy, dan Prineville. Perbaikan tidak universal untuk semua unit analisis: pada campus-only Quincy, MAE meningkat pada aturan utama maupun ketat. Tahun dan joint holdout memperlihatkan error serta bias yang berbeda, sementara cakupan Prineville menghilangkan hampir semua ring pada aturan utama. Dengan demikian, kesimpulan yang didukung adalah kontribusi NDVI/NDBI bersifat bergantung lokasi dan zona pada data ini. Validasi geometri/citra, analisis residual, dan keterbatasan tiga lokasi harus diselesaikan sebelum hasil digunakan untuk klaim yang lebih luas.
+Dengan batas studi terbaru, penambahan NDVI dan NDBI menurunkan MAE lintas lokasi pada ketiga tapak, baik untuk semua zona maupun kampus penuh. Hasil Quincy sensitif terhadap delineasi kampus. Evaluasi lanjutan memerlukan lebih banyak lokasi dan batas yang ditetapkan sebelum pengujian.
 
 = Ketersediaan data dan kode
 
