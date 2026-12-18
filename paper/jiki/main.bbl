@@ -83,26 +83,29 @@ P.~Ploton, F.~Mortier, M.~Réjou-Méchain, N.~Barbier, N.~Picard, V.~Rossi,
   of large-scale ecological mapping models,'' \emph{Nature Communications},
   vol.~11, no.~1, p. 5110, 2020.
 
-\bibitem{sobrino2004}
-J.~A. Sobrino, J.~C. Jiménez-Muñoz, and L.~Paolini, ``Land surface
-  temperature retrieval from {Landsat} {TM} 5,'' \emph{Remote Sensing of
-  Environment}, vol.~90, no.~4, pp. 434--440, 2004.
+\bibitem{meng2022}
+X.~Meng, J.~Cheng, H.~Guo, Y.~Guo, and B.~Yao, ``Accuracy evaluation of the
+  {Landsat} 9 land surface temperature product,'' \emph{IEEE Journal of
+  Selected Topics in Applied Earth Observations and Remote Sensing}, vol.~15,
+  pp. 8694--8703, 2022.
 
-\bibitem{jimenez2003}
-J.~C. Jiménez-Muñoz and J.~A. Sobrino, ``A generalized single-channel method
-  for retrieving land surface temperature from remote sensing data,''
-  \emph{Journal of Geophysical Research: Atmospheres}, vol. 108, no. D22, 2003.
+\bibitem{su2024}
+Q.~Su, X.~Meng, and L.~Sun, ``Investigation and validation of split-window
+  algorithms for estimating land surface temperature from {Landsat} 9 {TIRS-2}
+  data,'' \emph{Remote Sensing}, vol.~16, no.~19, p. 3633, 2024.
 
-\bibitem{yu2014}
-X.~Yu, X.~Guo, and Z.~Wu, ``Land surface temperature retrieval from {Landsat} 8
-  {TIRS}—comparison between radiative transfer equation-based method, split
-  window algorithm and single channel method,'' \emph{Remote Sensing}, vol.~6,
-  no.~10, pp. 9829--9852, 2014.
+\bibitem{ayek2026}
+A.~A. Ayek, M.~A. Loho, N.~Ibrahem, A.~A. Alturki, Y.~M. Youssef, and M.~A.
+  Abdelaziz, ``Benchmarking {Landsat-8} {Collection} 2 {Level-2} land surface
+  temperature accuracy using {SURFRAD} stations: Effects of seasonality and
+  atmospheric water vapor,'' \emph{Atmosphere}, vol.~17, no.~6, p. 615, 2026.
 
-\bibitem{avdan2016}
-U.~Avdan and G.~Jovanovska, ``Algorithm for automated mapping of land surface
-  temperature using {Landsat} 8 satellite data,'' \emph{Journal of Sensors},
-  vol. 2016, pp. 1--8, 2016.
+\bibitem{he2025}
+X.~He, X.~Liu, C.~Ru, X.~Deng, R.~Zhao, and W.~Yu, ``Evaluating spatial
+  representativeness across multiple scales for a comprehensive ground
+  validation network using {Landsat} land surface temperature data and random
+  forest,'' \emph{IEEE Transactions on Geoscience and Remote Sensing}, vol.~63,
+  pp. 1--14, 2025.
 
 \bibitem{ye2023}
 X.~Ye, R.~Liu, J.~Hui, and J.~Zhu, ``Land surface temperature estimation from
@@ -110,44 +113,34 @@ X.~Ye, R.~Liu, J.~Hui, and J.~Zhu, ``Land surface temperature estimation from
   the physical radiance transfer process,'' \emph{Land}, vol.~12, no.~7, p.
   1287, 2023.
 
-\bibitem{xu2008}
-H.~Xu, ``A new index for delineating built-up land features in satellite
-  imagery,'' \emph{International Journal of Remote Sensing}, vol.~29, no.~14,
-  pp. 4269--4276, 2008.
+\bibitem{khan2021}
+M.~S. Khan, S.~Ullah, and L.~Chen, ``Comparison on land-use/land-cover indices
+  in explaining land surface temperature variations in the city of {Beijing},
+  {China},'' \emph{Land}, vol.~10, no.~10, p. 1018, 2021.
 
-\bibitem{deng2012}
-C.~Deng and C.~Wu, ``Bci: A biophysical composition index for remote sensing of
-  urban environments,'' \emph{Remote Sensing of Environment}, vol. 127, pp.
-  247--259, 2012.
+\bibitem{purwoko2025}
+D.~Purwoko, E.~Y. Handoko, and A.~Sopaheluwakan, ``Comparative analysis of
+  {Landsat} 8 and {Landsat} 9 satellite image data in surface temperature
+  estimation, {NDVI} and {NDBI} using {Google Earth Engine},'' \emph{Geoid},
+  vol.~20, no.~2, pp. 93--113, 2025.
 
-\bibitem{weng2004}
-Q.~Weng, D.~Lu, and J.~Schubring, ``Estimation of land surface
-  temperature--vegetation abundance relationship for urban heat island
-  studies,'' \emph{Remote Sensing of Environment}, vol.~89, no.~4, pp.
-  467--483, 2004.
+\bibitem{duan2025}
+X.~Duan, M.~Haseeb, Z.~Tahir, S.~A. Mahmood, A.~Tariq, A.~Jamil, S.~Ullah, and
+  M.~Abdullah-Al-Wadud, ``A geospatial and statistical analysis of land surface
+  temperature in response to land use land cover changes and urban heat island
+  dynamics,'' \emph{Scientific Reports}, vol.~15, no.~1, p. 4943, 2025.
 
-\bibitem{yuan2007}
-F.~Yuan and M.~E. Bauer, ``Comparison of impervious surface area and normalized
-  difference vegetation index as indicators of surface urban heat island
-  effects in {Landsat} imagery,'' \emph{Remote Sensing of Environment}, vol.
-  106, no.~3, pp. 375--386, 2007.
+\bibitem{du2023}
+H.~Du, W.~Zhan, J.~Voogt, B.~Bechtel, T.~C. Chakraborty, Z.~Liu, L.~Hu,
+  Z.~Wang, J.~Li, P.~Fu, W.~Liao, M.~Luo, L.~Li, S.~Wang, F.~Huang, and
+  S.~Miao, ``Contrasting trends and drivers of global surface and canopy urban
+  heat islands,'' \emph{Geophysical Research Letters}, vol.~50, no.~15, p.
+  e2023GL104661, 2023.
 
-\bibitem{imhoff2010}
-M.~L. Imhoff, P.~Zhang, R.~E. Wolfe, and L.~Bounoua, ``Remote sensing of the
-  urban heat island effect across biomes in the continental {USA},''
-  \emph{Remote Sensing of Environment}, vol. 114, no.~3, pp. 504--513, 2010.
-
-\bibitem{zhou2014}
-D.~Zhou, S.~Zhao, S.~Liu, L.~Zhang, and C.~Zhu, ``Surface urban heat island in
-  china's 32 major cities: Spatial patterns and drivers,'' \emph{Remote Sensing
-  of Environment}, vol. 152, pp. 51--61, 2014.
-
-\bibitem{chakraborty2019}
-T.~Chakraborty and X.~Lee, ``A simplified urban-extent algorithm to
-  characterize surface urban heat islands on a global scale and examine
-  vegetation control on their spatiotemporal variability,'' \emph{International
-  Journal of Applied Earth Observation and Geoinformation}, vol.~74, pp.
-  269--280, 2019.
+\bibitem{zhang2022}
+Z.~Zhang, A.~Paschalis, A.~Mijić, N.~Meili, G.~Manoli, M.~van Reeuwijk, and
+  S.~Fatichi, ``A mechanistic assessment of urban heat island intensities and
+  drivers across climates,'' \emph{Urban Climate}, vol.~44, p. 101215, 2022.
 
 \bibitem{zhou2019}
 D.~Zhou, J.~Xiao, S.~Bonafoni, C.~Berger, K.~Deilami, Y.~Zhou, S.~Frolking,
@@ -155,19 +148,40 @@ D.~Zhou, J.~Xiao, S.~Bonafoni, C.~Berger, K.~Deilami, Y.~Zhou, S.~Frolking,
   urban heat islands: Progress, challenges, and perspectives,'' \emph{Remote
   Sensing}, vol.~11, no.~1, p.~48, 2019.
 
+\bibitem{zhao2025}
+L.~Zhao, X.~Fan, and T.~Hong, ``Urban heat island effect: Remote sensing
+  monitoring and assessment---methods, applications, and future directions,''
+  \emph{Atmosphere}, vol.~16, no.~7, p. 791, 2025.
+
 \bibitem{breiman2001}
 L.~Breiman, ``Random forests,'' \emph{Machine Learning}, vol.~45, no.~1, pp.
   5--32, 2001.
+
+\bibitem{wang2023}
+Y.~Wang, M.~Khodadadzadeh, and R.~Zurita-Milla, ``Spatial+: A new
+  cross-validation method to evaluate geospatial machine learning models,''
+  \emph{International Journal of Applied Earth Observation and Geoinformation},
+  vol. 121, p. 103364, 2023.
 
 \bibitem{meyer2021}
 H.~Meyer and E.~Pebesma, ``Predicting into unknown space? estimating the area
   of applicability of spatial prediction models,'' \emph{Methods in Ecology and
   Evolution}, vol.~12, no.~9, pp. 1620--1633, 2021.
 
+\bibitem{liu2024}
+C.~Liu, S.~Lu, J.~Tian, L.~Yin, L.~Wang, and W.~Zheng, ``Research overview on
+  urban heat islands driven by computational intelligence,'' \emph{Land},
+  vol.~13, no.~12, p. 2176, 2024.
+
 \bibitem{tanoori2024}
 G.~Tanoori, A.~Soltani, and A.~Modiri, ``Machine learning for urban heat island
   ({UHI}) analysis: Predicting land surface temperature ({LST}) in urban
   environments,'' \emph{Urban Climate}, vol.~55, p. 101962, 2024.
+
+\bibitem{arunab2024}
+K.~S. Arunab and A.~Mathew, ``Exploring spatial machine learning techniques for
+  improving land surface temperature prediction,'' \emph{Kuwait Journal of
+  Science}, vol.~51, no.~3, p. 100242, 2024.
 
 \bibitem{zaki2026}
 A.~Zaki, D.~D. Dewa, M.~Witkowski, P.~Przewoźna, P.~Matczak, D.~Zhao,
@@ -182,14 +196,15 @@ M.~A.~B. Siddik, A.~Shehabi, and L.~Marston, ``The environmental footprint of
   data centers in the {United States},'' \emph{Environmental Research Letters},
   vol.~16, no.~6, p. 064017, 2021.
 
-\bibitem{masanet2020}
-E.~Masanet, A.~Shehabi, N.~Lei, S.~Smith, and J.~Koomey, ``Recalibrating global
-  data center energy-use estimates,'' \emph{Science}, vol. 367, no. 6481, pp.
-  984--986, 2020.
+\bibitem{devries2026}
+A.~de~Vries-Gao, ``The carbon and water footprints of data centers and what
+  this could mean for artificial intelligence,'' \emph{Patterns}, vol.~7,
+  no.~1, p. 101430, 2026.
 
-\bibitem{jones2018}
-N.~Jones, ``How to stop data centres from gobbling up the world’s
-  electricity,'' \emph{Nature}, vol. 561, no. 7722, pp. 163--166, 2018.
+\bibitem{jerleus2024}
+K.~Jerléus, M.~A. Ibrahim, and A.~L.~M. Augustsson, ``Environmental footprints
+  of the data center service sector in {Sweden},'' \emph{Heliyon}, vol.~10,
+  no.~11, p. e31290, 2024.
 
 \bibitem{gorelick2017}
 N.~Gorelick, M.~Hancher, M.~Dixon, S.~Ilyushchenko, D.~Thau, and R.~Moore,
@@ -202,5 +217,34 @@ S.~Foga, P.~L. Scaramuzza, S.~Guo, Z.~Zhu, R.~D. Dilley, T.~Beckmann, G.~L.
   algorithm comparison and validation for operational {Landsat} data
   products,'' \emph{Remote Sensing of Environment}, vol. 194, pp. 379--390,
   2017.
+
+\bibitem{morrow2022}
+\BIBentryALTinterwordspacing
+{Morrow County Planning Commission}. (2022) Planning commission minutes,
+  {March} 29, 2022: {Zoning Permit Z-2956-22}. Morrow County, Oregon. [Online].
+  Available:
+  \url{https://morrowcoor.api.civicclerk.com/v1/Meetings/GetMeetingFileStream%28fileId=2001,plainText=false%29}
+\BIBentrySTDinterwordspacing
+
+\bibitem{ecology2015}
+\BIBentryALTinterwordspacing
+{Washington State Department of Ecology}. (2015) Project {Genesis} notice of
+  construction application, {December} 23, 2015. Washington State Department of
+  Ecology. [Online]. Available:
+  \url{https://ecology.wa.gov/getattachment/68ce68d0-598a-4504-b900-edb7d2022517/20151223YahooNoticeofConstructionApp.pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{zhang2026}
+Y.~Zhang, L.~Zhao, T.~C. Chakraborty, P.~Mazumdar, K.~Zhang, and P.~Gentine,
+  ``Transfer learning reveals large discrepancies between air and land surface
+  temperatures in cities,'' \emph{Nature Communications}, vol.~17, no.~1, p.
+  6890, 2026.
+
+\bibitem{sailor2026}
+D.~J. Sailor, S.~Samareh~Abolhassani, and E.~P. Martin, ``Data center waste
+  heat as an emerging urban thermal hazard: First field measurements of
+  neighborhood-scale air temperature impacts,'' \emph{ASME Journal of
+  Engineering for Sustainable Buildings and Cities}, vol.~7, no.~2, p. 024501,
+  2026.
 
 \end{thebibliography}

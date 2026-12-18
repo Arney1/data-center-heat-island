@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.10.21)  12 DEC 2026 09:24
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.10.21)  18 DEC 2026 08:10
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -261,6 +261,34 @@ Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
 \backup@length=\skip58
 \ar@cellbox=\box58
 )
+(/usr/share/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen193
+\lightrulewidth=\dimen194
+\cmidrulewidth=\dimen195
+\belowrulesep=\dimen196
+\belowbottomsep=\dimen197
+\aboverulesep=\dimen198
+\abovetopsep=\dimen199
+\cmidrulesep=\dimen256
+\cmidrulekern=\dimen257
+\defaultaddspace=\dimen258
+\@cmidla=\count305
+\@cmidlb=\count306
+\@aboverulesep=\dimen259
+\@belowrulesep=\dimen260
+\@thisruleclass=\count307
+\@lastruleclass=\count308
+\@thisrulewidth=\dimen261
+)
+(/usr/share/texmf-dist/tex/latex/float/float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count309
+\float@exts=\toks25
+\float@box=\box59
+\@float@everytoks=\toks26
+\@floatcapt=\box60
+)
 (/usr/share/texmf-dist/tex/latex/url/url.sty
 \Urlmuskip=\muskip18
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
@@ -274,18 +302,18 @@ Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 (/usr/share/texmf-dist/tex/generic/iftex/iftex.sty
 Package: iftex 2024/12/12 v1.0g TeX engine tests
 ))
-\Gm@cnth=\count305
-\Gm@cntv=\count306
-\c@Gm@tempcnt=\count307
-\Gm@bindingoffset=\dimen193
-\Gm@wd@mp=\dimen194
-\Gm@odd@mp=\dimen195
-\Gm@even@mp=\dimen196
-\Gm@layoutwidth=\dimen197
-\Gm@layoutheight=\dimen198
-\Gm@layouthoffset=\dimen199
-\Gm@layoutvoffset=\dimen256
-\Gm@dimlist=\toks25
+\Gm@cnth=\count310
+\Gm@cntv=\count311
+\c@Gm@tempcnt=\count312
+\Gm@bindingoffset=\dimen262
+\Gm@wd@mp=\dimen263
+\Gm@odd@mp=\dimen264
+\Gm@even@mp=\dimen265
+\Gm@layoutwidth=\dimen266
+\Gm@layoutheight=\dimen267
+\Gm@layouthoffset=\dimen268
+\Gm@layoutvoffset=\dimen269
+\Gm@dimlist=\toks27
 )
 (/usr/share/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty
 Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
@@ -304,7 +332,7 @@ Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
 \f@nch@widthL=\skip70
 \f@nch@widthC=\skip71
 \f@nch@widthR=\skip72
-\@temptokenb=\toks26
+\@temptokenb=\toks28
 )
 (/usr/share/texmf-dist/tex/latex/hyperref/hyperref.sty
 Package: hyperref 2026-01-29 v7.01p Hypertext links for LaTeX
@@ -347,19 +375,19 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 (/usr/share/texmf-dist/tex/latex/kvoptions/kvoptions.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 ))
-\c@section@level=\count308
+\c@section@level=\count313
 )
 (/usr/share/texmf-dist/tex/latex/etoolbox/etoolbox.sty
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
-\etb@tempcnta=\count309
+\etb@tempcnta=\count314
 )
 (/usr/share/texmf-dist/tex/generic/stringenc/stringenc.sty
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 )
 )
-\@linkdim=\dimen257
-\Hy@linkcounter=\count310
-\Hy@pagecounter=\count311
+\@linkdim=\dimen270
+\Hy@linkcounter=\count315
+\Hy@pagecounter=\count316
 
 (/usr/share/texmf-dist/tex/latex/hyperref/pd1enc.def
 File: pd1enc.def 2026-01-29 v7.01p Hyperref: PDFDocEncoding definition (HO)
@@ -369,7 +397,7 @@ Now handling font encoding PD1 ...
 (/usr/share/texmf-dist/tex/generic/intcalc/intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
-\Hy@SavedSpaceFactor=\count312
+\Hy@SavedSpaceFactor=\count317
 
 (/usr/share/texmf-dist/tex/latex/hyperref/puenc.def
 File: puenc.def 2026-01-29 v7.01p Hyperref: PDF Unicode definition (HO)
@@ -383,9 +411,9 @@ Package hyperref Info: Plain pages OFF on input line 4216.
 Package hyperref Info: Backreferencing OFF on input line 4221.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4468.
-\c@Hy@tempcnt=\count313
+\c@Hy@tempcnt=\count318
 LaTeX Info: Redefining \url on input line 4807.
-\XeTeXLinkMargin=\dimen258
+\XeTeXLinkMargin=\dimen271
 
 (/usr/share/texmf-dist/tex/generic/bitset/bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
@@ -394,9 +422,9 @@ Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
 ))
-\Fld@menulength=\count314
-\Field@Width=\dimen259
-\Fld@charsize=\dimen260
+\Fld@menulength=\count319
+\Field@Width=\dimen272
+\Fld@charsize=\dimen273
 Package hyperref Info: Hyper figures OFF on input line 6084.
 Package hyperref Info: Link nesting OFF on input line 6089.
 Package hyperref Info: Hyper index ON on input line 6092.
@@ -404,16 +432,16 @@ Package hyperref Info: backreferencing OFF on input line 6099.
 Package hyperref Info: Link coloring OFF on input line 6104.
 Package hyperref Info: Link coloring with OCG OFF on input line 6109.
 Package hyperref Info: PDF/A mode OFF on input line 6114.
-\Hy@abspage=\count315
-\c@Item=\count316
-\c@Hfootnote=\count317
+\Hy@abspage=\count320
+\c@Item=\count321
+\c@Hfootnote=\count322
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
 
 (/usr/share/texmf-dist/tex/latex/hyperref/hpdftex.def
 File: hpdftex.def 2026-01-29 v7.01p Hyperref driver for pdfTeX
-\Fld@listcount=\count318
-\c@bookmark@seq@number=\count319
+\Fld@listcount=\count323
+\c@bookmark@seq@number=\count324
 
 (/usr/share/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
 Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
@@ -428,51 +456,52 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 )
 (./balance.sty
 Package: balance 1999/02/23 4.3 (PWD)
-\oldvsize=\dimen261
+\oldvsize=\dimen274
 )
-Package hyperref Info: Option `colorlinks' set `false' on input line 21.
+Package hyperref Info: Option `colorlinks' set `false' on input line 23.
  (/usr/share/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count320
+\l__color_backend_stack_int=\count325
 ) (./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 46.
-LaTeX Font Info:    ... okay on input line 46.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 46.
-LaTeX Font Info:    ... okay on input line 46.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 46.
-LaTeX Font Info:    ... okay on input line 46.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 46.
-LaTeX Font Info:    ... okay on input line 46.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 46.
-LaTeX Font Info:    ... okay on input line 46.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 46.
-LaTeX Font Info:    ... okay on input line 46.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 46.
-LaTeX Font Info:    ... okay on input line 46.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 46.
-LaTeX Font Info:    ... okay on input line 46.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 46.
-LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
 
 -- Lines per column: 59 (approximate, difference = 11.05296pt).
 Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: float package is loaded.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
 (/usr/share/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count321
-\scratchdimen=\dimen262
-\scratchbox=\box59
-\nofMPsegments=\count322
-\nofMParguments=\count323
-\everyMPshowfont=\toks27
-\MPscratchCnt=\count324
-\MPscratchDim=\dimen263
-\MPnumerator=\count325
-\makeMPintoPDFobject=\count326
-\everyMPtoPDFconversion=\toks28
+\scratchcounter=\count326
+\scratchdimen=\dimen275
+\scratchbox=\box61
+\nofMPsegments=\count327
+\nofMParguments=\count328
+\everyMPshowfont=\toks29
+\MPscratchCnt=\count329
+\MPscratchDim=\dimen276
+\MPnumerator=\count330
+\makeMPintoPDFobject=\count331
+\everyMPtoPDFconversion=\toks30
 ) (/usr/share/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
@@ -516,90 +545,151 @@ e
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-Package hyperref Info: Link coloring OFF on input line 46.
+Package hyperref Info: Link coloring OFF on input line 48.
 (./main.out) (./main.out)
 \@outlinefile=\write3
 \openout3 = `main.out'.
 
-LaTeX Font Info:    Trying to load font information for OT1+phv on input line 5
-8.
+LaTeX Font Info:    Trying to load font information for OT1+phv on input line 6
+0.
  (/usr/share/texmf-dist/tex/latex/psnfss/ot1phv.fd
 File: ot1phv.fd 2020/03/25 scalable font definitions for OT1/phv.
 )
-LaTeX Font Info:    Calculating math sizes for size <9.03374> on input line 58.
+LaTeX Font Info:    Calculating math sizes for size <9.03374> on input line 60.
 
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-LaTeX Font Info:    Calculating math sizes for size <10.03749> on input line 77
+LaTeX Font Info:    Calculating math sizes for size <10.03749> on input line 74
 .
- [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf-dist/fo
-nts/enc/dvips/base/8r.enc}
+
+[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf-dist/fon
+ts/enc/dvips/base/8r.enc}
 
 
 ] [2]
-<figures/fig01_study_area.png, id=162, 367.6134pt x 410.9754pt>
+LaTeX Font Info:    Calculating math sizes for size <8.03> on input line 98.
+
+Underfull \hbox (badness 10000) in paragraph at lines 102--102
+[]|\OT1/ptm/m/n/8.03 Leave-one-city-out, 16
+ []
+
+
+Underfull \hbox (badness 3895) in paragraph at lines 104--104
+[]|\OT1/ptm/m/n/8.03 Ploton et al.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 105--105
+[]|\OT1/ptm/m/n/8.03 Validation
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 106--106
+[]|\OT1/ptm/m/n/8.03 Change
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 106--106
+[]|\OT1/ptm/m/n/8.03 LST, NDVI,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 107--107
+[]|\OT1/ptm/m/n/8.03 Change
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 108--108
+[]|\OT1/ptm/m/n/8.03 Zonal
+ []
+
+<figures/fig01_study_area.png, id=191, 367.6134pt x 410.9754pt>
 File: figures/fig01_study_area.png Graphic file (type png)
 <use figures/fig01_study_area.png>
-Package pdftex.def Info: figures/fig01_study_area.png  used on input line 100.
+Package pdftex.def Info: figures/fig01_study_area.png  used on input line 127.
 (pdftex.def)             Requested size: 256.07741pt x 286.29494pt.
-<figures/fig02_workflow.png, id=167, 417.7206pt x 186.9384pt>
+<figures/fig02_workflow.png, id=196, 417.7206pt x 186.9384pt>
 File: figures/fig02_workflow.png Graphic file (type png)
 <use figures/fig02_workflow.png>
-Package pdftex.def Info: figures/fig02_workflow.png  used on input line 113.
+Package pdftex.def Info: figures/fig02_workflow.png  used on input line 140.
 (pdftex.def)             Requested size: 375.57846pt x 168.07756pt.
-LaTeX Font Info:    Calculating math sizes for size <8.03> on input line 125.
+[3]
 LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 1
-37.
+64.
  (/usr/share/texmf-dist/tex/latex/psnfss/ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 )
-[3]
+Underfull \vbox (badness 1360) has occurred while \output is active []
+
+
+Underfull \vbox (badness 1107) has occurred while \output is active []
+
+ [4 <./figures/fig01_study_area.png>]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [4 <./figures/fig01_study_area.png> <./figures/fig02_workflow.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 149--150
+
+Underfull \hbox (badness 10000) in paragraph at lines 176--177
 []\OT1/ptm/m/n/10.03749 The RF uses 150 trees,
  []
 
-<figures/fig03_model_mae.png, id=192, 515.7669pt x 243.309pt>
+
+Underfull \hbox (badness 10000) in paragraph at lines 176--177
+\OT1/pcr/m/n/10.03749 min_samples_leaf \OT1/ptm/m/n/10.03749 = 3, and ran-dom
+ []
+
+
+Underfull \hbox (badness 1558) in paragraph at lines 176--177
+\OT1/ptm/m/n/10.03749 ob-ser-va-tions. The single-index ab-la-tion shows
+ []
+
+[5 <./figures/fig02_workflow.png>]
+<figures/fig03_model_mae.png, id=229, 515.7669pt x 243.309pt>
 File: figures/fig03_model_mae.png Graphic file (type png)
 <use figures/fig03_model_mae.png>
-Package pdftex.def Info: figures/fig03_model_mae.png  used on input line 182.
+Package pdftex.def Info: figures/fig03_model_mae.png  used on input line 211.
 (pdftex.def)             Requested size: 204.36192pt x 96.40486pt.
-<figures/fig04_predictions.png, id=193, 515.7669pt x 239.6955pt>
+<figures/fig04_predictions.png, id=230, 515.7669pt x 239.6955pt>
 File: figures/fig04_predictions.png Graphic file (type png)
 <use figures/fig04_predictions.png>
-Package pdftex.def Info: figures/fig04_predictions.png  used on input line 189.
+Package pdftex.def Info: figures/fig04_predictions.png  used on input line 218.
 
 (pdftex.def)             Requested size: 204.36192pt x 94.9731pt.
-[5 <./figures/fig03_model_mae.png> <./figures/fig04_predictions.png>]
-<figures/fig05_boardman_timeseries.png, id=206, 515.7669pt x 399.6531pt>
+ [6 <./figures/fig03_model_mae.png> <./figures/fig04_predictions.png>]
+<figures/fig05_boardman_timeseries.png, id=246, 515.7669pt x 399.6531pt>
 File: figures/fig05_boardman_timeseries.png Graphic file (type png)
 <use figures/fig05_boardman_timeseries.png>
 Package pdftex.def Info: figures/fig05_boardman_timeseries.png  used on input l
-ine 250.
+ine 282.
 (pdftex.def)             Requested size: 204.36192pt x 158.35214pt.
-<figures/fig06_residuals.png, id=209, 513.8397pt x 182.6022pt>
+<figures/fig06_residuals.png, id=252, 513.8397pt x 182.8431pt>
 File: figures/fig06_residuals.png Graphic file (type png)
 <use figures/fig06_residuals.png>
-Package pdftex.def Info: figures/fig06_residuals.png  used on input line 261.
-(pdftex.def)             Requested size: 204.36192pt x 72.62442pt.
+Package pdftex.def Info: figures/fig06_residuals.png  used on input line 295.
+(pdftex.def)             Requested size: 204.36192pt x 72.72023pt.
+ [7 <./figures/fig05_boardman_timeseries.png>]
+[8 <./figures/fig06_residuals.png>]
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
-Underfull \vbox (badness 6758) has occurred while \output is active []
 
- [6 <./figures/fig05_boardman_timeseries.png>] [7 <./figures/fig06_residuals.pn
-g>]
 (./main.bbl
+
+Package balance Warning: You have called \balance in second column
+(balance)                Columns might not be balanced.
+
+[9]
 Underfull \hbox (badness 1533) in paragraph at lines 29--33
 \OT1/ptm/m/n/10.03749 Cur-rent sta-tus and per-spec-tives,'' \OT1/ptm/m/it/10.0
 3749 Re-mote
  []
 
 
+Underfull \hbox (badness 2582) in paragraph at lines 46--50
+[]\OT1/ptm/m/n/10.03749 U.S. Ge-o-log-i-cal Sur-vey. (2024)
+ []
+
+
 Underfull \hbox (badness 10000) in paragraph at lines 46--50
-\OT1/ptm/m/n/10.03749 / / www\OML/cmm/m/it/10 :\OT1/ptm/m/n/10.03749 usgs\OML/c
-mm/m/it/10 :\OT1/ptm/m/n/10.03749 gov / landsat -[] missions / landsat -[]
+[]$\OT1/ptm/m/n/10.03749 h t t p s : / / w w w\OML/cmm/m/it/10 : \OT1/ptm/m/n/1
+0.03749 u s g s\OML/cmm/m/it/10 : \OT1/ptm/m/n/10.03749 g o v / l a n d s a t -
+[] m i s s i o n s / l a n d
  []
 
 
@@ -634,66 +724,171 @@ Underfull \hbox (badness 4531) in paragraph at lines 80--85
  []
 
 
-Overfull \vbox (8.31827pt too high) has occurred while \output is active []
+Overfull \vbox (1.10251pt too high) has occurred while \output is active []
 
 
-[8]
-Underfull \hbox (badness 2005) in paragraph at lines 159--161
+[10]
+Underfull \hbox (badness 2005) in paragraph at lines 157--159
 []\OT1/ptm/m/n/10.03749 L. Breiman, ``Ran-dom forests,'' \OT1/ptm/m/it/10.03749
  Ma-chine
+ []
+
+
+Underfull \hbox (badness 1845) in paragraph at lines 161--165
+\OT1/ptm/m/n/10.03749 Milla, ``Spa-tial+: A new cross-validation
+ []
+
+
+Underfull \hbox (badness 3148) in paragraph at lines 187--193
+[]\OT1/ptm/m/n/10.03749 A. Zaki, D. D. Dewa, M. Witkowski,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 187--193
+\OT1/ptm/m/n/10.03749 P. Przewo[]zna, P. Matczak, D. Zhao,
+ []
+
+
+Underfull \hbox (badness 1728) in paragraph at lines 187--193
+\OT1/ptm/m/n/10.03749 Z. Kurowska, I. C. Og-bodo, R. Routh,
+ []
+
+
+Underfull \hbox (badness 3679) in paragraph at lines 187--193
+\OT1/ptm/m/n/10.03749 P. Jabkowski, M. Kuch-cik, I. Bu-chori,
+ []
+
+
+Underfull \hbox (badness 2495) in paragraph at lines 187--193
+\OT1/ptm/m/n/10.03749 of cloud-based land sur-face tem-per-a-ture
+ []
+
+
+Underfull \hbox (badness 7273) in paragraph at lines 187--193
+\OT1/ptm/m/n/10.03749 city as-sess-ment across cli-mate zones,''
  []
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
-Underfull \hbox (badness 3148) in paragraph at lines 173--179
-[]\OT1/ptm/m/n/10.03749 A. Zaki, D. D. Dewa, M. Witkowski,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 173--179
-\OT1/ptm/m/n/10.03749 P. Przewo[]zna, P. Matczak, D. Zhao,
- []
-
-
-Underfull \hbox (badness 1728) in paragraph at lines 173--179
-\OT1/ptm/m/n/10.03749 Z. Kurowska, I. C. Og-bodo, R. Routh,
- []
-
-
-Underfull \hbox (badness 3679) in paragraph at lines 173--179
-\OT1/ptm/m/n/10.03749 P. Jabkowski, M. Kuch-cik, I. Bu-chori,
- []
-
-
-Underfull \hbox (badness 2495) in paragraph at lines 173--179
-\OT1/ptm/m/n/10.03749 of cloud-based land sur-face tem-per-a-ture
- []
-
-
-Underfull \hbox (badness 7273) in paragraph at lines 173--179
-\OT1/ptm/m/n/10.03749 city as-sess-ment across cli-mate zones,''
- []
-
-
-Underfull \hbox (badness 7030) in paragraph at lines 195--198
+Underfull \hbox (badness 7030) in paragraph at lines 210--213
 []\OT1/ptm/m/n/10.03749 N. Gore-lick, M. Hancher, M. Dixon,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 195--198
+Underfull \hbox (badness 10000) in paragraph at lines 210--213
 \OT1/ptm/m/n/10.03749 ``Google Earth En-gine: Planetary-scale
  []
 
+
+Underfull \hbox (badness 10000) in paragraph at lines 223--228
+[]$\OT1/ptm/m/n/10.03749 h t t p s : / / m o r r o w c o o r \OML/cmm/m/it/10 :
+ \OT1/ptm/m/n/10.03749 a p i \OML/cmm/m/it/10 : \OT1/ptm/m/n/10.03749 c i v i c
+ c l e r k\OML/cmm/m/it/10 : \OT1/ptm/m/n/10.03749 c o m / v 1 /
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 223--228
+\OT1/ptm/m/n/10.03749 M e e t i n g s / G e t M e e t i n g F i l e S t r e a m
+ % 2 8 ^^L l e I d =
+ []
+
+
+Underfull \hbox (badness 2253) in paragraph at lines 231--236
+\OT1/ptm/m/n/10.03749 of Ecol-ogy. [On-line]. Avail-able:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 231--236
+[]$\OT1/ptm/m/n/10.03749 h t t p s : / / e c o l o g y\OML/cmm/m/it/10 : \OT1/p
+tm/m/n/10.03749 w a\OML/cmm/m/it/10 : \OT1/ptm/m/n/10.03749 g o v / g e t a t t
+ a c h m e n t / 6
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 231--236
+\OT1/ptm/m/n/10.03749 8 c e 6 8 d 0 -[] 5 9 8 a -[] 4 5 0 4 -[] b 9 0 0 -[] e d
+ b 7 d 2 0 2 2 5 1 7 / 2 0
+ []
+
+
+Underfull \hbox (badness 1874) in paragraph at lines 238--242
+[]\OT1/ptm/m/n/10.03749 Y. Zhang, L. Zhao, T. C. Chakraborty,
+ []
+
 )
-** WARNING: Ignoring useless \section in Appendix (line 306).
-<figures/fig07_boardman_imagery.png, id=241, 768.18759pt x 947.58723pt>
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Overfull \vbox (1.25954pt too high) has occurred while \output is active []
+
+
+[11]
+<figures/fig07_boardman_imagery.png, id=308, 817.50124pt x 946.31189pt>
 File: figures/fig07_boardman_imagery.png Graphic file (type png)
 <use figures/fig07_boardman_imagery.png>
 Package pdftex.def Info: figures/fig07_boardman_imagery.png  used on input line
- 310.
-(pdftex.def)             Requested size: 426.79135pt x 526.48105pt.
+ 351.
+(pdftex.def)             Requested size: 307.29028pt x 355.71802pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 358--359
+[]\OT1/ptm/m/n/10.03749 The com-mon ex-port uses the merged
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 358--359
+\OT1/pcr/m/n/10.03749 LANDSAT/LC08/C02/T1_L2 \OT1/ptm/m/n/10.03749 and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 358--359
+\OT1/pcr/m/n/10.03749 LANDSAT/LC09/C02/T1_L2 \OT1/ptm/m/n/10.03749 col-lec-tion
+s,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 358--359
+\OT1/ptm/m/n/10.03749 fil-tered to \OT1/pcr/m/n/10.03749 PROCESSING_LEVEL = L2S
+P\OT1/ptm/m/n/10.03749 ,
+ []
+
+LaTeX Font Info:    Calculating math sizes for size <7.02625> on input line 415
+.
+
+Underfull \hbox (badness 10000) in paragraph at lines 420--420
+[]|\OT1/ptm/m/n/7.02625 All zones,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 421--421
+[]|\OT1/ptm/m/n/7.02625 All zones,
+ []
+
+
+Underfull \hbox (badness 2376) in paragraph at lines 422--422
+[]|\OT1/ptm/m/n/7.02625 Campus, Board-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 424--424
+[]|\OT1/ptm/m/n/7.02625 Campus,
+ []
+
+
+Underfull \hbox (badness 3407) in paragraph at lines 425--425
+[]|\OT1/ptm/m/n/7.02625 Disjoint, Board-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 427--427
+[]|\OT1/ptm/m/n/7.02625 Disjoint,
+ []
+
+
+Underfull \vbox (badness 2103) has occurred while \output is active []
+
+ [12]
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -706,39 +901,46 @@ Before submitting the final camera ready copy, remember to:
  process uses the appropriate paper size.
 
 
-Overfull \vbox (2.05402pt too high) has occurred while \output is active []
+Overfull \vbox (85.45673pt too high) has occurred while \output is active []
 
 
-[9] [10 <./figures/fig07_boardman_imagery.png>] (./main.aux)
+Overfull \vbox (85.45673pt too high) has occurred while \output is active []
+
+
+[13 <./figures/fig07_boardman_imagery.png>] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: E310579BDE829A0089029B35D4C2BD8B;3478.
+(rerunfilecheck)             Checksum: 23B55B81B88BEB205EF7F1F5525321DC;4546.
  ) 
 Here is how much of TeX's memory you used:
- 12911 strings out of 469515
- 206726 string characters out of 5470806
- 645770 words of memory out of 5000000
- 41355 multiletter control sequences out of 15000+600000
- 666945 words of font info for 114 fonts, out of 8000000 for 9000
+ 13107 strings out of 469515
+ 209759 string characters out of 5470806
+ 662406 words of memory out of 5000000
+ 41519 multiletter control sequences out of 15000+600000
+ 668704 words of font info for 118 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 75i,13n,79p,1473b,618s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,13n,79p,1777b,690s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/
-texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texmf-dist/font
-s/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texmf-dist/fonts/type1/public/
-amsfonts/cm/cmr8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy
-10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/sh
-are/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texmf-dist/
-fonts/type1/public/amsfonts/cm/cmsy8.pfb></home/arney1/texmf/fonts/type1/urw/co
-urier/ucrr8a.pfb></home/arney1/texmf/fonts/type1/urw/times/utmb8a.pfb></home/ar
-ney1/texmf/fonts/type1/urw/times/utmbi8a.pfb></home/arney1/texmf/fonts/type1/ur
-w/times/utmr8a.pfb></home/arney1/texmf/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (10 pages, 3118755 bytes).
+texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texmf-dist/font
+s/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmmi9.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr
+10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/sha
+re/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texmf-dist/fonts/type1/public
+/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/c
+msy6.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/
+share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmsy9.pfb></home/arney1/texmf/fonts/type1/urw/
+courier/ucrr8a.pfb></home/arney1/texmf/fonts/type1/urw/times/utmb8a.pfb></home/
+arney1/texmf/fonts/type1/urw/times/utmbi8a.pfb></home/arney1/texmf/fonts/type1/
+urw/times/utmr8a.pfb></home/arney1/texmf/fonts/type1/urw/times/utmri8a.pfb>
+Output written on main.pdf (13 pages, 3221718 bytes).
 PDF statistics:
- 328 PDF objects out of 1000 (max. 8388607)
- 273 compressed objects within 3 object streams
- 77 named destinations out of 1000 (max. 500000)
- 188 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 431 PDF objects out of 1000 (max. 8388607)
+ 361 compressed objects within 4 object streams
+ 100 named destinations out of 1000 (max. 500000)
+ 220 words of extra memory for PDF output out of 10000 (max. 10000000)
 

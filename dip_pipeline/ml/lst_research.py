@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestRegressor
+from sklearn.linear_model import LinearRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder
 
@@ -56,6 +57,9 @@ def read_inputs(export_dir):
     return pd.concat(frames, ignore_index=True), pd.concat(coverage, ignore_index=True) if coverage else None
 
 
+MODELS = ("zone_mean", "ols_indices", "rf_base", "rf_ndvi", "rf_ndbi", "rf_indices")
+
+
 def predict_split(train, test, categories):
     if train.empty or test.empty:
         raise ValueError("A split has no usable training or test rows.")
@@ -63,7 +67,12 @@ def predict_split(train, test, categories):
                      on=categories, validate="many_to_one")
     if test.zone_mean.isna().any():
         raise ValueError("A test zone has no matching training baseline.")
-    for name, indices in [("rf_base", []), ("rf_indices", INDICES)]:
+    # A deliberately simple, zone-free linear baseline on the two indices.
+    ols = LinearRegression().fit(train[INDICES], train.LST)
+    test["ols_indices"] = ols.predict(test[INDICES])
+    # The ablation holds the RF configuration fixed and changes only the predictors.
+    for name, indices in [("rf_base", []), ("rf_ndvi", ["NDVI"]),
+                          ("rf_ndbi", ["NDBI"]), ("rf_indices", INDICES)]:
         cols = categories + indices
         encoder = ColumnTransformer([("categorical", OneHotEncoder(), categories)], remainder="passthrough")
         model = make_pipeline(encoder, RandomForestRegressor(n_estimators=150, min_samples_leaf=3, random_state=42))
@@ -92,7 +101,7 @@ def evaluate(data):
             ]:
                 train, test = selected.loc[train_mask], selected.loc[test_mask]
                 result = predict_split(train, test, categories)
-                for model in ("zone_mean", "rf_base", "rf_indices"):
+                for model in MODELS:
                     error = result[model] - result.LST
                     scores.append(dict(scope=scope, split=split, site_id=site, model=model,
                         n_train=len(train), n_test=len(test), test_years=test.tahun.nunique(),

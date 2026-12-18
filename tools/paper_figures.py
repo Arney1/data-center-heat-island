@@ -442,7 +442,7 @@ def figure_workflow() -> Path:
 
 
 def figure_model_mae() -> Path:
-    scores = pd.read_csv(DATA / "research_common_run" / "scores.csv")
+    scores = pd.read_csv(DATA / "research_common_revision" / "scores.csv")
     scores = scores.loc[scores.split.eq("site")]
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.3), sharey=True)
     panels = [
@@ -485,7 +485,7 @@ def figure_model_mae() -> Path:
 
 
 def figure_predictions() -> Path:
-    predictions = pd.read_csv(DATA / "research_common_run" / "predictions.csv")
+    predictions = pd.read_csv(DATA / "research_common_revision" / "predictions.csv")
     predictions = predictions.loc[
         predictions.split.eq("site")
         & predictions.scope.eq("all_zones")
@@ -598,7 +598,7 @@ def figure_boardman_timeseries() -> Path:
 
 
 def figure_residuals() -> Path:
-    predictions = pd.read_csv(DATA / "research_common_run" / "predictions.csv")
+    predictions = pd.read_csv(DATA / "research_common_revision" / "predictions.csv")
     frame = predictions.loc[
         predictions.split.eq("site")
         & predictions.scope.eq("all_zones")
@@ -611,8 +611,8 @@ def figure_residuals() -> Path:
     image = ax.imshow(
         pivot.values,
         cmap="RdBu_r",
-        vmin=-8,
-        vmax=8,
+        vmin=-9,
+        vmax=9,
         aspect="auto",
         interpolation="nearest",
     )

@@ -27,6 +27,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.gridspec import GridSpec
 import numpy as np
 import pandas as pd
 import rasterio
@@ -446,11 +447,15 @@ def render_panels(
     years = sorted(selected)
     if not years:
         return
-    figure, axes = plt.subplots(
-        len(years), 3, figsize=(10.5, 2.6 * len(years)), constrained_layout=True
-    )
-    if len(years) == 1:
-        axes = np.atleast_2d(axes)
+    figure = plt.figure(figsize=(11.2, 2.6 * len(years)), constrained_layout=True)
+    grid = GridSpec(len(years), 5, figure=figure, width_ratios=[1, 1, 1, 0.055, 0.055])
+    axes = np.empty((len(years), 3), dtype=object)
+    for row in range(len(years)):
+        for column in range(3):
+            axes[row, column] = figure.add_subplot(grid[row, column])
+    cax_ndvi = figure.add_subplot(grid[:, 3])
+    cax_ndbi = figure.add_subplot(grid[:, 4])
+    images = {}
     for row, year in enumerate(years):
         chosen = selected[year]
         layers = chosen["layers"]
@@ -493,9 +498,7 @@ def render_panels(
                 image = ax.imshow(
                     shown, extent=display_extent, cmap=cmap, vmin=limits[0], vmax=limits[1]
                 )
-                if column == 2:
-                    bar = figure.colorbar(image, ax=ax, fraction=0.046, pad=0.02)
-                    bar.ax.tick_params(labelsize=11)
+                images[column] = image
             _add_outlines(ax, scene_zones)
             ax.set_xticks([])
             ax.set_yticks([])
@@ -504,6 +507,11 @@ def render_panels(
             if column == 0:
                 date = str(chosen["item"]["properties"]["datetime"])[:10]
                 ax.set_ylabel(f"{date}\nvalid {chosen['fraction']:.2f}", fontsize=12)
+    for column, label, cax in [(1, "NDVI", cax_ndvi), (2, "NDBI", cax_ndbi)]:
+        if column in images:
+            bar = figure.colorbar(images[column], cax=cax)
+            bar.set_label(label, fontsize=12)
+            bar.ax.tick_params(labelsize=11)
     output.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(output, dpi=170, bbox_inches="tight")
     plt.close(figure)
